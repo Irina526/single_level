@@ -1,134 +1,138 @@
-# Paper idea: when does decision-focused learning help if the constraints are uncertain?
+# Paper plan: when does decision-focused learning help if the constraints are uncertain?
 
-17 December 2026. This is the theory-led version of the paper in holistic_set_plan.md. Statements and proofs: dfl_when/theory_general.md (general case, covers the three LRO examples) and theory_when.md (simple case: the uncertain data stand alone on the right-hand side, with sharper results). Corrected on 17 December after a second round of checks, see research_group/PROPOSED_CHANGES.md for what changed and why.
+17 December 2026. **This is the only current plan.** It replaces holistic_set_plan.md and research_group/PROPOSED_CHANGES.md, which stay as records. Changes to the LRO paper are not part of this project.
 
-## 1. Short answer
+Proofs: dfl_when/theory_when.md (Theorems 1 to 9, 16), dfl_when/theory_general.md (Theorems 10 to 14), research_group/step4_contexts/theorem.md (data, called D1 to D6 here).
 
-**Yes, this can be a paper, if it is about uncertainty sets for uncertain constraints with a target on how often they may be violated.** For uncertain objectives the question is largely settled: if the model is right, fitting first is better; if it is wrong, the order reverses (Elmachtoub, Lam, Zhang, Zhao, arXiv 2304.06833; for nearly right models Lan et al., arXiv 2510.18215).
+## 1. The paper in one paragraph
 
-**What "uncertain constraints" means here.** Something must hold with a given probability, and unknown numbers decide whether it does. An uncertain cost counts too, if it is written as "cost stays below t" with a given probability, as in our LRO paper. Left out are problems where unknown numbers only change the cost and only the average cost matters. Several constraints, whole numbers, context, and unknown numbers that multiply the decisions are all included. **So all three examples of the LRO paper are covered.**
+A decision must satisfy several uncertain constraints with a given probability. The usual recipe fits an uncertainty set to the data and calibrates one number, its size. Decision-focused learning shapes the set by the cost of the decision instead. **When is that worth it?** For uncertain objectives the answer is known: if the model is right, fitting first is better (Elmachtoub et al., arXiv 2304.06833). For uncertain constraints it is different. **One size is suboptimal for almost every cost as soon as two uncertain constraints are tight, even if the model is exactly right. But the gain is often only a few percent of the cost of protection, and learning it takes a number of observed violations that we can state, together with a limit that no method can beat.**
 
-With uncertain constraints the answer changes. As soon as two of them are tight, a set fitted to the data is suboptimal for almost every cost, **even if the statistical model is exactly right.** For fixed prices and exponential tails, how much is lost and how much of it data can recover fits in three lines. Write KL for KL(price share || risk share):
+**Is it a paper?** Yes, if the proofs of the first two results below survive a check by a person. The mathematics is solid, not deep.
 
-    one size loses                  W x KL
-    gain of the full learned split  ~  W x (KL - A),          A = extra parameters / (2 x violations in the data)
-    gain of the best partial move   ~  W x KL^2 / (KL + A)
+**Words**
+- *One size:* every constraint keeps the same number of standard deviations, calibrated on violations.
+- *Price share q:* how the cost of protection divides over constraints and contexts. Dual price times spread, divided by the hazard (how fast the violation probability falls as protection grows). All of it comes from the one-size solution.
+- *Risk share pi:* how the violations divide over them.
+- *KL:* KL(q || pi), the distance between the two.
+- *W:* what the cost falls, to first order, if every constraint may fail e times as often.
+- *A:* (free parameters of the split) / (2 x violations in the data).
 
-- **Price share:** how the cost of protection divides over constraints and contexts. Dual times spread, from one ordinary solve.
-- **Risk share:** how the violations divide over them.
-- **W:** what the objective gains, to first order, if every constraint may fail e times as often.
+## 2. What the paper claims
 
-In words: **decision focus can pay when violations do not fall where protection is expensive, and when that pattern is stable enough to learn from past data.** The full move needs KL above A. Half a move needs only A/3. (If the risk share is counted on the same data, the counted KL is too high by A on average.)
+Three results, in this order. The first and third carry the paper.
 
-**The formula explains gains better than it predicts them.** On real power data it failed the test we had fixed in advance (Section 3).
-
-"Gain" is always measured against a statistical set whose single size is calibrated to the same violation target.
-
-## 2. What the paper would prove
-
-**General case** (newsvendor, portfolio and inventory are included)
-
-| Question | Result | Status |
-|---|---|---|
-| What can a set gain at most? | If the goal is the promised cost and failures are counted: exactly what the best decision rule gains. If the average cost counts too, at most that | Proved, largely known (Hong, Huang, Lam; Kiyani et al.) |
-| When is one size already best? | If and only if one single price of risk fits every context. The loss of any trained set is the smallest average gap at such a price | Proved. The tools are known, the use as an audit is ours |
-| Where can a gain come from? | Four places, each with a formula: the average cost counts, several constraints, several contexts under one target, the set looks at the wrong scenarios. These are the four conditions listed in the LRO paper | Proved, with an exception: at tight rows with no uncertainty left, common in the newsvendor and the inventory, it covers only decisions that keep these rows certain. A test for a gain, not a division of it. Not found elsewhere |
-| How common is it? | If the goal, the risk and the active limits pull in independent directions in one context, one size loses in almost all similar ones | Proved if the data are real-analytic in the context. With continuity only: in an open set of contexts. Not found elsewhere |
-
-**Simple case** (uncertain data stand alone)
-
-| Question | Result | Status |
-|---|---|---|
-| When never? | One uncertain constraint with a target in every context, or constraints that all load the decisions the same way. Any cost, integers included | Proved. The first case is textbook |
-| When does it help? | Linear programs: for almost every cost with two or more tight uncertain constraints. For almost every right-hand side and cost this also holds for any set of the usual kind that is fixed before the cost is known. (Not for every right-hand side: a box that leaves two limits tight can be optimal for a whole range of costs) | Proved. Not found elsewhere, but SSRN 7371978 is unread |
-| How much? | The KL term if prices are fixed. Less if relative prices react, with a formula for small differences | Proved under stated conditions. The optimality rule behind it is old; the loss formula with dual prices was not found, but Zhang, Xu, He 2026 is unread |
-| Where from? | The KL term splits exactly into "between constraints" and "between contexts". The second part exists only under an average target | Proved for exponential tails and fixed prices. The algebra is known, the reading with prices was not found |
-| How strict is the target? | As the allowed violation goes to zero, the relative gain fades for light tails and stays for power tails | Proved, but largely known (arXiv 2504.07728) |
-| How much data? | The full learned split beats one size only if KL exceeds extra parameters / (2 x violations). A partial move needs less. In the worst case no method beats the better of the two by more than a factor 2.5. With four or more constraints, a mix of both is never worse than the learned split and never much worse than one size. With contexts: an exact worst-case limit for every method, to first order | Proved for fixed prices and exponential tails with equal, known decay, with contexts in research_group/step4_contexts. The cost of the full split follows from a known formula (Kabaila, Syuhada, arXiv 0901.1911). The limit for all methods was not found |
-| What if prices or risks have moved? | An earlier split helps if and only if its risk shares are closer to the new price shares than those of one size. Half a move keeps at least half of the gain and risks at most half of the loss | Proved (Theorem 16, new). The first part for fixed prices and exponential tails. The second for convex problems with constant spreads, if violations are counted at the protections and no context is given up (normal tails: protections of at least 0). Counted at the decision, as in the usual calibration, it failed in 11 of 320 random problems. Novelty not searched |
-| Integers? | Separate constraints: a learned rule gains what it gains in the relaxed problem. In general it is NP-hard to decide whether any unequal protection helps | Proved. Not found elsewhere in this form |
-
-"Proved" means that a written proof exists. Section 6 says how it was checked.
-
-## 3. What small tests say
-
-The tests in this section are synthetic, except the last part.
-
-**The three LRO examples.** Best rule against the ellipsoid with the true mean and covariance (newsvendor: the moments before demand is cut at 0) and one size, at the same violation of about 10% on average. Both know the true distribution. Nothing is trained. Costs are scored on all draws.
-
-| Example | Promise: formula | Promise: best rule found | Average cost | Mean of the worst 10% | Main source |
-|---|---|---|---|---|---|
-| Newsvendor | 14% | 23% | 17% better | 38% better | contexts, with the cap on violations at 30% |
-| Portfolio | 59% | 31 to 34% | 28% better, 61% if it is part of the goal | 4 to 6% worse | constraints, average cost. Contexts give 12 to 14% of the gain in the promise |
-| Inventory | 0.8% | 0.8% | 1% better | 5% better | average cost, when demand is low |
-
-The formula needs only the one-size solution. With the true distribution it tells the inventory apart from the other two before anything is trained. It is too low for the newsvendor (normal tails) and too high for the portfolio (prices move).
-
-- *Newsvendor:* 19,870 contexts give 22%. Against the ellipsoid with the true moments of the cut demand the gain is a tenth larger. At a cap of 15% contexts and products matter equally.
-- *Inventory:* both 0.8% keep those stock and demand limits certain that are tight with no uncertainty left (a median of 7 of 20 per context). Whether freeing them gains more is open.
-
-**Simple problems:**
-
-- **Counting tight constraints:** with two or more, one size lost something in 30 of 30 random linear programs. With one, it lost nothing in 21 of 32.
-- **Size of the gain in 12 packing problems** (formula, then measured, in % of the objective): 3.0 and 3.4 for separate constraints, 3.1 and 2.7 if half the decisions are shared, 5.8 and 1.2 if all are shared. With the correction for moving prices the last case becomes 1.1 to 1.4 against 0.9 to 1.3.
-- **Example of our LRO paper:** formula 5.8%, true 6.6%.
-- **Data:** the better method switched at or just after the predicted sample size in all four settings, for example at 137 violations. This holds for balanced contexts and exponential tails. With a rare context, a tail that is steeper below the trusted part, or violations in blocks, the learned split lost 2 to 3 times what the formula says. So no general number of violations per parameter is safe.
-- **How one trains matters:** minimizing the cost subject to counted violations lost 2.9 times as much as a split computed from prices, at 100 violations.
-- **LRO portfolio:** the formula sees about 70% of what is possible inside the fitted model. The true gains we measured earlier were far smaller.
-
-**Real data: the prediction failed.** Task: buy reserves per zone against forecast errors in power systems, at 10% and 5% joint violation. Criteria, cases and code were fixed before any gain was computed. Gains are in % of the cost of protection.
-
-| Study | Cases | Rank correlation with the realized gain (needed 0.7) | Sign right (needed 80%) | Verdict |
+| # | Result | Statement | Holds for | New? |
 |---|---|---|---|---|
-| First | 20 cases, 4 systems | 0.14, 0.16 | 85%, 85% | failed |
-| Second, new systems | 28 cases, 8 systems | 0.66, 0.77 | 79%, 71% | 2 of 6 criteria met: not confirmed |
+| **1** | **One size is almost never optimal** (Thm 2) | With two or more tight uncertain constraints, one calibrated size is suboptimal for almost every cost, unless the solution is degenerate, which is the exception. For almost every cost and right-hand side, the same is true of any set fixed before the cost is known | Linear programs, constant spreads, joint density positive and log-concave, uncertainty on the right-hand side, target in every context | Not found. The two-constraint case is in the LRO paper |
+| 2 | What it costs (Thms 3, 4, 8) | Loss = W x KL. It splits into a part between constraints and a part between contexts. The second exists only if the target is an average over contexts | Equality: fixed prices, exponential tails. Normal tails: a lower bound. If prices react, a smaller value with its own formula | Rule "price share = risk share": old. Loss formula with dual prices: not found, see Section 4 |
+| **3** | **How much data it takes** (D1, D3) | The best worst-case loss of any method is W/(2m) [1 + r_d(2m KL)], with m the violations one can count and r_d the known difficulty of estimating d normal means. The full learned split beats one size only if KL > A. With three or more parameters, a split shrunk toward one size pays earlier, from KL of order sqrt(d)/m on | Fixed prices, exponential tails with known decay, independent errors, many violations | Lower bound over all methods: not found. Cost of the full split: essentially known (Kabaila, Syuhada, arXiv 0901.1911) |
 
-- *Nested limits* broke the first study. The limits share decisions and fail together, and there the formula itself is wrong. The 16 cases with separate zones had looked perfect. That pattern was found after the fact and did not hold up in the second study.
-- *Why the second study failed (found afterwards):* mostly the inputs. The formula promised 3.4% on average and 1.9% was realized, at 10%. With the price and risk shares of the test years it gives 2.2%, with rank correlation 0.95. The shares drift between years, and they are noisy: on random halves of the same training weeks 3.6% was promised and 1.4% realized.
-- *Prices matter less than we thought.* In most cases a split that only knows the size of each zone does as well. In the 8 cases with very different prices, knowing them adds a median of 1.6 to 1.9 points, from -9 to +14.
-- *Half a move* earned on average as much as the full move at 10% (1.84 and 1.85), slightly less at 5% (1.71 and 1.87) and more at 1% (1.47 and 1.00), with the full training period. With two weeks of data it beat the full move in all 28 cases, but one size beat both on average.
+**Supporting results,** short in the text, proofs in the appendix:
+- *Never:* one uncertain constraint with a target in every context (Thm 1). It explains why one needs several constraints or an average target.
+- *Moved prices or risks:* an earlier split helps if and only if its risk shares are closer to the new price shares than those of one size. Half a move keeps at least half of the gain and risks at most half of the loss (Thm 16). The second part needs convex tails and violations counted at the protections. Counted at the decision, as usual, it failed in 11 of 320 random problems.
+- *Beyond linear programs:* one size is optimal if and only if one price of risk fits all contexts (Thm 11, mostly known), and a first-order test with four possible sources of a gain (Thm 12). These cover the newsvendor, the portfolio and the inventory. Where a constraint is tight with no uncertainty left, as often in the newsvendor and the inventory, the test compares only with decisions that keep it certain.
 
-**Outside evidence that the question matters.** Stratigakos, Wen, Spyrou and Pinson (arXiv 2606.02081, Section 6.2) adapt trained sets from our LRO work and from Mieth and Poor to a 5-bus power network. These sets were safer than required at every target, and the cheaper one cost about 3.6% more than a two-step set calibrated on violations. Most of this gap is missing calibration: at equal reliability it is about 0.4%, read off their tables. So this is weak evidence.
+**Left out of the paper:** whole numbers (Thms 7, 9), strict targets (Thm 5, largely known), Theorem 10 (known, cite it), Theorems 13 and 14, and Theorem 6(b), (c). D1 and D3 contain 6(b) and 6(c): take one constant context and d = number of constraints minus 1. They reproduce the older simulation without contexts within 1 to 7%. **This leaves one hard data proof to check instead of two.**
 
-## 4. Likely objections
+**What the paper must not say**
+- "Compute the formula first and you know whether to train." It failed as a prediction on real data.
+- "The gain comes from knowing prices." On real data, knowing zone sizes was usually enough.
+- "Five violations per parameter are enough." False with rare contexts, clustered violations, or tails that are steeper below the trusted part.
+- That the optimality rule, the risk-splitting methods, or the idea of training sets on cost are ours.
 
-1. **"Why not solve the chance-constrained problem?"** With the right model and a target in every context that is always at least as good. Decision focus is the cheap substitute. The paper measures what one size loses against it, and should say so on page one.
-2. **"The optimality rule is textbook."** True: price proportional to marginal risk is a KKT condition. Mitchell (1982, 1988) and Teunter et al. (2017) use it for service levels in inventory. New would be the result for almost every cost, the loss formula, the two parts of the gain, the data limit and the integer results.
-3. **"This is in the LRO paper."** That paper has one proposition (one constraint, no gain), one example (two constraints, 6.6%) and a list of four conditions. Our October notes in the inventory folder (WHY_LRO_BEATS_PRETRAIN.md) already have the equal-price rule for normal data and a formula for small differences. The new paper must cite the first and start after both.
-4. **"The assumptions are strong."** The general results need little: no normal data, no convexity for the exact value. The sharp formulas and the data limit still need fixed prices and simple tails. *CVaR or probability?* The LRO paper trains with CVaR, but compares all methods at 10% probability of violation. The theory covers both, and shows that in general they want different sets.
-5. **"Other shapes may avoid the loss."** Yes: a set in a larger space can be exact for every cost. The first definition must fix the allowed shapes.
-6. **"The proofs are short."** True. The lower bound on data is the deepest part.
-7. **"Your formula does not predict."** True on real data, and the paper must show it. It explains where gains come from, and Theorem 16 says what drift and noise do to them. Do not write "compute the formula first and you know whether to train".
+## 3. Outline and what exists for each section
 
-## 5. Order of work
+| Section | Content | Have | Missing |
+|---|---|---|---|
+| 1. Introduction | The question, the two-constraint example (price shares 0.2 and 0.8: formula 5.8%, true 6.6%), the three results, "why not solve the chance-constrained problem directly" | All numbers | Text |
+| 2. Setting | One size, decision-focused set, target. Fix the allowed shapes here: a set in a larger space can be exact for every cost | Definitions | Text |
+| 3. One size is almost never optimal | Thms 1, 2, with the symmetric counterexample | Proofs. Random linear programs: a loss in 30 of 30 with two or more tight constraints, none in 21 of 32 with one | Check by a person |
+| 4. What it costs | Thms 3, 4, 8 | Proofs. 12 packing problems. The published setup of SSRN 7371978: formula 7 to 12% below the true gain for normal tails, 1.5 to 1.8 times too large for its heavy-tailed certificate | Check by a person |
+| 5. How much data | D1, D3, partial moves, why counting violations directly is slow | Proofs. Simulations with up to 99 parameters. Failure cases | Check by a person. **Experiment with a trained set (Section 5, step 3)** |
+| 6. Beyond linear programs | Thms 11, 12 and the three examples below | Proofs, results with the true distribution | Text |
+| 7. Real data | Both power-system studies with the failed criteria, why they failed, Thm 16 | Done | Figures |
+| 8. Related work, limits | Section 4 below | List | Text |
 
-**Done on 17 December** (research_group/)
+**The three examples** (best rule found against one size, true distribution, about 10% violation on average, nothing trained):
 
-1. **LRO tables checked.** The concern was right. In the inventory example the LRO sets fail in 37, 27 and 25% of the draws in the 20% least profitable contexts (linear, MLP, from the Oracle), their baselines in 7 to 10%. Scored on all draws, the average gain in the inventory disappears and the gain in CVaR90 falls to less than half. In the portfolio the average gain stays, and CVaR90 is worse than MSE in all comparisons. The LRO paper has not been edited.
-   - *Newsvendor Oracle:* confirmed. news_oracle.py (lines 133 to 142) uses the unit cost as price and the price as unit cost. The paper does not use it, RESULTS_FIN.md does. Not patched.
-2. **Proofs checked again by AI agents.** Theorems 2, 6(c), 11 and 12 survive with repaired proofs. Some sentences and parts of Theorems 4 and 14(a) were false and are corrected.
-3. **Data theorem with contexts:** proved and cross-checked (research_group/step4_contexts/theorem.md).
-4. **Real data:** two studies, both failed their criteria (Section 3).
+| Example | Promised cost: formula | Promised cost: best rule | Average cost | Mean of the worst 10% |
+|---|---|---|---|---|
+| Newsvendor | 14% | 23% | 17% better | 38% better |
+| Portfolio | 59% | 31 to 34% | 28% better, 61% if it is part of the goal | 4 to 6% worse |
+| Inventory | 0.8% | 0.8% | 1% better | 5% better |
 
-**Still to do**
+The formula tells the inventory apart from the other two. It is too low for the newsvendor (normal tails) and too high for the portfolio (prices react).
 
-1. **A person checks the proofs,** Theorems 2, 6(c), 12, 14(a) and 16 first. Each appendix says where an error is most likely to hide.
-2. **Read three papers that could take a main result:**
-   - SSRN 7371978 (Jiang, Li, Dugundji, Zhao 2026): could take Theorem 2.
-   - Zhang, Xu, He 2026 (doi 10.1109/CICED71805.2026.11762935): could take the loss formula with dual prices.
-   - Conformal Robustness Control (ICLR 2026, openreview.net/forum?id=bt4Ahpemmi): could narrow Theorem 6.
-   - Less urgent: Switzky 1965 (doi 10.2514/3.43644) and Hilton, Feigen 1960 (doi 10.2514/8.8702), the source of "price share = risk share".
-3. **Decide which draws the LRO paper reports,** and what stays in it.
-4. **Extend the data theorem** to unknown tail decay and moving prices, and find a sample-size rule that survives rare contexts and clustered violations.
+**Real data** (reserves per zone against forecast errors, gains in % of the cost of protection, criteria fixed in advance):
 
-If a paper in 2 or the check in 1 takes or breaks Theorem 2 or 6, what remains is a section for the LRO paper, not a paper of its own. If both survive, build the paper on two results: one size is almost never optimal, and how much data it takes to do better.
+| Study | Cases | Rank correlation, 10% and 5% violation (needed 0.7) | Sign right (needed 80%) | Verdict |
+|---|---|---|---|---|
+| First | 20, 4 systems | 0.14, 0.16 | 85%, 85% | failed |
+| Second, new systems | 28, 8 systems | 0.66, 0.77 | 79%, 71% | failed, 2 of 6 criteria met |
 
-## 6. How far to trust this
+- *Why:* nested limits broke the first study, because they share decisions and fail together. In the second the price and risk shares were off. They drift between years and are noisy. At 10% violation 3.4% was promised and 1.9% realized. With the shares of the test years, which nobody has in advance, the rank correlation is 0.95.
+- *Half a move* earned 1.84% at 10% violation against 1.85% for the full move, 1.71 against 1.87 at 5%, and 1.47 against 1.00 at 1%.
+- The 28 cases come from 8 systems, so they are at most 8 independent units.
 
-- The proofs were written by an AI assistant. Separate AI agents refereed the simple case four times and the general case three times. **Every round found errors,** the last ones also false statements. A fresh agent then read Theorem 16 and the last repairs: no core formula was wrong, but two sentences were false and two conditions were missing. All known errors are fixed. Expect a person to find more. No person has checked anything.
-- "Not found" means not found by four reading agents and a few extra searches. It is not proof of novelty. Of the five papers we had marked as unread, only Wang, Fu, Zeng 2018 has been read in full since then. The others were seen as abstracts or not at all.
-- The synthetic tests are small and mostly satisfy the assumptions. They check the formulas, not how realistic they are. The real-data tests are stylized: prices are taken as given and reserves cover forecast errors only.
-- The formula says what a good split can gain. A trained method may reach less.
-- For the portfolio and the inventory "best rule" means the best one found by a local search.
+## 4. Related work and the paper we cannot get
 
-Reports: dfl_when/reports (T1 uncertain objectives, T2 uncertain constraints, T3 novelty of each theorem, T4 proofs). Tests: dfl_when/checks. Second round: research_group (BRIEF.md says who did what).
+**Zhang, Xu, He 2026** (IEEE CICED, doi 10.1109/CICED71805.2026.11762935) is not available to us. From the abstract: it reads dual prices from an equal-risk solve and turns them into unequal risks. The abstract mentions no formula for the gain. **The plan does not depend on it:**
+- Credit it for the method: prices from an equal-risk solve set the split.
+- For Result 2 write "we derive", not "first". Do not list the loss formula among the main contributions.
+- Say in the paper's working notes that only the abstract was read. Do not cite it for anything the abstract does not say.
+- If it turns up later and has the formula, one sentence in Section 4 of the paper changes. Results 1 and 3 are untouched. Worth trying once: interlibrary loan, or an email to the authors.
+
+**Must be cited, and what each one has**
+
+| Paper | Has | Does not have |
+|---|---|---|
+| Jiang, Li, Dugundji, Zhao 2026 (SSRN 7371978, read in full) | Optimized budgets are never worse than equal ones. The rule for Bernstein certificates. Gains by simulation | When the gain is positive, a formula, sample size |
+| Conformal Robustness Control (ICLR 2026, main text read) | A trained set comes close to the best of its class, one constraint | Comparison with one calibrated size, lower bound |
+| Polyhedral conformal sets (arXiv 2605.08506, theorem read) | The same kind of upper bound, for coverage | The same |
+| COLA (arXiv 2511.12065); T. Wang (arXiv 2604.25202) | Excess size of a learned error split. Lower bound for splits fixed before calibration | Prices, the point where learning starts to pay |
+| Gupta, Kallus (arXiv 1906.00255); Hansen 2016 | Shrinkage for many decisions, and toward a restriction | A risk target |
+| Hilton, Feigen 1960; Switzky 1965; Mitchell 1982; Ono, Williams 2008 | The rule "price share = risk share" | Loss for almost every cost. (The first two were not read, only seen through an abstract and a NASA report) |
+| Our LRO paper (arXiv 2305.19225) and our October notes | One constraint, a two-constraint example, the four sources as a list, a small-difference formula for normal data | Results 1 and 3 in general |
+
+arXiv 2606.21773 is called "Decision-Focused Learning: When and Why Traditional Prediction Models Fail". Choose a clearly different title, for example *When one size is not enough: decision-focused uncertainty sets for uncertain constraints.*
+
+## 5. What to do next, in order
+
+1. **A person checks the proofs of Results 1 and 3.** Nothing else should be written before this.
+   - Thm 2: Appendix A of theory_when.md. Start with Step 1 of (a): the sizes at which a basis is optimal do not depend on the cost.
+   - D1, lower bound: Section 3 of theorem.md. Then the rule, Section 4. Section 0 there lists the eight most fragile steps.
+   - Then Thms 3, 4, 8 (short), 16(c), 11, 12.
+2. **Decide the form of Result 3.** The rule in the proof splits the sample and reaches the formula only near 10,000 violations. The rule without splitting reaches it at about 5 violations per parameter in balanced designs, but is proved only for the full move with one constraint. *Recommendation:* state D1 as the theorem, use the rule without splitting in the experiments, and say so.
+3. **Run one experiment with a set that is really trained.** This is the largest gap: the data results have been tested with splits computed from prices and with a two-constraint toy that trains by counting violations. A referee will ask about the methods people use.
+   - *Problem:* the packing linear program with 10 constraints, with and without contexts, exponential and normal tails.
+   - *Methods:* one size; full split from prices; shrunken split; a split fitted without the cost; a set trained on cost with a CVaR constraint, all calibrated in the same way.
+   - *Vary:* 25 to 1,600 violations in the data, and KL from 0 to several times A.
+   - *Question, fixed before running:* from which KL on does the trained set beat one size, compared with A? And how far is its worst loss over all KL tested from the best possible worst loss? (The lower bound is about the worst case. A method may beat it on a single problem, so that alone proves nothing.)
+4. **Write Sections 2 to 5,** then 6 and 7, then the introduction.
+5. **Optional:** unknown tail decay, and a sample-size rule that survives rare contexts and clustered violations. Good for a second paper. Do not wait for them.
+
+**If something breaks**
+- *Thm 2 fails:* no paper in this form. Result 3 could stand alone as a short paper on learned risk splits.
+- *The lower bound of D1 fails:* a shorter paper on Results 1 and 2, with the cost of learning as a known ingredient.
+- *The trained set behaves very differently from the formula:* report it. The formula is about splits computed from prices, so this would be a finding about training, not an error in the theorems.
+
+**For you to decide:** who checks the proofs, and the venue. I would aim at an operations research journal, because the paper stands on its theorems and its real-data test is a negative result.
+
+## 6. Likely objections
+
+1. **"Why not solve the chance-constrained problem?"** With the right model and a target in every context that is at least as good. Decision focus is the cheap substitute. Say so on page one.
+2. **"The rule is textbook."** True, and we say so. New are the result for almost every cost and the data limit.
+3. **"The gains are small."** Often, yes: on average 1.9% of the cost of protection in the second real study. That is a finding: one calibrated size is a strong baseline. Gains get large when prices are very uneven.
+4. **"The assumptions are strong."** Result 1 needs no special tail shape. Results 2 and 3 need fixed prices and simple tails. Section 6 of the paper shows what remains without them.
+5. **"Your formula does not predict."** True on real data, and shown openly. It explains gains.
+6. **"The first proof is short."** True. The lower bound is the deepest part.
+
+## 7. How far to trust this
+
+- All proofs were written and refereed by AI agents. Every round of refereeing found errors, some of them false statements. The known ones are fixed. No person has checked anything.
+- "Not found" means not found in a limited search. The last one, on 17 December, also covered Thm 16 (one query) and found nothing. It is not proof of novelty.
+- The synthetic tests mostly satisfy the assumptions. In the real-data tests prices are taken as given and reserves cover forecast errors only.
+- In the portfolio and the inventory "best rule" is the best one a local search found.
+
+**Where things are:** dfl_when/reports (literature and proof reports), dfl_when/checks (tests), research_group (second round: referees, data theorem, real data in realdata/ and confirm/, literature).

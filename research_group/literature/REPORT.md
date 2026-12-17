@@ -30,6 +30,19 @@ The literature does not break Theorem 2 or 6, but it narrows both.
 
 # FULL TEXT FOR REPORT.md
 
+# Addendum, 17 December 2026: two of the open papers read
+
+This replaces what is said below about SSRN 7371978 and Conformal Robustness Control.
+
+| Paper | Read | Answer to the open question |
+|---|---|---|
+| SSRN 7371978 | In full | Theorem 2 is not taken. Prop. 1: optimized budgets are never worse than equal ones, nothing on strict gains or generic costs. Prop. 3: the KKT rule for Bernstein certificates, our Theorem 3(c). Prop. 6: unique optimum for fixed prices. No gain formula, no sample size. Gains by simulation (up to 7.66% Bernstein, 28.41% Cantelli). With coupling there is a gain even for equal constraints (2.73%). On held-out data the violation can exceed the target |
+| Conformal Robustness Control | Main text, Appendix B, D.1. Other proofs only skimmed | Theorem 6 is not taken. Thms 3.2, 3.3: upper bounds of order sqrt(d log n / n) against the best set of the class. No comparison with a calibrated set, no lower bound, and the number of violations n eps does not appear. Its baselines are calibrated on coverage and reach 96 to 99.9% robustness at a target of 90%, so part of its reported gain is missing calibration, not shape |
+| Polyhedral conformal sets, arXiv 2605.08506 (Chen, Zhou, Zhu) | Theorem 2 | Upper bound on the gap to the best set of the class, of order m^(-1/2) + sqrt(log n / n), for coverage. No comparison with one calibrated size, no lower bound |
+| Zhang, Xu, He 2026 | Still abstract only | Open, and not available to us. The plan no longer depends on it. The file refs/energies-19-04093.pdf is another paper (Cheng, Yan, Nan, Sun, Energies 2026) with one adaptive margin and no split of risk |
+
+Check of our formula in the setup of SSRN 7371978: ssrn_check.py in this folder (300 own draws per case, exact gains agree with its tables within random variation). Formula 7 to 12% below the exact gain for Bernstein and CVaR, 1.5 to 1.8 times too large for Cantelli.
+
 # Literature check: the unread papers and the novelty claims
 
 17 December 2026. Theorems 1 to 9 are in dfl_when/theory_when.md, 10 to 14 in dfl_when/theory_general.md. Page numbers are PDF pages.

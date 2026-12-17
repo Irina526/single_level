@@ -1,5 +1,7 @@
 # Results of the research group, and the changes they call for
 
+**Record only.** The current plan is ../when_decision_focus_helps.md. The part on the LRO paper is no longer part of this project.
+
 17 December 2026. Covers Section 5 "Order of work" of when_decision_focus_helps.md. **Applied on 17 December** to when_decision_focus_helps.md, dfl_when/theory_when.md (Draft 5), dfl_when/theory_general.md (Draft 3), README.md, the comment in slurm/checks.sh, and step4_contexts/theorem.md. Line numbers below are those of the versions before. **The LRO paper was not touched.** Nothing is committed. All proofs and checks here were done by AI agents. No person has checked them.
 
 ## 1. Where each step stands
@@ -139,6 +141,8 @@ Scored on all draws: the average gain in inventory disappears (linear +1.9, MLP 
 Affected: main_rev.tex lines 2325, 2346, 2464, 2466, 2470, 2480, and aux_ablation.tex lines 77, 85, 89, 91, 224. The inventory linear row (0.15, 5) averages 7 seeds, not 10.
 
 ## 4. Papers to fetch first
+
+*Update, 17 December: 1 and 3 are read and take nothing. 2 is still open. See the addendum in literature/REPORT.md.*
 
 1. **SSRN 7371978** (Jiang, Li, Dugundji, Zhao, "Optimized Risk-Budget Allocation for Safe Approximations of Joint Chance Constraints"). Could take Theorem 2 if it has a theorem for generic costs.
 2. **Zhang, Xu, He 2026**, doi 10.1109/CICED71805.2026.11762935. Could take the loss formula with dual prices.

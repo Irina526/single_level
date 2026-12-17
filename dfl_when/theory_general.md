@@ -244,7 +244,7 @@ From a web search by an agent on 17 December 2026. "Not found" is no proof of no
 
 | Result | Known before |
 |---|---|
-| Thm 10(a) | **Known.** Hong, Huang, Lam (arXiv 1704.04342, Sec. 2.4.1, Thms 3, 4), several joint rows, no contexts. With contexts and one uncertain utility: Kiyani et al. (arXiv 2502.02561, Thm 2.3), and Conformal Robustness Control (ICLR 2026, Thm 3.1, seen only in a summary). Here it is stated for rows, contexts and integers together |
+| Thm 10(a) | **Known.** Hong, Huang, Lam (arXiv 1704.04342, Sec. 2.4.1, Thms 3, 4), several joint rows, no contexts. With contexts and one uncertain utility: Kiyani et al. (arXiv 2502.02561, Thm 2.3), and Conformal Robustness Control (ICLR 2026, Thm 3.1, read). Here it is stated for rows, contexts and integers together |
 | Thm 10(b) | Not found, but hardly searched. Nearest topic: inverse robust optimization (Chassein, Goerigk, arXiv 1606.07380) |
 | Thm 10(d) | **Known in substance.** Bertsimas, Gupta, Paschalidis 2012 (inverse Black-Litterman), Prop. 1, 3, eq. (15) |
 | Thm 11 | **Built from known parts.** One multiplier for all contexts: Wang, Fu, Zeng 2018 (PMC6051551, Thm 1, for a yes/no treatment; read in full). No gap through Lyapunov, one multiplier: Aumann, Perles 1965; Ribeiro 2012, Thm 1; Kalogerias, Pougkakiotis (arXiv 2206.11948), also CVaR; for coverage Wang, Dobriban (arXiv 2602.00989). The upper limit is Everett 1963. "Smallest average gap = duality gap" for finitely many units: Hua, Baldick (arXiv 1605.05002). "Price of risk": Ono, Williams. New is only the use: an exact audit of any trained set |

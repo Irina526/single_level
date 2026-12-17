@@ -6,13 +6,13 @@ When does decision-focused learning of an uncertainty set help, compared with a 
 
 | File | What it is |
 |---|---|
-| [when_decision_focus_helps.md](when_decision_focus_helps.md) | Outline of the paper and how far to trust it |
+| [when_decision_focus_helps.md](when_decision_focus_helps.md) | **The current plan of the paper:** claims, outline, next steps, how far to trust it |
 | [dfl_when/theory_general.md](dfl_when/theory_general.md) | General case, covers newsvendor, portfolio and inventory (Theorems 10-14) |
 | [dfl_when/theory_when.md](dfl_when/theory_when.md) | Simple case with sharper results (Theorems 1-9, 16) |
 | [dfl_when/reports/](dfl_when/reports) | Literature and proof reports T1-T5 |
 | [dfl_when/checks/](dfl_when/checks) | Numerical checks, each with its saved output (.txt) |
 | [research_group/](research_group) | Second round: referees, data theorem with contexts, audit of the LRO tables, real-data tests, literature. Start with [PROPOSED_CHANGES.md](research_group/PROPOSED_CHANGES.md) |
-| [holistic_set_plan.md](holistic_set_plan.md) | The plan before this one: one set for all constraints |
+| [holistic_set_plan.md](holistic_set_plan.md) | Older plan, replaced: one set for all constraints |
 | [holistic_set/](holistic_set) | Its theory (used by theory_when.md), reports and tests; see [pilots/README.md](holistic_set/pilots/README.md) |
 
 The proofs were written and refereed by AI agents. No person has checked them yet.

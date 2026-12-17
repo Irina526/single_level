@@ -1,6 +1,8 @@
 # One uncertainty set for several constraints: is it new, does it pay, what next
 
-16 December 2026. This is the current plan. It replaces Sections 1, 5, 6 and 8 of integer_sets_proposal.md, which stayed in the older project folder (single_level_orig).
+**Replaced on 17 December 2026 by when_decision_focus_helps.md.** Kept as a record.
+
+16 December 2026. It replaced Sections 1, 5, 6 and 8 of integer_sets_proposal.md, which stayed in the older project folder (single_level_orig).
 
 A theory-led version of this paper, on when decision-focused learning helps and when it does not, is outlined in when_decision_focus_helps.md.
 
