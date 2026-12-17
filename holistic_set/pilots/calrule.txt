@@ -1,0 +1,8 @@
+pairs that violate at some size: 0.47; of these, share that jump (safe at a smaller size): 0.32
+n  | rule of Prop. 7: all, group 0, group 1 | one size per group: group 0, group 1 | simple scan: all     (target .100, standard error about .002, scan .005)
+  8 | 0.000 0.000 0.000 | 0.000 0.000 | 0.076
+  9 | 0.070 0.018 0.118 | 0.069 0.067 | 0.074
+ 19 | 0.067 0.013 0.120 | 0.070 0.068 | 0.080
+ 50 | 0.068 0.009 0.125 | 0.070 0.066 | 0.096
+200 | 0.070 0.007 0.130 | 0.067 0.067 | 0.096
+6s

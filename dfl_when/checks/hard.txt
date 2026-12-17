@@ -1,0 +1,1 @@
+400 random cases, 123 with a subset that sums to B: "unequal protection helps" = "subset exists" in 400; the one-size decision is the extra item with option 2 in 400

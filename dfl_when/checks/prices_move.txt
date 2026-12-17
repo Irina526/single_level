@@ -1,0 +1,6 @@
+limits per item, world | gain in % of the one-size value, target in every context: formula with fixed prices | with moving prices | true best split
+    1, 0 |  3.32 |  3.75 |  3.76
+    5, 0 |  3.56 |  3.49 |  3.26
+   10, 0 |  4.93 |  1.09 |  0.86
+   10, 1 |  6.24 |  1.43 |  1.31
+8.3s of CPU

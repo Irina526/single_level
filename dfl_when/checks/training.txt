@@ -1,0 +1,30 @@
+A. Exact finite-sample loss at equal expected risk: learned split = sum q h(k) - h(n+1), one size = KL + h(K) - h(nL+1), h(k) = log k - digamma(k)
+   KL 0.0690: learned split better from n = 147, rule of the theorem says 145 | n = 999: exact 0.01459, simulated 0.01431 +- 0.00070
+   KL 0.0097: learned split better from n = 1001, rule of the theorem says 1030 | n = 999: exact 0.01458, simulated 0.01578 +- 0.00071
+B. Two limits, prices 1 and 2. Training on cost and counted violations (best of all splits with the allowed count) against the split that is told the price shares; equal true risk
+      25 violations: counting loses 0.03747, told the shares 0.02109 (formula 0.02000), ratio 1.8 | counting loss x violations^(2/3) = 0.320
+     100 violations: counting loses 0.01387, told the shares 0.00483 (formula 0.00500), ratio 2.9 | counting loss x violations^(2/3) = 0.299
+     400 violations: counting loses 0.00584, told the shares 0.00118 (formula 0.00125), ratio 4.9 | counting loss x violations^(2/3) = 0.317
+    1600 violations: counting loses 0.00212, told the shares 0.00029 (formula 0.00031), ratio 7.3 | counting loss x violations^(2/3) = 0.291
+C. Six limits, 50 violations in the data. One size, learned split, and the mix s = one size + a (learned - one size), a = max(0, 1 - (L-3)/(n eps D)); equal true risk; times 1000
+   KL    0.0: one size    0.0 | learned  51.9 (formula 50.0) | mix  16.2 (limit from theory 20.0)
+   KL    5.2: one size    5.2 | learned  51.6 (formula 50.0) | mix  19.6 (limit from theory 25.2)
+   KL   20.7: one size   20.7 | learned  51.5 (formula 50.0) | mix  27.8 (limit from theory 40.7)
+   KL   45.9: one size   45.9 | learned  52.0 (formula 50.0) | mix  36.0 (limit from theory 50.0)
+   KL   79.8: one size   79.8 | learned  51.7 (formula 50.0) | mix  41.4 (limit from theory 50.0)
+   KL  168.8: one size  168.8 | learned  52.5 (formula 50.0) | mix  47.1 (limit from theory 50.0)
+   KL  277.3: one size  277.3 | learned  54.7 (formula 50.0) | mix  50.9 (limit from theory 50.0)
+D. Same setting. Choose by a count of the violations N_l of the one-size set: G = 2 sum N_l log( (N_l/N) / q_l ). Learned split if G > c (L-1), else one size; times 1000
+   KL    0.0 (A = 50): mean of G/(2N)   50.5 | one size    0.0, learned  52.2 | chosen with c=1  29.5, c=2   7.2 | learned is picked in  42% and   8%
+   KL    5.2 (A = 50): mean of G/(2N)   56.1 | one size    5.2, learned  51.7 | chosen with c=1  34.6, c=2  13.9 | learned is picked in  49% and  11%
+   KL   20.7 (A = 50): mean of G/(2N)   71.2 | one size   20.7, learned  51.3 | chosen with c=1  44.7, c=2  31.3 | learned is picked in  64% and  22%
+   KL   45.9 (A = 50): mean of G/(2N)   97.5 | one size   45.9, learned  51.7 | chosen with c=1  52.3, c=2  51.7 | learned is picked in  81% and  41%
+   KL   79.8 (A = 50): mean of G/(2N)  133.9 | one size   79.8, learned  52.1 | chosen with c=1  54.3, c=2  63.7 | learned is picked in  93% and  66%
+   KL  168.8 (A = 50): mean of G/(2N)  232.8 | one size  168.8, learned  52.5 | chosen with c=1  52.9, c=2  58.1 | learned is picked in 100% and  95%
+   KL  277.3 (A = 50): mean of G/(2N)  365.8 | one size  277.3, learned  54.7 | chosen with c=1  54.7, c=2  55.2 | learned is picked in 100% and 100%
+E. As C, but compared at equal expected risk: extra cost times 1000 and (mean total risk / eps). Mix 1 subtracts a(L-3)/(2 n eps), mix 2 subtracts [a(L-3)/2 - 2(1-a)f]/(n eps), f = share of D from limits with learned < one size
+   KL    0.0: one size    9.4 (1.0005) ->   9.9 | learned   61.7 (1.0004) ->  62.1 | plain mix   30.3 (0.9955) ->  25.8 | mix 1   20.3 (1.0054) ->  25.7 | mix 2   27.7 (0.9981) ->  25.7 | mix at most 30
+   KL   20.7: one size   30.8 (0.9998) ->  30.5 | learned   61.6 (0.9996) ->  61.2 | plain mix   46.4 (0.9906) ->  36.9 | mix 1   32.1 (1.0046) ->  36.8 | mix 2   38.9 (0.9979) ->  36.8 | mix at most 51
+   KL   79.8: one size   89.5 (0.9999) ->  89.5 | learned   62.1 (0.9999) ->  62.0 | plain mix   68.9 (0.9821) ->  50.8 | mix 1   47.6 (1.0032) ->  50.8 | mix 2   51.8 (0.9989) ->  50.8 | mix at most 60
+   KL  277.3: one size  286.9 (1.0002) -> 287.2 | learned   63.3 (1.0012) ->  64.5 | plain mix   86.6 (0.9739) ->  60.2 | mix 1   59.9 (1.0003) ->  60.2 | mix 2   61.2 (0.9989) ->  60.2 | mix at most 60
+9.0s of CPU

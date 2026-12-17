@@ -1,0 +1,13 @@
+A. type | LPs | saving minus cap, largest | lower bound minus saving, largest | cap=0: cases, largest saving | cap>.001: cases, smallest saving      (shares of the cost of protection)
+   separate, equal prices  | 50 | +0.00000 | -0.00000 | 50, 0.00000 | none
+   shared, equal prices    | 50 | +0.00000 | +0.00000 | 50, 0.00000 | none
+   separate, random prices | 50 | +0.00000 | +0.00011 | none | 49, 0.00218
+   shared, random prices   | 50 | +0.00000 | +0.00011 | none | 50, 0.00381
+B. k copies with whole numbers: loss of equal protection as a share of the cost of protection
+   equal prices, dual times spread = [0.08 0.08]
+     spreads like k      : k=20: 0.211  k=320: 0.000  k=5120: 0.001  k=81920: 0.000  k=327680: 0.000  | limit in (c): -0.000
+     spreads like sqrt(k): k=20: 0.000  k=320: 0.000  k=5120: 0.063  k=81920: 0.004  k=327680: 0.008  | limit in (d): 0.000
+   unequal prices, dual times spread = [0.08  0.012]
+     spreads like k      : k=20: 0.114  k=320: 0.113  k=5120: 0.107  k=81920: 0.107  k=327680: 0.107  | limit in (c): 0.107
+     spreads like sqrt(k): k=20: 0.000  k=320: 0.000  k=5120: 0.172  k=81920: 0.112  k=327680: 0.115  | limit in (d): 0.107
+31s

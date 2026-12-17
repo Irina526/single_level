@@ -1,0 +1,49 @@
+Departments test, all runs after the size range was widened.
+
+# same average violation (dept.py)
+value spread 1.0 world 0 | equal size 1.28: 76.8% of nominal, contexts above 20%: 0.00 | gain %: fixed -0.39 (0.00) price2 3.38 (0.04) price3 4.48 (0.04) truth 6.83 (0.14) | 47s
+value spread 1.0 world 1 | equal size 1.23: 78.9% of nominal, contexts above 20%: 0.10 | gain %: fixed 0.02 (0.00) price2 1.11 (0.01) price3 2.31 (0.03) truth 5.50 (0.08) | 44s
+value spread 1.0 world 2 | equal size 1.36: 80.4% of nominal, contexts above 20%: 0.00 | gain %: fixed -0.12 (0.03) price2 1.89 (0.06) price3 2.27 (0.06) truth 4.65 (0.12) | 41s
+value spread 1.0 world 3 | equal size 1.41: 78.4% of nominal, contexts above 20%: 0.00 | gain %: fixed 0.73 (0.08) price2 5.06 (0.02) price3 6.16 (0.05) truth 11.00 (0.06) | 52s
+value spread 0.5 world 0 | equal size 1.28: 82.2% of nominal, contexts above 20%: 0.00 | gain %: fixed -0.58 (0.00) price2 0.23 (0.06) price3 0.77 (0.05) truth 2.57 (0.01) | 40s
+value spread 0.5 world 1 | equal size 1.23: 81.6% of nominal, contexts above 20%: 0.10 | gain %: fixed 0.02 (0.00) price2 0.23 (0.01) price3 0.19 (0.00) truth 2.44 (0.04) | 45s
+value spread 0.5 world 2 | equal size 1.37: 83.3% of nominal, contexts above 20%: 0.00 | gain %: fixed 0.02 (0.09) price2 0.41 (0.04) price3 0.39 (0.06) truth 1.89 (0.07) | 41s
+value spread 0.5 world 3 | equal size 1.41: 81.4% of nominal, contexts above 20%: 0.00 | gain %: fixed 0.35 (0.11) price2 0.98 (0.00) price3 1.00 (0.01) truth 3.16 (0.03) | 54s
+value spread 0.5 world 1 | equal size 1.23: 81.6% of nominal, contexts above 20%: 0.10 | gain %: fixed 0.02 (0.00) price2 0.23 (0.01) price3 0.19 (0.00) truth 2.44 (0.04) | 44s
+value spread 1.0 world 1 | equal size 1.23: 78.9% of nominal, contexts above 20%: 0.10 | gain %: fixed 0.02 (0.00) price2 1.11 (0.01) price3 2.31 (0.03) truth 5.50 (0.08) | 46s
+
+# every context at most 10% (deptB.py)
+value spread 1.0 world 0 | every context at most 10% | gain over one size %: two solves -0.25, three -0.12, true optimum 4.64 (largest in one context 10.01) | 68s
+value spread 0.5 world 0 | every context at most 10% | gain over one size %: two solves -0.57, three -0.53, true optimum 2.23 (largest in one context 4.74) | 65s
+value spread 1.0 world 1 | every context at most 10% | gain over one size %: two solves -0.07, three 0.30, true optimum 2.83 (largest in one context 10.88) | 65s
+value spread 0.5 world 1 | every context at most 10% | gain over one size %: two solves -0.18, three -0.23, true optimum 2.12 (largest in one context 5.31) | 65s
+value spread 1.0 world 2 | every context at most 10% | gain over one size %: two solves 1.77, three 1.73, true optimum 3.59 (largest in one context 9.01) | 59s
+value spread 0.5 world 2 | every context at most 10% | gain over one size %: two solves 0.32, three 0.55, true optimum 2.08 (largest in one context 4.34) | 63s
+value spread 1.0 world 3 | every context at most 10% | gain over one size %: two solves 0.82, three 1.40, true optimum 4.63 (largest in one context 14.27) | 67s
+value spread 0.5 world 3 | every context at most 10% | gain over one size %: two solves -0.07, three -0.52, true optimum 2.60 (largest in one context 5.81) | 71s
+value spread 0.0 world 0 | every context at most 10% | gain over one size %: two solves -1.59, three -1.52, true optimum 1.26 (largest in one context 1.26) | 4s
+value spread 0.0 world 1 | every context at most 10% | gain over one size %: two solves -0.09, three -0.09, true optimum 1.36 (largest in one context 1.36) | 4s
+value spread 0.0 world 2 | every context at most 10% | gain over one size %: two solves 0.28, three -2.08, true optimum 1.13 (largest in one context 1.13) | 4s
+value spread 0.0 world 3 | every context at most 10% | gain over one size %: two solves 0.00, three -1.28, true optimum 1.63 (largest in one context 1.63) | 4s
+value spread 0.0 world 4 | every context at most 10% | gain over one size %: two solves -0.81, three 0.98, true optimum 3.59 (largest in one context 3.59) | 4s
+value spread 0.0 world 5 | every context at most 10% | gain over one size %: two solves -0.67, three -2.55, true optimum 3.46 (largest in one context 3.46) | 5s
+
+# set rebuilt at the first solution (dept2.py; 1.5 = narrower box)
+value spread 1.0 world 0 | gain over one box size %: fixed -0.39 (0.00) price2 3.38 (0.04) price3 4.48 (0.04) cutEq1.5 -0.27 (0.00) cutPr1.5 0.23 (0.00) truth 6.83 (0.14) | share of choices kept from the first solution 0.77 | violation range 0.034-0.623 | 48s
+value spread 1.0 world 1 | gain over one box size %: fixed 0.02 (0.00) price2 1.11 (0.01) price3 2.31 (0.03) cutEq1.5 -0.26 (0.00) cutPr1.5 -0.24 (0.00) truth 5.50 (0.08) | share of choices kept from the first solution 0.93 | violation range 0.047-0.507 | 54s
+value spread 1.0 world 2 | gain over one box size %: fixed -0.12 (0.03) price2 1.89 (0.06) price3 2.27 (0.06) cutEq1.5 0.10 (0.08) cutPr1.5 0.10 (0.08) truth 4.65 (0.12) | share of choices kept from the first solution 0.64 | violation range 0.027-0.455 | 46s
+value spread 1.0 world 3 | gain over one box size %: fixed 0.73 (0.08) price2 5.06 (0.02) price3 6.16 (0.05) cutEq1.5 0.78 (0.10) cutPr1.5 0.78 (0.10) truth 11.00 (0.06) | share of choices kept from the first solution 0.69 | violation range 0.038-0.582 | 53s
+value spread 1.0 world 0 | gain over one box size %: fixed -0.39 (0.00) price2 3.38 (0.04) price3 4.48 (0.04) cutEq -0.46 (0.00) cutPr 0.04 (0.00) truth 6.83 (0.14) | share of choices kept from the first solution 0.99 | violation range 0.004-0.230 | 63s
+value spread 1.0 world 1 | gain over one box size %: fixed 0.02 (0.00) price2 1.11 (0.01) price3 2.31 (0.03) cutEq -0.26 (0.00) cutPr -0.26 (0.00) truth 5.50 (0.08) | share of choices kept from the first solution 1.00 | violation range 0.012-0.171 | 79s
+value spread 1.0 world 2 | gain over one box size %: fixed -0.12 (0.03) price2 1.89 (0.06) price3 2.27 (0.06) cutEq 0.10 (0.08) cutPr 0.10 (0.08) truth 4.65 (0.12) | share of choices kept from the first solution 1.00 | violation range 0.011-0.244 | 65s
+
+# bound for data that multiply the decisions (deptcert.py)
+value spread 1.0 world 0 | gain of the true optimum over one size 6.83% | two solves 3.38%, three 4.48% | certificate from one solve 17.48% | of which LP-integer gap 9.42% | valid True | price factor 1.00
+value spread 1.0 world 1 | gain of the true optimum over one size 5.50% | two solves 1.11%, three 2.31% | certificate from one solve 17.59% | of which LP-integer gap 10.79% | valid True | price factor 1.00
+value spread 1.0 world 2 | gain of the true optimum over one size 4.65% | two solves 1.89%, three 2.27% | certificate from one solve 12.59% | of which LP-integer gap 8.20% | valid True | price factor 1.00
+value spread 1.0 world 3 | gain of the true optimum over one size 11.00% | two solves 5.06%, three 6.16% | certificate from one solve 22.21% | of which LP-integer gap 8.82% | valid True | price factor 1.00
+value spread 0.5 world 0 | gain of the true optimum over one size 2.57% | two solves 0.23%, three 0.77% | certificate from one solve 10.94% | of which LP-integer gap 8.51% | valid True | price factor 1.00
+value spread 0.5 world 1 | gain of the true optimum over one size 2.44% | two solves 0.23%, three 0.19% | certificate from one solve 13.45% | of which LP-integer gap 11.39% | valid True | price factor 1.00
+value spread 0.5 world 2 | gain of the true optimum over one size 1.89% | two solves 0.41%, three 0.39% | certificate from one solve 10.39% | of which LP-integer gap 8.39% | valid True | price factor 1.00
+value spread 0.5 world 3 | gain of the true optimum over one size 3.16% | two solves 0.98%, three 1.00% | certificate from one solve 12.56% | of which LP-integer gap 8.15% | valid True | price factor 1.10
+

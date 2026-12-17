@@ -1,0 +1,25 @@
+exponential tails, prices [1.25 1.1  1.   0.9  0.75]: KL 0.0146. One size loses 0.38% (formula 0.38%). Predicted crossing: 137 violations, n* = 1366
+     n = 0.25 n* (   34 violations): learned split loses 1.51% +- 0.02 (formula 1.50%) -> one size is better
+     n = 0.50 n* (   68 violations): learned split loses 0.76% +- 0.01 (formula 0.75%) -> one size is better
+     n = 1.00 n* (  137 violations): learned split loses 0.37% +- 0.00 (formula 0.38%) -> learned is better
+     n = 2.00 n* (  273 violations): learned split loses 0.19% +- 0.00 (formula 0.19%) -> learned is better
+     n = 4.00 n* (  547 violations): learned split loses 0.09% +- 0.00 (formula 0.09%) -> learned is better
+exponential tails, prices [1.8 1.4 1.  0.6 0.2]: KL 0.1801. One size loses 4.83% (formula 4.83%). Predicted crossing: 11 violations, n* = 111
+     n = 0.25 n* (    3 violations): learned split loses 24.21% +- 0.28 (formula 19.14%) -> one size is better
+     n = 0.50 n* (    6 violations): learned split loses 11.36% +- 0.13 (formula 9.57%) -> one size is better
+     n = 1.00 n* (   11 violations): learned split loses 5.38% +- 0.06 (formula 4.83%) -> one size is better
+     n = 2.00 n* (   22 violations): learned split loses 2.52% +- 0.03 (formula 2.41%) -> learned is better
+     n = 4.00 n* (   44 violations): learned split loses 1.23% +- 0.01 (formula 1.21%) -> learned is better
+normal tails, prices [1.25 1.1  1.   0.9  0.75]: KL 0.0146. One size loses 0.35% (formula 0.30%). Predicted crossing: 137 violations, n* = 1366
+     n = 0.25 n* (   34 violations): learned split loses 1.02% +- 0.01 (formula 1.18%) -> one size is better
+     n = 0.50 n* (   68 violations): learned split loses 0.50% +- 0.01 (formula 0.59%) -> one size is better
+     n = 1.00 n* (  137 violations): learned split loses 0.25% +- 0.00 (formula 0.30%) -> learned is better
+     n = 2.00 n* (  273 violations): learned split loses 0.12% +- 0.00 (formula 0.15%) -> learned is better
+     n = 4.00 n* (  547 violations): learned split loses 0.06% +- 0.00 (formula 0.07%) -> learned is better
+normal tails, prices [1.8 1.4 1.  0.6 0.2]: KL 0.1801. One size loses 4.29% (formula 3.78%). Predicted crossing: 11 violations, n* = 111
+     n = 0.25 n* (    3 violations): learned split loses 15.05% +- 0.19 (formula 14.98%) -> one size is better
+     n = 0.50 n* (    6 violations): learned split loses 7.23% +- 0.08 (formula 7.49%) -> one size is better
+     n = 1.00 n* (   11 violations): learned split loses 3.57% +- 0.04 (formula 3.78%) -> learned is better
+     n = 2.00 n* (   22 violations): learned split loses 1.74% +- 0.02 (formula 1.89%) -> learned is better
+     n = 4.00 n* (   44 violations): learned split loses 0.85% +- 0.01 (formula 0.94%) -> learned is better
+0.4s of CPU

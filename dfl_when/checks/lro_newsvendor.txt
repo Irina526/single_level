@@ -1,0 +1,18 @@
+contexts with b1 + b2 <= 1: 99.4%
+
+A. Target 10% on average over contexts (the comparison in the paper). gam = weight of the average cost.
+gam=0: size 1.37; one size E cost -1.345; best rule -1.656 at price of risk 6.2; GAIN 0.311 = 23.1% ; average gap at that price (Theorem 11) 0.310; formula W KL 0.193 = 0.049 between products + 0.144 between contexts
+       implied price of risk of one size, 10/50/90% quantiles over products and contexts: [ 0.8  4.9 12.9] ; violation per context, 10/50/90%: one size [0.    0.085 0.163], best [0.    0.055 0.3  ]; products not ordered: 40% , 56%
+       one size: average cost -1.175, VaR90 0.000, CVaR90 0.410, promised cost -1.345, violation 0.100
+       best    : average cost -1.380, VaR90 0.000, CVaR90 0.253, promised cost -1.656, violation 0.100
+gam=1: size 1.37; one size E cost -2.518; best rule -3.045 at price of risk 9.3; GAIN 0.527 = 20.9% ; average gap at that price (Theorem 11) 0.527 ; formula not used, some prices are negative
+       implied price of risk of one size, 10/50/90% quantiles over products and contexts: [-0.7  7.4 22.9] ; violation per context, 10/50/90%: one size [0.    0.085 0.163], best [0.    0.065 0.293]; products not ordered: 40% , 55%
+       one size: average cost -1.175, VaR90 0.000, CVaR90 0.410, promised cost -1.345, violation 0.100
+       best    : average cost -1.392, VaR90 0.000, CVaR90 0.248, promised cost -1.652, violation 0.100
+excess form (as in training), gam=0: average cost -1.358, VaR90 0.000, CVaR90 0.249, promised cost -1.551, violation 0.100
+excess form (as in training), gam=1: average cost -1.358, VaR90 0.000, CVaR90 0.249, promised cost -1.551, violation 0.100
+
+B. Target 10% in every context.
+gam=0: one size -1.251, best -1.326, GAIN 0.074 = 6.0%; contexts with a gain above 0.1%: 46%
+gam=1: one size -2.358, best -2.495, GAIN 0.137 = 5.8%; contexts with a gain above 0.1%: 50%
+8.3s of CPU

@@ -1,0 +1,37 @@
+python lro_inventory.py 200 20 AB   (212 s of CPU)
+A. 200 contexts
+one size 2.17, as in the paper                                     violation 0.098 | feasible draws: average -457.8 VaR90 -261.4 CVaR90 -199.6 | all draws: -458.3 -261.4 -201.6 | promise -458.8 | risk in the 20% least profitable contexts 0.08  [27s]
+   spread of revenue under the sales rule, largest over contexts: 0.0000; lowest demand in the set negative for 1% of shops and contexts; promise 10/50/90% over contexts [-557. -506. -269.]
+   price of risk implied by one size (cost saved per unit of violation, sizes 1.8 to 2.6): median 57 in the 20% least profitable contexts, 76 elsewhere
+sizes by context, one price of risk 77                             violation 0.100 | feasible draws: average -457.3 VaR90 -259.6 CVaR90 -198.1 | all draws: -458.9 -259.6 -200.8 | promise -459.4 | risk in the 20% least profitable contexts 0.06  [27s]
+   size, median: 2.40 in the 20% least profitable contexts, 2.20 elsewhere
+TEST: size 1.5 in the 20% least profitable contexts, 2.50 elsewhere violation 0.098 | feasible draws: average -464.8 VaR90 -297.8 CVaR90 -219.0 | all draws: -455.1 -266.7 -206.4 | promise -455.5 | risk in the 20% least profitable contexts 0.28  [36s]
+TEST: size 1.3 in the 20% least profitable contexts, 2.80 elsewhere violation 0.100 | feasible draws: average -465.7 VaR90 -302.3 CVaR90 -229.8 | all draws: -451.1 -268.3 -207.6 | promise -451.6 | risk in the 20% least profitable contexts 0.38  [45s]
+B. 20 of these contexts, spread evenly over the order of the promise
+one size 2.16                                                      violation 0.098 | feasible draws: average -456.9 VaR90 -233.6 CVaR90 -192.3 | all draws: -457.5 -233.6 -194.1 | promise -458.0 | risk in the 20% least profitable contexts 0.07  [46s]
+sizes by context, one price of risk 84                             violation 0.099 | feasible draws: average -455.9 VaR90 -230.4 CVaR90 -190.3 | all draws: -458.3 -230.4 -192.4 | promise -458.8 | risk in the 20% least profitable contexts 0.05  [46s]
+ideal rule for promise + average, excess form, price of risk 353   violation 0.098 | feasible draws: average -459.9 VaR90 -295.4 CVaR90 -204.0 | all draws: -457.1 -239.9 -202.8 | promise -456.9 | risk in the 20% least profitable contexts 0.12  [150s]
+ideal rule for promise only, excess form, price of risk 190        violation 0.094 | feasible draws: average -459.5 VaR90 -295.1 CVaR90 -203.6 | all draws: -456.3 -239.1 -200.4 | promise -456.7 | risk in the 20% least profitable contexts 0.12  [212s]
+
+python lro_inventory.py 200 20 C   (235 s of CPU)
+C. ideal rule for promise + average, counted violations, price of risk 183 violation 0.097 | feasible draws: average -459.8 VaR90 -248.1 CVaR90 -201.5 | all draws: -462.5 -257.6 -205.4 | promise -460.0 | risk in the 20% least profitable contexts 0.04  [145s]
+   average cost on all draws, one size minus this rule, contexts from most to least profitable: [ 1.5 -0.4  2.1  0.1 -4.  -0.8 -2.6  0.7  4.2  1.1  5.1 11.1  9.8 10.2
+  8.4 12.1  9.4  9.1  9.2 13.3]  violation: [0.09 0.09 0.12 0.06 0.05 0.09 0.06 0.09 0.13 0.1  0.14 0.19 0.18 0.18
+ 0.17 0.04 0.05 0.04 0.04 0.03]  promise, same order: [ 1.7 -0.4  2.4  0.1 -4.2 -0.8 -2.8  0.8  4.5  1.2  5.4 11.8 10.4 10.8
+  8.9 -3.8 -1.6 -2.2 -1.5 -0.3]
+C. ideal rule for promise only, counted violations, price of risk 98 violation 0.096 | feasible draws: average -459.0 VaR90 -236.0 CVaR90 -195.3 | all draws: -460.1 -236.3 -197.3 | promise -460.6 | risk in the 20% least profitable contexts 0.05  [235s]
+   average cost on all draws, one size minus this rule, contexts from most to least profitable: [ 1.2 -0.5  0.4  0.1 -4.4 -1.  -2.8 -0.2  2.7 -0.   5.  10.5  9.4  9.9
+  8.1  2.8  1.3  2.3  2.2  4.2]  violation: [0.08 0.09 0.09 0.06 0.04 0.09 0.05 0.08 0.11 0.08 0.14 0.19 0.17 0.18
+ 0.17 0.07 0.05 0.06 0.06 0.04]  promise, same order: [ 1.4 -0.5  0.5  0.1 -4.6 -1.  -3.  -0.2  2.9  0.   5.3 11.3 10.  10.6
+  8.7  2.4  1.   2.   1.8  3.9]
+
+python lro_inventory.py 200 20 D   (45 s of CPU)
+D. formula for the promise, 200 contexts: W 7.93 x KL 0.473 (between contexts 0.083, between rows 0.389) = 3.75, that is 0.82% of the promise ; share of price on rows w <= s: 17%, of risk: 37%
+
+python lro_inventory.py 200 20 E   (262 s of CPU)
+E. one size 2.21, 100 contexts, same violation as the next rule    violation 0.089 | feasible draws: average -456.1 VaR90 -259.0 CVaR90 -195.9 | all draws: -456.5 -259.0 -197.8 | promise -457.0 | risk in the 20% least profitable contexts 0.07  [255s]
+E. ideal rule, promise + average, counted violations, price 183    violation 0.090 | feasible draws: average -458.5 VaR90 -266.8 CVaR90 -203.1 | all draws: -461.1 -274.1 -207.7 | promise -458.2 | risk in the 20% least profitable contexts 0.04  [255s]
+E. one size 2.18, 100 contexts, same violation as the next rule    violation 0.095 | feasible draws: average -456.5 VaR90 -259.3 CVaR90 -196.0 | all draws: -457.0 -259.3 -198.0 | promise -457.4 | risk in the 20% least profitable contexts 0.08  [262s]
+E. ideal rule, promise + average, excess form, price 353           violation 0.096 | feasible draws: average -459.2 VaR90 -272.2 CVaR90 -205.6 | all draws: -456.2 -264.9 -204.1 | promise -456.2 | risk in the 20% least profitable contexts 0.12  [262s]
+
+Paper, Table 1, N=300, feasible draws: Oracle violation .0896 average -456.8 VaR90 -275.4 CVaR90 -207.1 ; LRO (oracle) .0964 -466.1 -315.9 -250.2

@@ -1,0 +1,8 @@
+tight uncertain limits | problems | loss of one size: smallest, median, largest | problems with loss under 1e-6 | formula, solver dual: median | formula, best dual: median, problems under 1e-6
+   0 |   2 | 0.000000 0.0000 0.0000 |   2 | 0.0000 | 0.0000, 2
+   1 |  33 | 0.000000 0.0000 0.3107 |  21 | 0.0638 | 0.0000, 25
+   2 |  25 | 0.000547 0.0387 0.4216 |   0 | 0.0723 | 0.0388, 0
+   3 |   3 | 0.021296 0.0285 0.0566 |   0 | 0.0251 | 0.0251, 0
+   solver dual: all 36 problems with a real loss: true loss / formula, median 0.51, 10% to 90%: 0.03 to 1.16; correlation 0.561
+   best dual: all 36 problems with a real loss: true loss / formula, median 1.14, 10% to 90%: 0.70 to 1.18; correlation 0.781
+4.2s of CPU

@@ -1,0 +1,2 @@
+uc_1_0.pkl | 9 days | one size 2.50, violation 0.099 | protection costs 1.45% of total | best split saves 10% of protection (range 8-14) | bound from the prices of one solve 11% (range 9-15) | hours with a price 17 | 5s
+uc_1_1.pkl | 9 days | one size 2.52, violation 0.099 | protection costs 1.62% of total | best split saves 10% of protection (range 7-13) | bound from the prices of one solve 10% (range 8-13) | hours with a price 18 | 9s
