@@ -5,3 +5,19 @@ __pycache__/
 .ipynb_checkpoints/
 /out/
 slurm-*.out
+
+# result files stay on disk only
+*.pkl
+*.log
+*.err
+/dfl_when/checks/*.txt
+/holistic_set/pilots/*.txt
+
+# research group: only the written reports and proofs (.md)
+/research_group/**
+!/research_group/**/
+!/research_group/**/*.md
+/research_group/**/out/
+/research_group/**/data/
+/research_group/**/logs/
+/research_group/**/pylib/

@@ -1,6 +1,0 @@
-context features | extra parameters | n | violations expected | loss found +- s.e. | formula
-   1 | 3 | 500 | 50 | 0.0261 +- 0.0023 | 0.0300
-   1 | 3 | 1500 | 150 | 0.0127 +- 0.0017 | 0.0100
-   4 | 6 | 500 | 50 | 0.0596 +- 0.0049 | 0.0600
-   4 | 6 | 1500 | 150 | 0.0185 +- 0.0017 | 0.0200
-56.9s of CPU

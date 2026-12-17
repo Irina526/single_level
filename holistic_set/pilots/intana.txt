@@ -1,6 +1,0 @@
-whole-number portfolio, est 6 worlds, 18s
-  one     A: return 0.0810, gain +0.0% (0.0), contexts above 20%: 2%, violation range 0.044-0.186 | B: gain +0.0% (0.0) on 97% of contexts | C: true violation 0.094, return 0.0788, gain +0.0% (0.0)
-  step    A: return 0.0845, gain +4.3% (0.4), contexts above 20%: 3%, violation range 0.050-0.170 | B: gain +0.0% (0.4) on 94% of contexts | C: true violation 0.088, return 0.0797, gain +1.1% (4.7)
-  ctx     A: return 0.0878, gain +8.4% (0.7), contexts above 20%: 4%, violation range 0.070-0.160 | B: gain +1.5% (0.3) on 83% of contexts | C: true violation 0.091, return 0.0843, gain +7.0% (2.2)
-  price   A: return 0.0874, gain +7.9% (0.7), contexts above 20%: 4%, violation range 0.070-0.160 | B: gain +1.4% (0.4) on 85% of contexts | C: true violation 0.088, return 0.0823, gain +4.4% (3.6)
-  direct  A: return 0.0898, gain +10.9% (1.4), contexts above 20%: 10%, violation range 0.067-0.162 | B: gain -5.7% (0.4) on 80% of contexts | C: true violation 0.087, return 0.0825, gain +4.7% (2.9)

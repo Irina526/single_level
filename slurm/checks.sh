@@ -7,7 +7,7 @@
 #SBATCH --mem=8G
 #SBATCH --time=01:00:00
 #SBATCH --output=slurm-%j.out
-# Reruns the checks in dfl_when/checks, one after the other (about 15 minutes on one core).
+# Reruns the checks in dfl_when/checks, one after the other (about 45 minutes on one core).
 # Output goes to out/checks/, the saved results in dfl_when/checks/*.txt are not touched.
 #   from the repo root:   sbatch slurm/checks.sh              all checks
 #                         sbatch slurm/checks.sh tight hard   only these
