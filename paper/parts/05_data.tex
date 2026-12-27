@@ -52,8 +52,8 @@ The number $\delta\le1$ depends only on $\Delta$, $m$, $P$ and $q$ and is given 
 
 The proof is in Appendix~\ref{app:data}.
 The loss in part (a) is finite if every error has a mean, and it can be $-\infty$ otherwise.
-Part (a) holds because $T_l(\hat s_l)$ has a beta law whatever the tail is, a fact that also underlies conformal prediction \citep{vovk2005}.
-That an estimated quantile costs an amount of order $1/m$ is known for a single error \citep{kabaila2010}.
+Part (a) holds because $T_l(\hat s_l)$ has a beta law whatever the tail is, a classical fact about tolerance regions that also underlies conformal prediction \citep[Appendix~A]{vovk2012}.
+For a single error in a parametric model it is known that an estimated prediction limit costs an amount of order $1/N$ \citep{kabaila2010}.
 For part (b) we add the total risk to the cost with a multiplier.
 A method then becomes an estimate of the $L$ tail probabilities at $\tau$, its loss becomes the loss function of \citet{james1961} for the reciprocals of these probabilities, and the best estimate under a beta prior can be computed exactly.
 The bound holds for every $N$, but $\delta$ decreases slowly as $m$ grows.

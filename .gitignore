@@ -29,6 +29,9 @@ slurm-*.out
 /paper/*.blg
 /paper/*.out
 /paper/*.toc
+/paper/*.fls
+/paper/*.fdb_latexmk
+/paper/*.synctex.gz
 
 # papers by other people
 /refs/*.pdf

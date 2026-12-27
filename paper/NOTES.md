@@ -94,16 +94,40 @@ Both were added on 26 December, after the experiments above.
 
 Sources are `research_group/learnmult_theorem` (note, two referee reports) and `research_group/repeated_split` (PREREGISTRATION.md, REPORT.md).
 
-## Citations to open before submission
+## Citations
+
+Checked on 27 December by an AI agent, from free copies. Titles, volumes and pages of the journal articles below agree with the publisher records.
+
+**Corrected in the paper**
+
+| Reference | What was wrong |
+|---|---|
+| van Ackooij and Henrion 2014 | We cited Theorem 2.2, which is its number in the preprint. In the journal it is **Theorem 3.10** |
+| Vovk et al. 2005 (book) | Not opened, and not confirmed as the source of the beta law. Replaced by Vovk 2012, arXiv:1209.2673, Appendix A, which states it. The version in the proceedings leaves the appendix out |
+| Kabaila and Syuhada 2010 | Their result is for parametric models and in the sample size. The sentence now says so |
+
+**Opened, and they say what the paper cites them for**
 
 | Reference | What was read |
 |---|---|
-| Hilton and Feigen 1960, Switzky 1965 | Not opened. Known from an abstract and a NASA report |
-| Zhang, Xu, He 2026 | Abstract only. Cite it for nothing else |
-| Everett 1963 | Abstract only |
-| van der Vaart 1998 (used in the proof of Theorem 24), James and Stein 1961, Vovk et al. 2005, Ben-Tal et al. 2009, Bertsimas et al. 2011, Rockafellar 1970 | Not opened, cited for standard facts |
-| van Ackooij and Henrion 2014, 2017, Xie et al. 2022, Bertsimas et al. 2018, Hong et al. 2021 | Read as preprints. Theorem numbers of the journal versions are not checked |
-| Kabaila and Syuhada 2010 | Data confirmed on arXiv, statement read there |
+| Rockafellar and Wets 1998 | Book, Theorem 6.12 and Chapter 14 (14.6, 14.29, 14.36, 14.37) |
+| Ben-Tal et al. 2009 | Book, authors' copy, Definitions 1.2.3 to 1.2.5 |
+| Bertsimas et al. 2011 | arXiv version |
+| Bertsimas, Gupta, Kallus 2018 | Journal version. The levels as decision variables are in its display (10) |
+| van Ackooij and Henrion 2014 | Journal version |
+
+**Confirmed only through other sources. Open these if you can**
+
+| Reference | What we have |
+|---|---|
+| van der Vaart 1998 (used in the proof of Theorem 24) | The two facts in Appendix I are Example 19.7 with Corollary 19.35 (p. 288), and Lemma 19.31 (p. 284), according to lecture slides and an arXiv paper that quote them. Look these up first |
+| Rockafellar 1970, Theorems 28.2 and 28.3 | An arXiv paper states both and cites them by these numbers |
+| van Ackooij and Henrion 2017, Theorem 5.1 | Read in the preprint. The number should be the same in the journal, because a later paper by the same authors cites journal numbers that fit the journal's way of counting |
+| James and Stein 1961 | The loss function and the authorship of the covariance result are confirmed by a later paper |
+| Everett 1963 | Abstract, and a search excerpt of a RAND note that quotes his main theorem (p. 401) |
+| Hilton and Feigen 1960, Switzky 1965 | A NASA review of 1974 describes both papers as we do |
+| Xie et al. 2022, Hong et al. 2021 | Read as preprints. The paper quotes no theorem numbers from them |
+| Zhang, Xu, He 2026 | Abstract only, no free copy found. Cite it for nothing else |
 
 The threshold 0.11 in Theorem 9 of the preprint of Xie et al. does not follow from its proof. The paper does not quote it.
 
