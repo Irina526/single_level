@@ -1,6 +1,6 @@
 # When does decision-focused learning help if the constraints are uncertain? Statements and proofs
 
-Draft 5, 17 December 2026. Draft 4 went through a second round of AI referees (research_group/proofs_simple, research_group/crosscheck_step4). It had false sentences after Theorems 2 and 6 and a wrong second part in Theorem 4. These are corrected here, and the full proofs of Theorems 2 and 6(c) are in Appendices A and B. Theorem 16 is new. A fresh agent refereed it and the other late repairs (research_group/crosscheck_new), and its corrections are in. **No person has checked the proofs.** **Data that multiply the decisions, the average cost, CVaR and the three LRO examples are in theory_general.md (Theorems 10 to 14).** Uses Propositions 1, 4, 5, 6, 8 of ../holistic_set/theory.md (called P1, P4, ...).
+Draft 5, 17 December 2026. Draft 4 went through a second round of AI referees (research_group/proofs_simple, research_group/crosscheck_step4). It had false sentences after Theorems 2 and 6 and a wrong second part in Theorem 4. These are corrected here, and the full proofs of Theorems 2 and 6(c) are in Appendices A and B. Theorem 16 is new. A fresh agent refereed it and the other late repairs (research_group/crosscheck_new), and its corrections are in. **Machine-checked in Lean (../lean/README.md): Theorems 2(a), (a'), (c), (d), 3(a) and (b) for exponential tails, the lower limit in 3(b), 3(c) at fixed prices, 4, 8(a) and 16. No person has checked the other proofs, or that the Lean statements say the same as the text.** **Data that multiply the decisions, the average cost, CVaR and the three LRO examples are in theory_general.md (Theorems 10 to 14).** Uses Propositions 1, 4, 5, 6, 8 of ../holistic_set/theory.md (called P1, P4, ...).
 
 ## 0. Setting
 
@@ -289,7 +289,7 @@ From reports T1, T2, T3 and a few extra searches. "Not found" is not proof of no
 
 # Appendix A. Full proof of Theorem 2
 
-Written by an AI referee (research_group/proofs_simple/repaired.md, Section 1) and gone over by a second one (research_group/crosscheck_step4). **Please check first:** in Step 1 of (a), that the sizes at which a basis is optimal do not depend on c, and in (b), item 2.
+Written by an AI referee (research_group/proofs_simple/repaired.md, Section 1) and gone over by a second one (research_group/crosscheck_step4). **(a), (a'), (c) and (d) are proved in Lean** (../lean), without any assumption on the errors if they are independent and normal, and otherwise given (P1) and Prekopa's theorem. The Lean proof is shorter at two places, see A.5. **Please check first:** (b), item 2, which is not in Lean.
 
 ### A.1 Setting
 
@@ -343,6 +343,8 @@ So rho(c) is the calibrated size for c', z0 its decision, and it is optimal. []
 - **This is the case that matters in practice for designed sets.** A box built from the best margins for one cost c1 has *all* limits tight, and it stays optimal for a whole open set of costs around c1 whenever the best decision sits on n - 1 certain constraints.
 
 ### A.5 Remarks
+
+- **A shorter proof, used in Lean.** *Step 1 without duality:* if z solves LP(c, rho), then c lies in the span of the rows tight at z, because otherwise some direction orthogonal to all of them lowers the cost. For almost every c these rows therefore span R^n, and the pair (rho, z) is the one with the smallest rho among all pairs that make these rows tight, are feasible and meet the target. This description does not contain c. *(a') without cases:* let sigma be the vector of spreads. Replace b by b + u sigma and rho by rho + u: the decision z stays. If z meets the target with equality, its slacks grow with u and the violation falls strictly. So every line in the direction sigma contains at most one bad b for each choice of rows with V(z) = eps, and Fubini gives measure zero, for any number of limits.
 
 - **Log-concavity** is used only to turn "some point of Z has V < eps" into the multiplier rule. For any law with a continuously differentiable joint cdf, (a) holds if at each of the finitely many z0 some direction w has v'w < 0 and d_j'w <= 0 for j in J. A two-scale normal mixture gave no exception in 20,572 cost draws (law "mix").
 - **Costs in a subspace E** (zero costs, epigraph variables). (a) holds for almost every c in E if E is contained neither in the span of any n - 1 rows nor in span(v(z0), d_j : j in J) for any of the finitely many z0. Nothing is guaranteed otherwise: example (i) in Section 2.

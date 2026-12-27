@@ -1,0 +1,156 @@
+\section{Details of the Reserve Study}\label{app:reserve}
+
+\paragraph{Cases.}
+The first study has $20$ cases, four of them controls, from New York, Germany, Italy and Sweden.
+Four cases, one of them a control, use the five nested reserve regions of New York, each of which must be covered from inside.
+The second study has $28$ cases and three further controls from eight systems that the first did not use.
+They are Australia, the Midcontinent system of the United States, Brazil, Belgium, ten European countries, California, the Western United States and Denmark.
+All its cases have one limit per zone.
+Prices are zonal reserve prices in some cases and energy prices or uniform prices in the others.
+The cases of the second study were chosen after we had looked at prices and zone sizes, but before we computed any gain.
+Training and test periods are contiguous in time, and the test period is always the later one.
+Days with errors beyond eight standard deviations are dropped.
+
+\paragraph{Measurement.}
+Gains are measured on the test period in percent of the cost of protection of one size.
+The common shift that sets the joint violation to the target uses the test errors, for every method.
+It serves the comparison and cannot be computed in advance.
+With sizes fixed on earlier data, the test violation of one size lies between $8$ and $18\%$ in the first study and between $8$ and $22\%$ in the second at a target of $10\%$.
+The forecast is the formula evaluated on the training period.
+Its net version subtracts a penalty for the sample size.
+
+\paragraph{Criteria.}
+Three criteria were fixed in advance, each at $10\%$ and at $5\%$ violation.
+The rank correlation between the formula and the realized gain must be at least $0.7$.
+The sign of the net forecast must be right in at least $80\%$ of the cases, where a gain means at least $1\%$.
+Where the formula gives at least $1\%$, the realized gain must lie within a factor of two of it in at least two thirds of the cases.
+Table~\ref{tab:real} shows the outcome.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccccc}
+\toprule
+ & & \multicolumn{2}{c}{First study, 20 cases} & \multicolumn{2}{c}{Second study, 28 cases}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Criterion & Needed & $10\%$ & $5\%$ & $10\%$ & $5\%$\\
+\midrule
+Rank correlation & $0.7$ & $0.14$ & $0.16$ & $0.66$ & $0.77$\\
+Sign right & $80\%$ & $85\%$ & $85\%$ & $79\%$ & $71\%$\\
+Size within a factor of two & two thirds & 10 of 15 & 8 of 15 & 14 of 22 & 15 of 21\\
+\bottomrule
+\end{tabular}
+\caption{The criteria fixed in advance and their outcomes at $10\%$ and $5\%$ violation. A study passes only if all three criteria hold at both levels, and neither study passes. The first study includes its four controls and the second excludes its three. Without controls the rank correlations of the first study are $-0.06$ and $-0.01$.}
+\label{tab:real}
+\end{table}
+
+\paragraph{First study.}
+In three of the four nested cases the formula gives $9$ to $19\%$ at the two targets, and the price split costs $6$ to $33\%$ more than one size.
+The code kept every single risk at or above $0.05\%$, which our plan did not name for this split, and without this floor the loss in one of these cases is $80\%$ instead of $33\%$.
+The fourth is a control, where both numbers are close to zero.
+Without controls the mean gain of the first study is $1.8\%$ over $16$ cases at the $10\%$ target and $2.8\%$ at $5\%$.
+At the $10\%$ target the joint violation is only $40$ to $57\%$ of the sum of the single risks in the nested cases, against $58$ to $92\%$ in the others.
+In the thirteen cases with one limit per zone, without controls, the rank correlation is $0.74$ and $0.66$.
+This split of the cases was made after seeing the results, and it is the reason for the second study.
+
+\paragraph{Repeated split.}
+After both studies we repeated the split in the $20$ cases of the first study.
+Each of $80$ steps computes the prices, the risks and the hazards at the current protections, moves every protection by one tenth of the way in~\eqref{eq:split}, and then shifts all protections so that the joint violation on the training period equals the target.
+The first version takes the risk shares from all violations of a constraint.
+The second replaces $\lambda_lp_l$ by the fall of the joint violation on the training period per unit of protection of constraint $l$, measured between protections $0.1$ standard deviations below and above the current one.
+We developed both on the training period of the nested cases and dropped two others there.
+We had also seen test results of a close relative of the first version, which lost $2$ to $5\%$ in the first two cases and gained $12$ and $10\%$ in the third, so the result of the first version was no real prediction.
+Before we scored them on the test period we fixed eight criteria, and the main one was that the second version loses at most $1\%$ in each nested case at both targets.
+It was met, and Table~\ref{tab:nested} gives the numbers.
+Three further criteria were met, namely that this version reaches at least half of the gain of the direct search in the third nested case, and that neither version does harm in the cases with one limit per zone or in the controls.
+Four were not met.
+The first version lost more than $1\%$ in four of the six comparisons, as we had expected.
+Against our expectation it lost more than half as much as the single pass in one of them, and it still lost $1.2\%$ in one if it is stopped at its lowest training cost.
+Also against our expectation the second version was better than the first in only four of the six comparisons.
+On the $18$ months between the training and the test period, which the study had used only to set sizes, the second version gains between $-0.1$ and $9.2\%$ in the six comparisons, while the single pass loses $7$ to $23\%$.
+In the first two cases the protections of the second version still moved by up to $0.17$ standard deviations during the last $20$ steps, so the split had not settled completely.
+All this is evidence from one power system, since the first nested case is a part of the second and the third has the same errors with other prices.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{Summer afternoons} & \multicolumn{2}{c}{All hours} & \multicolumn{2}{c}{Energy prices}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Split & $10\%$ & $5\%$ & $10\%$ & $5\%$ & $10\%$ & $5\%$\\
+\midrule
+Single pass & $-14.6$ & $-8.3$ & $-32.7$ & $-27.4$ & $-7.6$ & $-5.7$\\
+Repeated, all violations & $-3.4$ & $-4.4$ & $-8.8$ & $-5.6$ & $11.9$ & $10.2$\\
+Repeated, joint violation & $0.3$ & $-0.3$ & $0.3$ & $-0.4$ & $9.8$ & $8.4$\\
+Direct search & $0.5$ & $0.8$ & $-0.3$ & $-0.1$ & $8.6$ & $6.6$\\
+\bottomrule
+\end{tabular}
+\caption{Gain over one size on the test period in the three nested cases of the first study at joint violations of $10$ and $5\%$, in percent of the cost of protection. The first two cases use reserve prices and the third uses energy prices in all hours. The $95\%$ intervals over the test weeks contain zero in the first two cases for the split with the joint violation, and in the first case for the split with all violations.}
+\label{tab:nested}
+\end{table}
+
+\paragraph{Second study.}
+Two of the misses are narrow, since one more correct sign or one more case of the right size would have met the criterion at $10\%$.
+Predicting a gain in every case gets $57$ and $64\%$ of the signs right, against $79$ and $71\%$ for the formula.
+The $28$ cases come from eight systems and share errors within a system, so they are at most eight independent units.
+With one value per system the rank correlation is $0.60$ and $0.62$, which eight points cannot tell apart from zero.
+The $95\%$ interval of the gain lies above zero in $16$ and $14$ of the $28$ cases and below zero in four at each target.
+With only the risks replaced by those of the test period, the rank correlation of the formula with the gains is $0.96$ at both targets, and with only the prices replaced it is $0.42$ and $0.57$.
+
+\paragraph{Direct search.}
+The price split is only one way to choose a protection vector, so we also searched for the best one directly.
+The search minimizes the average cost over all training hours, with the joint violation on these hours equal to the target.
+It starts from one size, the price split and the split with all prices set to one.
+The first study contained such a search from the start.
+In the second study we added it after the other results were known, and we fixed in advance that a difference in the mean gain of less than one point at both targets counts as a tie.
+The search gains $1.7\%$ on average at both targets, against $1.8$ and $1.9\%$ for the price split, so the two tie.
+It is better in $15$ of the $28$ cases at each target, and the difference ranges from $-2.4$ to $3.5$ points at $10\%$.
+The $95\%$ interval of the mean difference over the test weeks is $-0.4$ to $0.1$ points at both targets.
+On the training hours themselves the search gains $3.1$ and $3.0\%$.
+A search on the test hours gains $5.5$ and $5.2\%$.
+This is what the best protection vector would have gained in hindsight, up to the accuracy of the search.
+
+\paragraph{Prices and zone sizes.}
+Most of the gain in the second study comes from the different sizes of the zones.
+A split that is computed with all prices set to one gains $1.1\%$ on average at the $10\%$ target, against $1.8\%$ with the true prices.
+In the median case with prices by zone the two differ by $0.3$ percentage points at $10\%$ and by $0.1$ at $5\%$.
+We had fixed a test in advance of whether prices add at least one point at the median.
+It failed over the $25$ cases with prices by zone and held in the eight cases in which these prices differ strongly.
+There prices add $1.9$ points at the median at $10\%$ and $1.6$ at $5\%$, with a range from $-9.3$ to $14.3$ at $10\%$.
+The formula is too high even without drift.
+On the data on which the split is learned, it gives $3.4\%$ on average and the gain is $2.3\%$.
+
+\paragraph{Partial moves.}
+Table~\ref{tab:half} gives the numbers behind the right panel of Figure~\ref{fig:reserve}.
+With all training data, half a move gains $1.84$ and $1.71\%$ on average at the two targets and the full move $1.85$ and $1.87\%$.
+Half a move keeps at least half of the gain of the full move in $25$ and $23$ of the $28$ cases, and the exceptions miss by at most $0.32\%$ of the cost of protection.
+Exceptions are possible because the target is counted at the decision.
+The approximation~\eqref{eq:partial} predicts that half a move breaks even at a third of the data that the full move needs, and the observed median ratios are $0.30$ and $0.35$ over the $15$ and $16$ cases in which both break even within $32$ weeks.
+It also predicts that the full move overtakes half a move at three times its own break-even point.
+The observed median ratios are $2.2$ and $2.1$, but they leave out $7$ of $17$ and $10$ of $18$ cases in which the full move does not overtake within $32$ weeks.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rcccccc}
+\toprule
+ & \multicolumn{3}{c}{$10\%$ violation} & \multicolumn{3}{c}{$5\%$ violation}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Training weeks & Half & Full & Half better & Half & Full & Half better\\
+\midrule
+2 & $-0.6$ & $-5.3$ & 28 of 28 & $-0.9$ & $-5.7$ & 28 of 28\\
+4 & $0.2$ & $-2.9$ & 27 of 28 & $0.0$ & $-3.2$ & 28 of 28\\
+8 & $0.9$ & $-0.9$ & 24 of 28 & $0.6$ & $-1.4$ & 27 of 28\\
+32 & $1.5$ & $0.9$ & 17 of 27 & $1.4$ & $0.8$ & 20 of 27\\
+\bottomrule
+\end{tabular}
+\caption{Gain over one size on the test period of the second study, in percent of the cost of protection, when the price split is learned from a few training weeks. Means over the cases and over $100$ random draws of the weeks, scored on at most $8{,}000$ evenly spaced hours of the test period. Half is the move halfway from one size to the learned split.}
+\label{tab:half}
+\end{table}
+
+\paragraph{Limits.}
+The model is stylized.
+Reserve covers forecast errors only and not outages, the exchange between zones is fixed ahead, and in most cases the cost of reserve is taken from energy prices.
+The targets of $10$ and $5\%$ are looser than the $1\%$ of European rules.
+At $1\%$ the price split gains $1.0\%$ on average over the $28$ cases and raises the cost in ten of them.
+On the sixteen cases with enough test hours, the rank correlation is $0.31$ at this target.
+For seven of the $28$ cases it is plausible but not verified that the forecasts were made before the day.
+Without the rule that drops days with large errors, all six criteria of the second study fail.

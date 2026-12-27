@@ -1,0 +1,49 @@
+\section{Proofs and Further Results for Section~\ref{sec:cost}}\label{app:move}
+
+\subsection{Proof of the Converse in Theorem~\ref{thm:cost}(d)}
+Suppose that no vector of prices at $s_0$ is zero or has $q=\pi$.
+Then the set $D$ of all vectors of prices, which is the subdifferential of the convex function $C$ at $s_0$, does not meet the ray $\{k\,(\lambda_1p_1,\dots,\lambda_Lp_L)\mid k\ge0\}$.
+Since $C$ is finite near $s_0$, the set $D$ is compact, and a separating hyperplane gives $v\in\R^L$ with $g^\top v<0$ for all $g\in D$ and $\sum_l\lambda_lp_lv_l\ge0$.
+Adding a small multiple of $\ones$ to $v$ keeps the first property and makes the second sum positive.
+The derivative of $C$ at $s_0$ in the direction $v$ is $\max_{g\in D}g^\top v<0$, and that of $R$ is $-\sum_l\lambda_lp_lv_l<0$.
+A small step from $s_0$ along $v$ therefore lowers the cost and the total risk.
+\qed
+
+\subsection{Prices That Move}
+
+When uncertain constraints share decision variables, the prices change with the protection vector.
+The next statement brackets the loss of one size between two quadratic models of the cost.
+
+\begin{proposition}[Two-sided bounds]\label{prop:move}
+Let $\mathcal S$ be a set of protection vectors on which $C$ attains its minimum.
+For a symmetric matrix $M$ let $Q_M(s)=g^\top(s_0-s)-\tfrac12(s-s_0)^\top M(s-s_0)$.
+Suppose that $C(s)\ge C(s_0)-Q_{M_1}(s)$ for all $s\in\mathcal S$, and that $C(s_2)\le C(s_0)-Q_{M_2}(s_2)$ at a point $s_2\in\mathcal S$ that maximizes $Q_{M_2}$ over $\mathcal S$.
+Then
+\[
+\max_{s\in\mathcal S}Q_{M_2}(s)\;\le\;C(s_0)-\min_{s\in\mathcal S}C(s)\;\le\;\sup_{s\in\mathcal S}Q_{M_1}(s).
+\]
+\end{proposition}
+\begin{proof}
+For the right inequality maximize $C(s_0)-C(s)\le Q_{M_1}(s)$ over $\mathcal S$.
+For the left one use $\min_{\mathcal S}C\le C(s_2)$.
+\end{proof}
+
+Table~\ref{tab:move} shows the effect in packing problems with ten uncertain constraints, in which each item loads one, five or all ten of them.
+The matrix $M$ is estimated from the change of the dual prices over moves of $0.3$.
+When every item loads every constraint, the formula with fixed prices overstates the gain by a factor of about five, and the quadratic model follows the true gain.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccc}
+\toprule
+Constraints loaded by each item & Fixed prices & Moving prices & Best protection vector\\
+\midrule
+1 of 10 & 3.3 & 3.8 & 3.8\\
+5 of 10 & 3.6 & 3.5 & 3.3\\
+10 of 10, first instance & 4.9 & 1.1 & 0.9\\
+10 of 10, second instance & 6.2 & 1.4 & 1.3\\
+\bottomrule
+\end{tabular}
+\caption{Gain over one size in percent of the one-size value, with the target in every context. The first column is the formula of Theorem~\ref{thm:cost} for exponential tails, the second is the quadratic model of Proposition~\ref{prop:move} for normal tails, and the third is the best protection vector found numerically.}
+\label{tab:move}
+\end{table}

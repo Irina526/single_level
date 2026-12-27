@@ -1,0 +1,58 @@
+\section{One Tight Uncertain Constraint}\label{app:k1}
+
+If exactly one uncertain constraint is tight at the calibrated decision, one size can be optimal or not.
+The next proposition characterizes the costs for which it is optimal.
+
+\begin{proposition}[One tight uncertain constraint]\label{prop:k1}
+Let Assumption~\ref{ass:law} hold.
+Let $(\rho,z_0)$ be a calibrated pair for some cost, with $\rho>\rmin$ and $V(z_0)=\varepsilon$.
+Suppose that exactly $n$ constraints are tight at $z_0$, namely the uncertain constraint $l=1$ and $n-1$ certain constraints, and that their normals $a_1$ and $H_j$, $j\in\mathcal J(z_0)$, are linearly independent.
+Let $v=\nabla V(z_0)=\sum_l\partial_lG(s(z_0))\,a_l/\sigma_l$.
+\begin{enumerate}[label=(\alph*)]
+\item For every cost $c$, the decision $z_0$ minimizes $c^\top z$ over $\{z\in Z\mid V(z)\le\varepsilon\}$ if and only if $-c\in\cone\{v,H_j\mid j\in\mathcal J(z_0)\}$.
+\item Let $w$ be the direction with $a_1^\top w=-\sigma_1$ and $H_j^\top w=0$ for $j\in\mathcal J(z_0)$, and suppose $v^\top w\ne0$. Then there is a nonempty open set of costs $c'$ for which $(\rho,z_0)$ is a calibrated pair and $z_0$ is not strictly suboptimal.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Write $\mathcal J=\mathcal J(z_0)$ and $F=\{z\mid V(z)\le\varepsilon\}=\{z\mid\eta(z)\le0\}$ with $\eta$ from Lemma~\ref{lem:law}.
+Then $\eta(z_0)=0$ and $\nabla\eta(z_0)$ is a positive multiple of $v$.
+
+(a) The set $F$ is convex, $Z$ is a polyhedron, and Assumption~\ref{ass:law}(iii) provides a point of $Z$ with $\eta<0$.
+The claim is the multiplier rule for convex programs \citep[Theorems~28.2 and~28.3]{rockafellar1970}.
+
+(b) The vectors $a_1$ and $H_j$, $j\in\mathcal J$, form a basis of $\R^n$.
+Write $v=\beta a_1+\sum_{j\in\mathcal J}\gamma_jH_j$, so that $v^\top w=-\beta\sigma_1$.
+Let $z(\rho')=z_0+(\rho'-\rho)w$ be the point at which the $n$ constraints stay tight at size $\rho'$.
+For $\rho'$ slightly below $\rho$ it is feasible for $\LP(c,\rho'\ones)$, and it solves this problem by Lemma~\ref{lem:lp}(iii).
+By calibration $V(z(\rho'))>\varepsilon=V(z(\rho))$, so the derivative $v^\top w$ of $V(z(\rho'))$ at $\rho'=\rho$ is at most zero.
+With $v^\top w\ne0$ this gives $\beta>0$, and then $v$ and the $H_j$ also form a basis.
+
+Let $O$ be the set of costs $c'$ for which $-c'$ lies in the interior of $\cone\{v,H_j\mid j\in\mathcal J\}$ and in the interior of $\cone\{a_1,H_j\mid j\in\mathcal J\}$.
+It is open.
+It is not empty, because $v+m\sum_jH_j=\beta a_1+\sum_j(\gamma_j+m)H_j$ has positive coordinates in both bases for large $m$.
+Let $c'\in O$.
+
+First, $z_0$ is the unique minimizer of $c'^\top z$ over $F\cap Z$.
+For $z$ in this set, $v^\top(z-z_0)\le0$ by convexity of $\eta$ and $H_j^\top(z-z_0)\le0$ for $j\in\mathcal J$.
+The number $c'^\top(z-z_0)$ is minus a positive combination of these $n$ quantities, so it is nonnegative, and it is zero only if all of them vanish, that is for $z=z_0$.
+In the same way $z_0$ solves $\LP(c',\rho\ones)$, using the basis $a_1,H_j$.
+
+Second, no smaller size meets the target for $c'$.
+Let $\rmin\le\rho'<\rho$ and let $z'$ solve $\LP(c',\rho'\ones)$ with $V(z')\le\varepsilon$.
+Since $z_0$ is feasible at size $\rho'$, $c'^\top z'\le c'^\top z_0$, and by the first step $z'=z_0$.
+At size $\rho'$ no uncertain constraint is tight at $z_0$.
+The direction $-w/\sigma_1$ has $H_j^\top(-w/\sigma_1)=0$ on the tight set and $c'^\top(-w/\sigma_1)<0$, because the coefficient of $a_1$ in $-c'$ is positive.
+This contradicts Lemma~\ref{lem:lp}(i).
+
+So $(\rho,z_0)$ is a calibrated pair for $c'$, and by the first step no decision that meets the target is cheaper.
+\end{proof}
+
+The rank condition of Theorem~\ref{thm:never}(a) and the words ``almost every $b$'' in part (b) cannot be dropped either.
+
+\begin{example}[A degenerate right-hand side]\label{ex:box}
+In Example~\ref{ex:k1} replace $2.7$ by $1+\Phi^{-1}(\sqrt{0.9})\approx2.632$, where $\Phi$ is the standard normal distribution function.
+The calibrated size is then $\rho=\Phi^{-1}(\sqrt{0.9})\approx1.632$, and both uncertain constraints and the certain constraint $z_2\le1$ are tight at its decision.
+The rank in Theorem~\ref{thm:never}(a) is $n-1$, and one size is optimal for every $\gamma\ge1$.
+By part (b) such right-hand sides form a set of measure zero.
+\end{example}

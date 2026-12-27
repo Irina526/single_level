@@ -1,0 +1,91 @@
+\section{One Size Is Almost Never Optimal}\label{sec:never}
+
+In this section we ask when a calibrated size is strictly suboptimal although the statistical model behind it is exactly right.
+The answer depends on the number of uncertain constraints that are tight at its decision.
+With one uncertain constraint and a target in every context nothing can be gained, and with two tight uncertain constraints something can almost always be gained.
+
+\subsection{One Uncertain Constraint}
+With one uncertain constraint and a target in every context, one size is all that is needed.
+This fact is well known, and we state it in a form that also covers data that multiply the decision.
+
+\begin{proposition}[One uncertain constraint]\label{prop:one}
+Let $L=1$ and let the target hold in every context.
+Allow any set $Z\subset\R^n$, any cost function, and a spread $\sigma(z)>0$ that depends on the decision.
+Suppose that $T$ is continuous and strictly decreasing and that $T(\rho_\varepsilon)=\varepsilon$.
+Then a decision $z\in Z$ has violation at most $\varepsilon$ if and only if $a^\top z+\rho_\varepsilon\,\sigma(z)\le b$.
+So the set of size $\rho_\varepsilon$ has the feasible region of the chance-constrained problem, and no set whose decision meets the target gives a lower cost.
+\end{proposition}
+\begin{proof}
+The violation of $z$ is $T\bigl((b-a^\top z)/\sigma(z)\bigr)$, which is at most $\varepsilon$ if and only if $(b-a^\top z)/\sigma(z)\ge \rho_\varepsilon$.
+\end{proof}
+
+For elliptical data that multiply the decision, the statement also holds at decisions whose spread vanishes.
+There the constraint fails with probability zero or one, and $\varepsilon<1$, so the target is met exactly when $a^\top z\le b$.
+
+Decision focus therefore needs several uncertain constraints, which we treat next, or a target on average over contexts, which we treat in Section~\ref{sec:contexts}.
+
+\subsection{Several Uncertain Constraints}
+We make the following assumption.
+
+\begin{assumption}\label{ass:law}
+The following three conditions hold.
+\begin{enumerate}[label=(\roman*),nosep]
+\item The set $Z$ is a polyhedron and the spreads $\sigma_l>0$ are constants.
+\item The error vector $\xi$ has a density that is positive on $\R^L$ and log-concave.
+\item Some $z\in Z$ has $V(z)<\varepsilon$, where $0<\varepsilon<1$.
+\end{enumerate}
+\end{assumption}
+
+A normal law with a nonsingular covariance matrix satisfies (ii), with any correlation.
+Perfectly correlated errors have no density and are excluded.
+For a decision $z$ and a size $\rho$ we write
+\[
+\mathcal J(z)=\{j\mid H_j^\top z=h_j\},\qquad \mathcal K_\rho(z)=\{l\mid a_l^\top z=b_l-\rho\sigma_l\}
+\]
+for the certain and the uncertain constraints that are tight.
+``Almost every'' refers to Lebesgue measure.
+
+\begin{theorem}[Two tight uncertain constraints]\label{thm:never}
+Let Assumption~\ref{ass:law} hold and fix $\rmin$.
+\begin{enumerate}[label=(\alph*)]
+\item Fix all data except the cost. For almost every $c\in\R^n$, the decision $z_0$ of every calibrated pair $(\rho,z_0)$ for $c$ with $\rank\{H_j\mid j\in\mathcal J(z_0)\}\le n-2$ is strictly suboptimal. In particular $z_0$ is strictly suboptimal if $|\mathcal J(z_0)|+|\mathcal K_\rho(z_0)|=n$ and $|\mathcal K_\rho(z_0)|\ge2$.
+\item Fix all data except the right-hand side $b$ and the cost. For almost every $b\in\R^L$ that satisfies Assumption~\ref{ass:law}(iii) and almost every $c\in\R^n$, the decision $z_0$ of every calibrated pair $(\rho,z_0)$ with $|\mathcal K_\rho(z_0)|\ge2$ is strictly suboptimal.
+\item Fix any protection vector $s\in\R^L$ and all data except $b$ and $c$. For almost every $b\in\R^L$ that satisfies Assumption~\ref{ass:law}(iii) and almost every $c\in\R^n$, every solution $z$ of $\LP(c,s)$ that has $V(z)\le\varepsilon$ and leaves at least two uncertain constraints tight is strictly suboptimal.
+\item If $z$ solves $\LP(c,s)$ for some $s$ and no uncertain constraint is tight at $z$, then $z$ minimizes $c^\top z$ over $Z$. No set gives a lower cost.
+\end{enumerate}
+\end{theorem}
+
+The proof is in Appendix~\ref{app:never}.
+Part (a) says that two tight uncertain constraints are enough at a nondegenerate vertex, and part (b) says that nondegeneracy is the normal case.
+Part (c) extends the statement from the calibrated size to every set that is fixed before the cost and the right-hand side are known, whatever its shape, because such a set acts only through its protection vector.
+A perfect statistical model therefore does not make the statistical set optimal.
+With two or more tight uncertain constraints, the question is therefore not whether decision focus helps but how much it helps, and how much of the gain can be learned from data.
+Sections~\ref{sec:cost} and~\ref{sec:data} answer these two questions.
+
+\paragraph{Idea of the proof.}
+The decisions with joint violation at most $\varepsilon$ form a convex set with a smooth boundary, because $\log G$ is concave by the theorem of \citet{prekopa1973}.
+A calibrated decision $z_0$ can be the cheapest point of this set within $Z$ only if the cost lies in the span of the gradient of the violation at $z_0$ and of the normals of the certain constraints that are tight there.
+Under the rank condition of part (a) this span has dimension at most $n-1$, so the costs for which $z_0$ is optimal have measure zero.
+It remains to see that outside a null set of costs only finitely many decisions $z_0$ can occur.
+For almost every cost, the constraints that are tight at a robust solution span $\R^n$.
+The calibrated pair is then the pair with the smallest size among all pairs that make these constraints tight, are feasible and meet the target, and this description does not involve the cost.
+
+\paragraph{Limits of the statement.}
+The words ``almost every'' and ``two'' cannot be dropped, as two examples show.
+The examples use independent standard normal errors and $\varepsilon=10\%$.
+
+\begin{example}[An exceptional cost]\label{ex:sym}
+Maximize $z_1$ subject to $z_1+z_2+\xi_1\le10$ and $z_1-z_2+\xi_2\le10$.
+Both uncertain constraints are tight at the calibrated size, and yet one size is optimal by symmetry.
+This cost vector belongs to the exceptional set of measure zero.
+\end{example}
+
+\begin{example}[One tight uncertain constraint]\label{ex:k1}
+Maximize $z_1+\gamma z_2$ subject to $z_1+\xi_1\le10$, $z_2+\xi_2\le2.7$ and $z_2\le1$.
+The calibrated size is $\rho=1.5716$, and only the first uncertain constraint is tight at its decision, since the second has slack $1.7$.
+One size is optimal for every $\gamma\ge0.80$.
+At $\gamma=0.1$ it loses $11\%$ of the cost of protection.
+\end{example}
+
+With exactly one tight uncertain constraint both answers are therefore possible.
+Proposition~\ref{prop:k1} in Appendix~\ref{app:k1} characterizes the costs for which one size is optimal and shows that they contain a nonempty open set.

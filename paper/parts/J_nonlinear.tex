@@ -1,0 +1,134 @@
+\section{Constraints That Are Not Linear in the Data}\label{app:nonlinear}
+
+Proposition~\ref{prop:reduction}, Theorem~\ref{thm:shares} and Proposition~\ref{prop:one} use that every constraint is linear in the data.
+The violation of a constraint then depends on the decision only through its slack, which is also the only thing that a set of one size constrains.
+For a constraint that is quadratic in the data, a norm of a vector that depends on the data, or a maximum of pieces taken as one constraint, two decisions with the same worst case can have different violations.
+This appendix treats one such constraint $\psi(z,u)\le0$ in one context.
+The proofs are at the end.
+
+\begin{lemma}[Gradient of the violation]\label{lem:gradNL}
+Let $u$ have a density $\phi$, let $\psi$ be continuous, and let the boundary $\mathcal M=\{u\mid\psi(z_0,u)=0\}$ be compact and nonempty.
+Let $\psi$ be continuously differentiable near $\{z_0\}\times\mathcal M$ with $\nabla_u\psi(z_0,u)\ne0$ on $\mathcal M$, and let $\phi$ be bounded near $\mathcal M$ and continuous at almost every point of $\mathcal M$ with respect to surface measure.
+Outside every neighborhood of $\mathcal M$ let $|\psi(z_0,\cdot)|$ be bounded away from zero and let $\psi(z,\cdot)$ converge uniformly to $\psi(z_0,\cdot)$ as $z\to z_0$.
+Then $V(z)=\Prob(\psi(z,u)>0)$ is differentiable at $z_0$ and
+\begin{equation}\label{eq:gradNL}
+\nabla V(z_0)=\int_{\mathcal M}\nabla_z\psi(z_0,u)\,\frac{\phi(u)}{\|\nabla_u\psi(z_0,u)\|}\,dS(u).
+\end{equation}
+Let $\omega$ be the integral of the weight $\phi/\|\nabla_u\psi\|$ over $\mathcal M$.
+If $\omega>0$, the gradient is $\omega\,a^{\mathrm{crit}}$, where $a^{\mathrm{crit}}$ is the mean of $\nabla_z\psi(z_0,u)$ given that the constraint is at its limit.
+\end{lemma}
+
+Formulas of this kind are known \citep{vanackooij2014}.
+The lemma does not cover unbounded boundaries, such as hyperplanes, parabolas and the boundary of a quadratic constraint whose matrix is not definite, and it does not cover a maximum of pieces, whose boundary has corners.
+For linear constraints Lemma~\ref{lem:gradV} takes its place, and in Example~\ref{ex:parabola} one can differentiate under the expectation.
+
+\begin{theorem}[One constraint that is not linear in the data]\label{thm:oneNL}
+Let there be one uncertain constraint, a target in the context and no weight on the average cost.
+Let $z_0$ be the decision of the calibrated size, and let $\nabla V(z_0)=\omega\,a^{\mathrm{crit}}$ with $\omega>0$ and $a^{\mathrm{crit}}$ as in Lemma~\ref{lem:gradNL}.
+Let the robust problem have a dual price $y\ge0$ and a probability measure $\mu$ on its worst-case points with $-\nabla t=y\,a^{\mathrm{wc}}+\zeta$, where $a^{\mathrm{wc}}=\int\nabla_z\psi(z_0,u)\,\mu(du)$ and $\zeta\in N_x$.
+Then for every $\kappa$
+\begin{equation}\label{eq:oneNL}
+-\nabla t-\kappa\,\nabla V(z_0)=\zeta+(y-\kappa\,\omega)\,a^{\mathrm{wc}}+\kappa\,\omega\,(a^{\mathrm{wc}}-a^{\mathrm{crit}}).
+\end{equation}
+If $y>0$, $N_x$ is a linear subspace, and $a^{\mathrm{wc}}$ and $a^{\mathrm{crit}}$ are linearly independent modulo $N_x$, then under the differentiability and regularity conditions of Theorem~\ref{thm:test}(a) the calibrated size is not optimal.
+\end{theorem}
+
+The set of one size prices the constraint at the points of the ellipsoid at which the constraint is largest.
+The risk reacts to all data at which the constraint is exactly at its limit, in proportion to their density.
+For a tight constraint that is linear in elliptical data the two gradients agree.
+For other constraints they can differ, because the decision changes the shape of the set of harmless data and not only its distance from the center.
+A single uncertain constraint can then be enough for a gain.
+The fourth source of Theorem~\ref{thm:test}(c) is then present with a target in every context.
+The condition is necessary for optimality and not sufficient.
+
+\begin{example}[A curved constraint]\label{ex:parabola}
+Let $v$ be a standard normal vector in the plane.
+Choose $z_1$ and $z_2\ge0$ to minimize $z_1-0.75\,z_2$ subject to $v_1+\frac{z_2}2v_2^2\le z_1$ with a violation of at most $5\%$.
+The constraint is affine in the decision and convex in the data.
+The calibrated size $\rho=2.066$ returns $z=(2.114,0.601)$ at the cost $1.663$.
+The best decision is $z=(1.807,0.261)$ at the cost $1.611$, a gain of $3.1\%$ of the cost.
+At the one-size decision $a^{\mathrm{wc}}=(-1,0.75)$ and $a^{\mathrm{crit}}=(-1,1.04)$.
+The calibrated ball contains $88\%$ of the data.
+\end{example}
+
+\begin{proposition}[When one size is still enough]\label{prop:reduceNL}
+Let there be one uncertain constraint and a target $\varepsilon<1/2$ in the context, with any cost and any set $Z$.
+In each of the following cases some size has the feasible region of the chance-constrained problem.
+\begin{enumerate}[label=(\alph*)]
+\item We have $\psi(z,u)=\chi(d(z)^\top u+e(z),z)$, where $\chi$ is nondecreasing and left-continuous in its first argument for every $z$, the data are elliptical, $\sigma(z)=\|\Sigma^{1/2}d(z)\|>0$ on $Z$, and $T$ is continuous and strictly decreasing with $T(\rho_\varepsilon)=\varepsilon$.
+\item We have $\psi(z,u)=\chi(z,r(u))$, where the statistic $r$ is continuous and does not depend on the decision and $\chi$ is nondecreasing and left-continuous in $r$. The law of the data is arbitrary. The $(1-\varepsilon)$-quantile of $r(u)$ is below the supremum of $r$ and at least the value of $r$ at the center of the ellipsoids, which have a fixed center and any fixed positive definite shape.
+\end{enumerate}
+If in case (b) the value of $r$ at the center is above the quantile, every size is more conservative than the target requires.
+\end{proposition}
+
+A constraint that is radial about the mean and increasing in the radius is of type (b).
+In case (b) the calibrated ellipsoid covers at most as much of the data as the sublevel set of the statistic at the quantile.
+It has the same largest value of the statistic, which is all that the decision sees.
+
+\paragraph{Which sets reach the best decision.} Let $z^\star$ be the best decision and let $U^\star$ be the set of all data for which $z^\star$ satisfies its constraint, as in Appendix~\ref{app:elliptical}. This set reaches the best decision for constraints of any form, since its construction uses no linearity.
+For a quadratic constraint $\frac12u^\top Q(z)u+d(z)^\top u+e(z)\le0$ whose matrix $Q(z^\star)$ is positive definite at the best decision, $U^\star$ is an ellipsoid with center $-Q(z^\star)^{-1}d(z^\star)$ and shape $Q(z^\star)^{-1}$.
+So an ellipsoid whose center and shape are free loses nothing, and it has the shape of the constraint and not that of the data.
+For a constraint that is concave in the data $U^\star$ is in general not convex, and no convex set need reach the best decision.
+Let $u$ be standard normal, let the decision be a gap $(\alpha,\beta)$ into which $u$ must not fall, with constraint $-(u-\alpha)(u-\beta)\le0$, cost $\frac12(\alpha+1)^2+\frac12(\beta-1)^2$ and a target of $10\%$.
+The best decision costs $0.764$ and the best convex set $1.000$.
+
+\paragraph{How large the gain is.} We have numerical observations only.
+We added a quadratic term of relative size $\eta$ to a linear constraint in a problem with three decisions and three normal data.
+At a target of $10\%$ the loss of one size grew like $\eta^2$ for small $\eta$, for an indefinite, a concave and a convex term.
+At $\eta=0.32$, where the quadratic part is about as large as the linear one, it reached $11\%$ of the cost of protection for the indefinite term, $3.4\%$ for the concave one and $0.3\%$ for the convex one.
+In a second problem with two data the numbers are $0.03$, $3.7$ and $0.03\%$.
+The largest loss in all problems that we solved was $17\%$, for a constraint that bounds a norm.
+The loss was zero where every decision reduces to a single item, and below $0.002\%$ for products of two uncertain factors.
+
+\paragraph{Relation to structural reliability.} To judge a constraint that is not linear in the data by the failure point nearest to the mean is the first-order reliability method of structural engineering \citep[see][Section~2.2]{tong2022}, and corrections for the curvature of the failure surface are classical there.
+That a ball of the smallest safe size can be exact for one cost and too conservative for others can be read off an example of \citet{lubin2016twosided}.
+What is added here is the comparison with the best set and the condition of Theorem~\ref{thm:oneNL}.
+
+\subsection*{Proofs}
+\emph{Proof of Lemma~\ref{lem:gradNL}.} \emph{Step 1, charts.} Near a point of $\mathcal M$ some partial derivative $\partial\psi/\partial u_i$ of $\psi(z_0,\cdot)$ is not zero.
+By the inverse function theorem $u\mapsto(u_{-i},\psi(z_0,u))$, where $u_{-i}$ is $u$ without the entry $i$, is a diffeomorphism near this point, with a Jacobian $|\partial\psi/\partial u_i|$ that is bounded away from zero.
+Finitely many such neighborhoods $B_j$ cover $\mathcal M$.
+We take them so small that $\phi$ is bounded on each $B_j$ and that $\psi$ is continuously differentiable near the closure of $\{z_0\}\times B_j$.
+Take continuous functions $\chi_j\ge0$ with compact support in $B_j$ that sum to one near $\mathcal M$.
+
+\emph{Step 2, away from the boundary.} There $|\psi(z_0,\cdot)|$ is bounded away from zero and $\psi(z,\cdot)$ is uniformly close to it, so the constraint does not change its status for $z$ near $z_0$.
+Hence $V(z)-V(z_0)$ is the sum over $j$ of $I_j=\int\chi_j\,\bigl[\ones\{\psi(z,u)>0\}-\ones\{\psi(z_0,u)>0\}\bigr]\phi\,du$.
+
+\emph{Step 3, one chart.} Let $z=z_0+\delta$, $\tau=\|\delta\|$ and $\Delta(u)=\psi(z_0+\delta,u)-\psi(z_0,u)$.
+On the support of $\chi_j$ we have $|\Delta|\le K\tau$ for a constant $K$, and $\Delta/\tau-\nabla_z\psi(z_0,u)^\top\delta/\tau$ tends to zero uniformly.
+In the coordinates $(w,y)$ of the chart the bracket is $\ones\{y+\Delta>0\}-\ones\{y>0\}$, which vanishes for $|y|>K\tau$.
+With $y=\tau r$,
+\[
+\frac{I_j}\tau=\int dw\int_{-K}^{K}dr\;\frac{\chi_j\,\phi}{|\partial\psi/\partial u_i|}\,\bigl[\ones\{r+\Delta/\tau>0\}-\ones\{r>0\}\bigr],
+\]
+where the functions of $u$ are taken at the point with coordinates $(w,\tau r)$.
+
+\emph{Step 4, limit.} Let $\delta/\tau\to\bar\delta$ along a sequence.
+For almost every $w$ the point tends to the point $u_w\in\mathcal M$ with coordinates $(w,0)$, $\phi$ tends to $\phi(u_w)$, and $\Delta/\tau$ tends to $\nabla_z\psi(z_0,u_w)^\top\bar\delta$.
+The integrand is bounded on a bounded set.
+By dominated convergence and $\int(\ones\{r>-a\}-\ones\{r>0\})\,dr=a$, the limit is the integral over $w$ of $\chi_j\,\phi\,\nabla_z\psi^\top\bar\delta/|\partial\psi/\partial u_i|$ at $u_w$.
+On $\mathcal M$ the surface element is $dS=\|\nabla_u\psi\|\,dw/|\partial\psi/\partial u_i|$.
+Summing over $j$ gives~\eqref{eq:gradNL} applied to $\bar\delta$, which is linear in $\bar\delta$.
+Every sequence has such a subsequence, so $V$ is differentiable.
+\qed
+
+\emph{Proof of Theorem~\ref{thm:oneNL}.} The identity follows by inserting the two gradients.
+Suppose that $z_0$ is optimal.
+By Theorem~\ref{thm:test}(a) the left side of~\eqref{eq:oneNL} lies in $N_x$ for some $\kappa\ge0$.
+Then $y\,a^{\mathrm{wc}}-\kappa\,\omega\,a^{\mathrm{crit}}\in N_x$, because $N_x$ is a linear subspace.
+Since $y>0$, this contradicts the independence.
+\qed
+
+\emph{Proof of Proposition~\ref{prop:reduceNL}.} (a) Let $c(z)$ be the supremum of the numbers $w$ with $\chi(w,z)\le0$.
+Since $\chi$ is nondecreasing and left-continuous, the constraint holds if and only if $d(z)^\top u+e(z)\le c(z)$.
+Where $c(z)$ is infinite the constraint always or never holds, for the set and for the risk alike.
+Otherwise this is a constraint that is linear in the data, and the proof of Proposition~\ref{prop:one} applies.
+
+(b) Let $c(z)$ be the supremum of the numbers $w$ with $\chi(z,w)\le0$, so the constraint holds if and only if $r(u)\le c(z)$.
+Let $\bar q$ be the $(1-\varepsilon)$-quantile of $r(u)$, the smallest number with $\Prob(r(u)>\bar q)\le\varepsilon$.
+The chance constraint is $c(z)\ge\bar q$.
+The robust constraint is $c(z)\ge\bar r(\rho)$, where $\bar r(\rho)$ is the largest value of $r$ on the ellipsoid of size $\rho$.
+The function $\bar r$ is continuous and nondecreasing, starts at the value of $r$ at the center and tends to the supremum of $r$.
+So it takes the value $\bar q$ at some size.
+If it starts above $\bar q$, every size demands more than the target.
+\qed

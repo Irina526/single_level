@@ -1,0 +1,104 @@
+\section{Problem Setup}\label{sec:setting}
+
+In this section we introduce the decision problem, describe uncertainty sets by the protection that they give to each constraint, and define what it means to calibrate one size.
+The uncertain data stand on the right-hand side of the constraints here and through Section~\ref{sec:data}.
+Section~\ref{sec:beyond} lets them multiply the decision.
+
+\subsection{Uncertain Constraints}
+A decision-maker observes a context $x$ and then chooses a decision $z\in\R^n$ by solving
+\begin{equation}\label{eq:ideal}
+\begin{array}{ll}
+\text{minimize} & c^\top z\\
+\text{subject to} & a_l^\top z+\sigma_l\xi_l\le b_l,\quad l=1,\dots,L,\\
+& z\in Z.
+\end{array}
+\end{equation}
+The set $Z=\{z\in\R^n \mid H_j^\top z\le h_j,\ j=1,\dots,J\}$ is a polyhedron and collects the \emph{certain} constraints.
+Each of the $L$ \emph{uncertain} constraints carries an error $\sigma_l\xi_l$ that is realized after the decision is made.
+The \emph{spread} $\sigma_l>0$ is a constant and $\xi_l$ is a standardized error with mean zero and variance one.
+The means of the data are absorbed in $b_l$.
+The joint law of $\xi=(\xi_1,\dots,\xi_L)$ does not depend on $z$.
+All data and the law of $\xi$ may depend on the context, and we suppress this dependence until Section~\ref{sec:contexts}.
+
+We write $T_l(s)=\Prob(\xi_l>s)$ for the tail of error $l$, and $G(s)=\Prob(\xi_l\le s_l\text{ for all }l)$ for the joint distribution function at $s\in\R^L$.
+
+\subsection{Uncertainty Sets as Protection Vectors}
+Robust optimization replaces the random error vector $(\sigma_1\xi_1,\dots,\sigma_L\xi_L)$ in~\eqref{eq:ideal} by all points of an uncertainty set $U\subset\R^L$.
+The decision must then satisfy $a_l^\top z+u_l\le b_l$ for all $u\in U$ and all $l$.
+Constraint $l$ contains only the coordinate $u_l$, so a nonempty set enters only through its margins $\sup_{u\in U}u_l$, which we take to be finite.
+We write the margin of constraint $l$ as $\sigma_l s_l$ and call $s\in\R^L$ the \emph{protection vector} of the set.
+Constraint $l$ is protected against $s_l$ standard deviations of its error, and the robust problem is the linear program
+\begin{equation}\label{eq:lp}
+\LP(c,s)\qquad
+\begin{array}{ll}
+\text{minimize} & c^\top z\\
+\text{subject to} & a_l^\top z\le b_l-\sigma_l s_l,\quad l=1,\dots,L,\\
+& z\in Z.
+\end{array}
+\end{equation}
+We write $C(s)$ for its optimal value, with $C(s)=+\infty$ if it is infeasible.
+Every uncertainty set for the right-hand sides, of any shape and trained in any way, thus acts as a protection vector, and a policy that maps contexts to sets acts as a function $s(x)$.
+Our results are stated for protection vectors and therefore hold for all such sets and all training methods.
+We call $C(s)-C(0)$ the \emph{cost of protection} of the set.
+It is what the decision-maker pays for not planning with the mean values alone, and we report all losses relative to it unless we say otherwise.
+
+\begin{definition}[One size]\label{def:onesize}
+A set has \emph{one size} if its protection vector is $s=\rho\ones$ for a number $\rho$, which we call its size.
+\end{definition}
+
+An ellipsoid $\{u\mid u^\top\Sigma^{-1}u\le\rho^2\}$ built from the covariance matrix $\Sigma$ of the errors has the margin $\rho\sqrt{\Sigma_{ll}}=\rho\sigma_l$ in constraint $l$, so it has one size.
+A box with half-widths $\rho\sigma_l$ has one size as well.
+If the standardized errors all have the same law, one size lets all constraints that bind fail equally often.
+The usual two-step procedure fits the shape of the set to data and then calibrates the single number $\rho$.
+This is the estimate-then-optimize approach in robust optimization.
+In contrast, a \emph{decision-focused} method chooses the whole vector $s$, possibly as a function of the context, in order to lower the cost of the decision.
+Such a method may also end with a calibration of the size.
+If the shape of a set around the mean is trained on the cost and its size is then calibrated, the protection vector is a multiple of a trained vector, and the set has one size in our sense only if all entries of this vector are equal.
+The definition thus concerns how the protection is divided among the constraints and not how the size is found.
+
+\begin{remark}[The class of sets]\label{rem:class}
+We consider sets in the space of the right-hand sides, with each constraint protected on its own.
+This matters, because every closed convex feasible region can be written as one robust linear constraint with a set in a larger space, and such a set can be exact for every cost.
+\end{remark}
+
+\subsection{Risk Targets and Calibration}
+For a decision $z$ let $s(z)\in\R^L$ be its \emph{slack vector}, with entries $s_l(z)=(b_l-a_l^\top z)/\sigma_l$.
+The \emph{joint violation} of $z$ and the \emph{total risk} of a protection vector $s$ are
+\[
+V(z)=\Prob\bigl(a_l^\top z+\sigma_l\xi_l>b_l\text{ for some }l\bigr)=1-G(s(z)),
+\qquad
+R(s)=\sum_{l=1}^{L}T_l(s_l).
+\]
+If $z$ is feasible for $\LP(c,s)$ then $s(z)\ge s$, and the union bound gives
+\begin{equation}\label{eq:union}
+V(z)\le R(s(z))\le R(s).
+\end{equation}
+The joint violation is what calibration on held-out data counts, and Section~\ref{sec:never} works with it.
+The total risk is additive over constraints and contexts, which makes the division of the risk explicit, and it is close to the joint violation when violations are rare and not strongly dependent.
+Section~\ref{sec:cost} works with the total risk.
+The target is a level $\varepsilon\in(0,1)$, imposed either in every context or on average over contexts.
+
+\begin{definition}[Calibrated size]\label{def:cal}
+Fix a smallest admissible size $\rmin\in\R$.
+A pair $(\rho,z_0)$ is \emph{calibrated} for the cost $c$ if $\rho\ge\rmin$, the decision $z_0$ solves $\LP(c,\rho\ones)$ and has $V(z_0)\le\varepsilon$, and for no $\rho'$ with $\rmin\le\rho'<\rho$ does $\LP(c,\rho'\ones)$ have a solution with joint violation at most $\varepsilon$.
+\end{definition}
+
+The optimal value of $\LP(c,\rho\ones)$ does not decrease in $\rho$, so a calibrated size is the cheapest size that meets the target.
+If no size meets the target, one size fails altogether, although another protection vector may still meet it.
+
+\begin{definition}[Strictly suboptimal]\label{def:beaten}
+A decision $z_0$ is \emph{strictly suboptimal} for the cost $c$ if there is a protection vector $s$ such that $\LP(c,s)$ has a solution, and every solution $z'$ of $\LP(c,s)$ satisfies $V(z')\le\varepsilon$ and $c^\top z'<c^\top z_0$.
+\end{definition}
+
+Definition~\ref{def:beaten} asks for more than a cheaper decision that meets the target.
+It asks for a set whose robust problem returns such a decision, whichever solution the solver selects.
+We say that decision focus \emph{helps} for the cost $c$ if the decision of the calibrated size is strictly suboptimal.
+
+\paragraph{The chance-constrained benchmark.}
+Suppose that $z^\star$ minimizes $c^\top z$ over $z\in Z$ with $V(z)\le\varepsilon$, under the true law of the errors.
+With a target in every context, no set whose decision meets the target gives a lower cost than $z^\star$, and the set with protection vector $s(z^\star)$ attains this cost.
+The value of decision focus is therefore what one size loses against that optimum.
+In practice the law is not known, and the chance-constrained problem is hard to solve in every context, so a learned policy $s(x)$ serves as a substitute.
+We assume the true law in order to separate the loss that comes from the shape of the set from the errors of a statistical model.
+We compare with one size because calibrated ellipsoids and most conformal sets have this form, and not because it is the best division of the risk.
+A protection vector that is optimized directly for the cost is decision-focused in our sense.

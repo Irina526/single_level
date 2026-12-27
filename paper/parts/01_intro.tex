@@ -1,0 +1,112 @@
+\section{Introduction}\label{sec:intro}
+
+Robust optimization protects a decision against every realization of the uncertain data in an uncertainty set \citep{ben-tal_robust_2009,bertsimas_theory_2011}.
+The set decides how conservative the decision is and how often its constraints fail, so the choice of the set is the central modeling step.
+
+The standard way to choose the set has two steps.
+First, a statistical model is fitted to data and gives the set its shape, for example an ellipsoid with the estimated mean and covariance.
+Then a single number, the size of the set, is calibrated so that the constraints hold with the desired probability.
+The appeal of this procedure is that the shape of the set does not depend on the optimization problem that uses it.
+However, this independence has a consequence that is easy to overlook.
+A single size protects every constraint by the same number of standard deviations, so constraints that bind fail about equally often, whether protecting them is cheap or expensive.
+
+Decision-focused methods remove this restriction.
+They train the shape of the set on the cost of the resulting decision, subject to a target for the probability of violation \citep{wang2023lro}.
+In experiments such sets often lower the cost at the same level of risk, but it is not clear when to expect this and why.
+For problems with an uncertain objective the evidence points the other way.
+If the statistical model contains the truth, fitting the model first and optimizing afterwards is asymptotically at least as good as training on the cost \citep{elmachtoub2025eto}.
+One may therefore suspect that a trained set only repairs errors of the statistical model.
+
+In this paper we ask whether a decision-focused set can improve on a set of one calibrated size when the statistical model is \emph{exactly right}, how large the improvement is, and how much data it takes to learn it.
+Our answer is that one size is almost never optimal once two uncertain constraints are tight.
+The reason is not a modeling error but the division of the risk.
+The target limits the total number of violations, and it leaves open which constraints fail.
+One size spreads the violations about evenly over the constraints that bind, while the cost asks for more violations where protection is expensive and fewer where it is cheap.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figs/two_constraints.pdf}
+\caption{Two uncertain constraints with unit prices of protection $1$ and $4$, independent standard normal errors and a joint violation of $10\%$. Left, the errors that each set protects against lie below and to the left of its lines, with $700$ simulated errors in gray. Right, the cost of protection of all sets with a joint violation of $10\%$, as the change in percent of the cost of protection of one size, against the share of the total risk that falls on the expensive constraint. One size gives this constraint half of the risk. The best set gives it $83\%$, close to its price share of $80\%$.}
+\label{fig:two}
+\end{figure}
+
+\paragraph{An example with two constraints.}
+Suppose that we buy two products in quantities $z_1$ and $z_2$ at unit costs $1$ and $4$, and that both quantities must be sufficient with probability $90\%$.
+In a first version, which is an example of \citet{wang2023lro}, the demands are uncertain, and we require $z_l\ge\mu_l+\xi_l$ with known means $\mu_l$ and independent standard normal errors $\xi_l$.
+In a second version the yields are uncertain, and we require $(1+0.2\,\xi_l)\,z_l\ge1$, so the same errors multiply the decision.
+The calibrated size is $\rho=1.63$ in both versions, and each constraint then fails with probability $5.1\%$.
+However, the second constraint carries $80\%$ of the price of protection.
+The best set protects the two constraints by $2.13$ and $1.37$ standard deviations in the first version, and by $1.99$ and $1.42$ in the second.
+It lowers the cost of protection, which is the extra cost over planning with the means, by $6.6\%$ and by $7.6\%$, although the distribution of the errors is known exactly.
+Figure~\ref{fig:two} shows the first version.
+
+\paragraph{Two classes of problems.}
+The two versions stand for two classes of problems.
+In the first, the uncertain data stand on the right-hand side of the constraints.
+In the second, which covers most applications, they multiply the decision, as returns multiply the weights of a portfolio.
+For elliptical data, protecting constraint $l$ by $s_l$ standard deviations gives the robust constraint
+\begin{equation*}
+\bar a_l^\top z+s_l\,\sigma_l(z)\le b_l,
+\end{equation*}
+where the spread $\sigma_l(z)$ is the standard deviation of the constraint at the decision $z$.
+With errors on the right-hand side the spread is a constant, and otherwise it is a function of the decision, so a decision can also reduce its risk by shrinking a spread.
+If the risks of the constraints are added up, this is the only difference between the two classes.
+We first treat constant spreads, for which our results are strongest, and then show what remains true when the decision changes the spreads.
+For data that multiply the decision we show when a better set exists, but the formulas for the loss and for the required data are then only estimates, which we test in simulations.
+
+\paragraph{The loss is a divergence between two shares.}
+Every robust solution of one size comes with two distributions over the uncertain constraints.
+The \emph{price share} of a constraint is its part of the total price of protection, where each price is divided by the rate at which the tail of the error falls.
+The \emph{risk share} is its part of the violations, which can be counted on data.
+We show that the loss of one size is proportional to the Kullback--Leibler divergence between these two distributions if the tails are exponential and the prices are fixed, and that the divergence gives a bound or an estimate otherwise.
+For normal errors and moderately uneven prices the loss is a few percent of the cost of protection, and it is large only if prices are very uneven.
+
+\paragraph{Learning the better split.}
+The price shares come from the optimization problem, but the risk shares must be learned from violations, and violations are rare by design.
+We show that, for exponential tails, replacing one size by a learned split of the risk pays only if the divergence exceeds the number of free shares divided by twice the number of violations in the data.
+Below this threshold a partial move toward the learned split can still pay.
+
+If the data multiply the decision, it matters how the split is learned.
+One can estimate the tails of the errors and read the split from the prices, or one can train the set on the cost of its own decision.
+We prove that with many data the first way is at least as good if the errors are elliptical, the constraints are uncorrelated and both ways know the size and the hazards of the tails.
+The reason is that the errors change with the decision, and training fits part of this change by chance.
+In our simulations the first way keeps the threshold even when the prices react strongly to the split, and the second way then needs more than twice as many violations.
+
+\paragraph{Repair and division.}
+The suspicion that a trained set repairs the statistical model is therefore not the whole story, but it is not wrong either.
+A set that is trained on top of a wrong model can gain from both sources.
+In simulations in which one size is the right division, training on top of a wrong model still removes between one half and three quarters of the loss in the median problem, and all of this is repair.
+Estimating the mean and the covariance from the same data repairs the model far better.
+This suggests an order.
+The model should be estimated first, and the risk divided afterwards.
+
+Table~\ref{tab:holds} summarizes what we prove in the two classes of problems.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}}
+\toprule
+ & Errors on the right-hand side & Data that multiply the decision\\
+\midrule
+One uncertain constraint & One size is optimal (Proposition~\ref{prop:one}) & One size is optimal for elliptical data (Proposition~\ref{prop:one})\\[3pt]
+Two tight uncertain constraints & One size is suboptimal for almost every cost and right-hand side (Theorem~\ref{thm:never}) & One size is suboptimal for almost every cost and right-hand side, for normal data, if the tight constraints have positive spreads (Corollary~\ref{cor:generic})\\[3pt]
+Loss of one size & $W\,\KL(q\,\|\,\pi)$ for exponential tails and fixed prices, and at most this if prices move (Theorem~\ref{thm:cost}) & The same formula is a first-order estimate. If the risks are convex, the loss is at most $W(\max_lq_l/\pi_l-1)$ (Theorem~\ref{thm:decide})\\[3pt]
+Equal shares, $q=\pi$ & One size is optimal if the tails are convex (Theorem~\ref{thm:cost}) & One size passes the test. It is optimal if the decisions that meet the target form a convex set (Theorem~\ref{thm:decide})\\[3pt]
+Split learned from $m$ violations & Pays only if $\KL(q\,\|\,\pi)$ exceeds about $d/(2m)$, for $d$ free shares, exponential tails and fixed prices (Section~\ref{sec:pays}) & With many data, elliptical errors, uncorrelated constraints and a known size and known hazards, the loss of a split read from the prices is stochastically at most that of a set trained on the cost (Theorem~\ref{thm:learnmult}). In simulations the threshold is about the same for the first and at least about twice as large for the second if prices react strongly (Section~\ref{sec:trained})\\
+\bottomrule
+\end{tabular}
+\caption{What we prove in the two classes, and in the second half of the last entry what we observe, for a target in every context. Here $q$ is the price share, $\pi$ is the risk share and $W$ is a scale that Section~\ref{sec:shares} defines together with the conditions on tails and prices. Theorem~\ref{thm:never} is for the joint violation, the first line holds for any count of violations, and all other entries are for the total risk, the sum of the violation probabilities of the constraints.}
+\label{tab:holds}
+\end{table}
+
+\subsection{Our Contributions}\label{sec:contrib}
+In this work, we compare the uncertainty set of one calibrated size with the best set for the decision problem when the statistical model behind the calibrated set is exactly right.
+Our specific contributions are:
+\begin{itemize}
+\item We show that one size is almost never optimal when two uncertain constraints are tight. For linear programs with errors on the right-hand side and a positive log-concave density, the calibrated set and every other set that is fixed before the cost and the right-hand side are known are strictly suboptimal for almost every cost and right-hand side for which they meet the target with two tight uncertain constraints.
+\item We measure what one size loses. The loss is proportional to the divergence between price shares and risk shares for exponential tails and fixed prices, and we show in which direction this formula errs for other tails and for prices that move.
+\item We determine how much data it takes to recover the loss. For exponential tails and fixed prices, a learned split with $d$ free shares loses about $W(d+1)/(2m)$ if the data contain $m$ violations. A lower bound shows that, for large $m$, no method can promise to cut the loss of the better of one size and the learned split by much more than half.
+\item We extend the comparison to data that multiply the decision. Price shares and risk shares give a first-order optimality test, and a failed test yields a better set. For normal data and the sum of the violation probabilities, one size is again suboptimal for almost every cost and right-hand side for which two uncertain constraints are tight and the tight ones have positive spreads at its decision. We also give conditions under which a passed test proves that one size is optimal.
+\item We compare two ways to learn the split when the data multiply the decision. For elliptical data with uncorrelated constraints and many observations, we prove that the loss of a split read from the prices is in the limit stochastically at most as large as that of a set that is trained on the cost with the same information, because training pays for an additional noise. In our simulations the first way needs about as much data as with fixed prices, and the second needs more if prices react strongly. The simulations also separate the gain from a better division of the risk from the repair of a wrong model.
+\item We evaluate the theory on trained sets, on three benchmark problems with known distributions and in two studies on day-ahead reserve data. On the reserve data a split by the price shares lowers the cost of protection by one to two percent on average, and a forecast of the gain from past data misses the accuracy that we required in advance. In the one power system with nested reserve regions a single pass of the split raised the cost, and small repeated steps that measure the joint violation avoided the loss.
+\end{itemize}

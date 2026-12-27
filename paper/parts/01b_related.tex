@@ -1,0 +1,51 @@
+\subsection{Related Work}\label{sec:relatedwork}
+
+\paragraph{When decision-focused learning pays.}
+Decision-focused learning fits a model by the quality of the decisions it leads to \citep{dfl}.
+For uncertain objectives it is known when this improves on a two-step approach that fits the model first.
+\citet{elmachtoub2025eto} show that with many data the two-step approach has the stochastically smaller regret if the model class contains the truth, and that the order reverses if it does not.
+\citet{hu2022fast} show that the regret of the two-step approach vanishes faster in contextual linear optimization with a well-specified model.
+\citet{lan2025} study models that are slightly wrong, where a trade-off between bias and variance decides.
+In these works the constraints are absent or known, as in most studies of contextual optimization \citep{contex}.
+We ask the same question for uncertain constraints with a target on the probability of violation, and the answer changes.
+In the works above a correct model with enough data leaves nothing to gain.
+Here even the set built from the true moments, with one calibrated size, is suboptimal for almost every cost and right-hand side for which two uncertain constraints are tight (Theorem~\ref{thm:never}).
+The advantage of estimating first returns in a different place.
+Once the risk is to be divided unevenly, a division read from estimated tails and prices needs at most about as much data in our simulations as one trained on the cost from the same violations (Section~\ref{sec:trained}).
+
+\paragraph{Learning and calibrating uncertainty sets.}
+Data-driven robust optimization builds sets from data with a statistical guarantee.
+\citet{bertsimas_data-driven_2018} use hypothesis tests.
+\citet{hong2021learning} learn the shape on one part of the data, calibrate the size on another, and can reshape the set around a first solution.
+Conformal prediction calibrates the size from exchangeable data, whatever the form of the distribution \citep{johnstone2021,patel2024}.
+Other methods train the set on the cost of the decision, with conformal calibration \citep{yeh,chen2026polyhedral}, with a loss for conditional coverage \citep{cond-cov}, or with a constraint on the violations of the decision \citep{wang2023lro,hu2026crc}.
+These works say how to build or train a set.
+We ask when training is worth it compared with one calibrated size.
+The closest work is \citet{wang2023lro}.
+They prove that for normal data the set from the true moments leaves nothing to gain if only the cost is uncertain, the target holds in each context and the average cost does not count.
+They also list conditions under which training can help, and give the example with two constraints that we use in Example~\ref{ex:two}.
+We prove that a gain exists for almost every cost and right-hand side for which two uncertain constraints are tight and the tight ones have positive spreads at the decision, give a formula for its size, and study how much data it takes to realize it.
+
+\paragraph{Splitting a risk budget.}
+How to divide an allowed probability of failure among several constraints is an old question.
+In structural design \citet{hilton1960} and \citet{switzky1965} minimize the weight of a structure for a given probability of failure.
+In multiple testing \citet{roeder2009} derive optimal weights for a Bonferroni procedure.
+In chance-constrained optimization the equal split is the common default, because a standard convex approximation loses its convexity when the levels of the constraints become decision variables \citep{nemirovski2006}.
+\citet{ono2008ira} and \citet{vitus2011} optimize the levels in control problems, \citet{xie2022} study when the optimized split is exact and when it is tractable, and \citet{bertsimas_data-driven_2018} choose the levels of their sets for the cost at hand.
+Dual prices of a first solve guide the split in \citet{zhang2026dispatch}, and \citet{jiang2026} characterize the optimal split by dual prices.
+So neither a level for each constraint chosen for the cost nor the principle that risk shares equal price shares is new.
+We add when the equal treatment of all constraints is strictly suboptimal, and a formula for the loss that needs only the dual prices, the violation counts and the tails at the one-size solution.
+The formula is exact for exponential tails and fixed prices (Theorem~\ref{thm:cost}).
+Our statements are for a fixed target, and Section~\ref{sec:concl} says what is known as the target tends to zero \citep{deo2025}.
+
+\paragraph{Convexity of chance constraints.}
+With errors on the right-hand side and a log-concave density, the decisions that meet several linear constraints jointly with a given probability form a convex set \citep{prekopa1973}, and the proof of Theorem~\ref{thm:never} uses this fact.
+If the data multiply the decision, a single constraint with elliptical data is a second-order cone constraint for risks up to one half \citep{calafiore2006,henrion2007}, while several constraints are known to be convex only when the allowed risk is small enough \citep{henrion2008,vanackooij2019,xie2022}.
+We add a threshold for normal coefficients that can be read from the mean and covariance of each constraint (Theorem~\ref{thm:threshold}).
+
+\paragraph{Learning from few violations.}
+The best split is unknown and must be estimated from rare violations.
+\citet{roeder2009} estimate their weights from data and suggest mixing them with equal weights.
+For conformal sets, \citet{xu2025cola} bound the excess size of a learned split, and \citet{wang2026tail} gives a lower bound on the length of intervals whose split is chosen before calibration.
+That shrinking an estimate toward a simple restriction can lower its risk is well known in statistics \citep{hansen2016}, and \citet{gupta2022pooling} study when such pooling improves many separate decision problems.
+We measure the error of a learned split by the cost of the decision and count data in violations (Section~\ref{sec:data}).

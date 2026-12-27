@@ -1,0 +1,101 @@
+\section{Proofs for Data That Multiply the Decision}\label{app:mult}
+
+This appendix contains the statements and proofs behind Section~\ref{sec:beyond}, in the notation of that section.
+
+\subsection{Protection Vectors Are Enough}\label{app:elliptical}
+The next proposition restates known reformulations in our notation.
+For one constraint and a risk of at most one half it is the second-order cone form of a chance constraint with elliptical data \citep{calafiore2006,henrion2007}.
+With one level of risk for each constraint it is the optimized Bonferroni approximation of \citet{xie2022}.
+
+\begin{proposition}[Protection vectors are enough]\label{prop:reduction}
+Let the data be elliptical and let $0<P<1/2$.
+Allow the entry $s_l=+\infty$, which asks that constraint $l$ holds without uncertainty, that is $A_l^\top z=0$ and $\bar a_l^\top z\le b_l$, and put $T(+\infty)=0$.
+A decision $z\in Z$ has total risk at most $P$ if and only if it is feasible for $\RC(s)$ for some protection vector $s\in[0,+\infty]^{L}$ with $R(s)\le P$, where $R(s)=\sum_lT(s_l)$.
+Consequently
+\[
+\inf\bigl\{c^\top z\mid z\in Z,\ \risk(z)\le P\bigr\}=\inf\bigl\{C(s)\mid s\in[0,+\infty]^{L},\ R(s)\le P\bigr\}.
+\]
+If $\sigma_l(z)>0$ for all $z\in Z$ and all $l$, finite entries suffice.
+\end{proposition}
+\begin{proof}
+Let $z$ have total risk at most $P$.
+A constraint with $\sigma_l(z)=0$ fails with probability zero or one, so it holds, and $A_l^\top z=0$ because $\Sigma$ is nonsingular.
+Give it the entry $+\infty$.
+A constraint with $\sigma_l(z)>0$ has $T(s_l(z))\le P<1/2$, so $s_l(z)>0$ by the symmetry of the law.
+Give it the entry $s_l(z)$.
+Then $R(s)$ is the total risk of $z$, and $z$ is feasible for $\RC(s)$.
+Conversely let $z$ be feasible for $\RC(s)$.
+A constraint with $\sigma_l(z)=0$ holds and has risk zero.
+A constraint with $\sigma_l(z)>0$ has a finite entry and $s_l(z)\ge s_l$, so its risk is at most $T(s_l)$.
+The total risk of $z$ is therefore at most $R(s)\le P$.
+\end{proof}
+
+A protection vector with unequal entries gives each constraint its own ellipsoid.
+When two constraints contain the same data, as the pieces of a maximum do, this is in general not the robust counterpart of one common set.
+One common set still reaches the best decision.
+For a decision $z^\star$ let $U^\star$ be the set of all $u$ for which $z^\star$ satisfies all uncertain constraints.
+The data fall outside $U^\star$ with the probability of a joint violation of $z^\star$, every decision that is robust for $U^\star$ can fail only outside it, and $z^\star$ itself is robust.
+If violations are counted jointly and the goal is the guaranteed cost, no decision therefore improves on the best set.
+This construction is known \citep{hong2021learning}.
+
+\subsection{Proof of Lemma~\ref{lem:failed}}\label{app:failed}
+Let $v=\nabla\risk(z_0)$ and let $H_j$ be the normals of the certain constraints that are tight at $z_0$, so that $N_Z(z_0)$ is the cone that they generate.
+Since the test fails for every $\kappa\ge0$, the lemma of Farkas gives a direction $w$ with $c^\top w<0$, $v^\top w\le0$ and $H_j^\top w\le0$ for all these $j$.
+Since $-v\notin N_Z(z_0)$, the same lemma gives $\bar w$ with $v^\top\bar w<0$ and $H_j^\top\bar w\le0$.
+For small $\tau>0$ the direction $w+\tau\bar w$ lowers the cost and the total risk to first order and stays in $Z$.
+A small step along it gives $z'$, which can be taken so close to $z_0$ that its spreads are positive.
+
+The decision $z'$ is feasible for $\RC(s(z'))$, so $C(s(z'))$ is at most its cost.
+Every decision that is feasible for this problem has slacks of at least $s(z')$ on its constraints with positive spread, and its constraints without uncertainty hold.
+So its total risk is at most that of $z'$.
+If $Z$ is compact, the feasible set of $\RC(s(z'))$ is compact and nonempty, and the problem has a solution.
+
+For the condition on $-v$ after the lemma let the data be normal, let $0\in Z$ and $b>0$, and let $\theta\in(0,1]$.
+The slacks $s_l(\theta z_0)=(b_l/\theta-\bar a_l^\top z_0)/\sigma_l(z_0)$ have the derivative $-b_l/\sigma_l(z_0)$ in $\theta$ at $\theta=1$.
+So $v^\top z_0=\sum_l\phi(s_l(z_0))\,b_l/\sigma_l(z_0)>0$ with the standard normal density $\phi$.
+If $-v$ were in $N_Z(z_0)$, then $-v^\top(0-z_0)\le0$, a contradiction. \qed
+
+\subsection{Constraints with Slack}\label{app:slack}
+When constraints with slack remain and the tight constraints determine the decision, the independence condition of Theorem~\ref{thm:shares}(b) cannot hold.
+The next statement then takes the place of the comparison of shares.
+
+\begin{proposition}[Constraints with slack]\label{prop:slackrows}
+Let the conditions of Theorem~\ref{thm:shares} hold.
+Let $\omega_l=\lambda_lp_l/\sigma_l(z_0)$ and let $\mathcal K$ be the set of the uncertain constraints that are tight at $z_0$.
+Suppose that the vectors $\tilde a_m$ with $m\in\mathcal K$ are linearly independent modulo the span of $N_Z(z_0)$ and that every $l\notin\mathcal K$ has
+\[
+\tilde a_l=\sum_{m\in\mathcal K}\beta_{lm}\,\tilde a_m+\nu_l
+\]
+with $\nu_l$ in the span of $N_Z(z_0)$, as is the case when the vectors of the tight constraints span the space.
+Then the test holds with $\kappa$ only if $y_m=\kappa\bigl(\omega_m+\sum_{l\notin\mathcal K}\omega_l\beta_{lm}\bigr)$ for all $m\in\mathcal K$.
+\end{proposition}
+\begin{proof}
+By~\eqref{eq:sharesid} the left side of the test minus $\zeta$ equals
+\[
+\sum_{m\in\mathcal K}\Bigl(y_m-\kappa\omega_m-\kappa\sum_{l\notin\mathcal K}\omega_l\beta_{lm}\Bigr)\tilde a_m-\kappa\sum_{l\notin\mathcal K}\omega_l\nu_l .
+\]
+If the test holds, the first sum lies in the span of $N_Z(z_0)$, and its coefficients vanish.
+\end{proof}
+
+\subsection{Coefficients That Are Nonlinear in the Decision}\label{app:general}
+Let the uncertain constraints be
+\begin{equation}\label{eq:genrows}
+\psi_l(z,u)=d_l(z)^\top u+e_l(z)\le0,\qquad l=1,\dots,L,
+\end{equation}
+with differentiable functions $d_l$ and $e_l$ and data $u$ of mean $\bar u$.
+Problem~\eqref{eq:rows} is the case $d_l(z)=A_l^\top z$, $e_l(z)=\bar a_l^\top z-b_l$ and $\bar u=0$.
+Let the goal be the guaranteed cost $t$, which is an entry of $z$ or a certain cost.
+The mean of constraint $l$ is $\bar\psi_l(z)=d_l(z)^\top\bar u+e_l(z)$, its spread is $\sigma_l(z)=\|\Sigma^{1/2}d_l(z)\|$, its slack is $s_l(z)=-\bar\psi_l(z)/\sigma_l(z)$, and its robust form is $\bar\psi_l(z)+s_l\,\sigma_l(z)\le0$.
+The largest value of $\psi_l(z_0,\cdot)$ over the ellipsoid of size $\rho$ is attained at the \emph{worst-case scenario}
+\begin{equation}\label{eq:uwc}
+u_l^{\mathrm{wc}}=\bar u+\rho\,\frac{\Sigma d_l(z_0)}{\sigma_l(z_0)}.
+\end{equation}
+The gradient of $\sigma_l$ is the Jacobian of $d_l$, transposed, times $\Sigma d_l/\sigma_l$.
+So $\nabla\bar\psi_l(z_0)+r\,\nabla\sigma_l(z_0)$ is for every number $r$ the gradient in $z$ of $\psi_l(z,u)$ at $z_0$ and the scenario $u=\bar u+r\,\Sigma d_l(z_0)/\sigma_l(z_0)$.
+For elliptical data and $r=s_l(z_0)$ this scenario is the mean of the data given that constraint $l$ is at its limit.
+On a tight constraint it equals $u_l^{\mathrm{wc}}$.
+
+Let $Z$ still be a polyhedron and let the data be elliptical.
+Then Lemma~\ref{lem:failed}, Theorem~\ref{thm:shares}, Corollary~\ref{cor:equal} and Proposition~\ref{prop:slackrows} hold in this form with the same proofs, if $c$ is replaced by the gradient $\nabla t$ of the guaranteed cost and $\tilde a_l$ by $\nabla\bar\psi_l(z_0)+s_l(z_0)\,\nabla\sigma_l(z_0)$.
+Appendix~\ref{app:targets} uses this form together with contexts and other measures of risk.
+

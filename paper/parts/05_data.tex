@@ -1,0 +1,106 @@
+\section{How Much Data It Takes}\label{sec:data}
+
+The best split of Section~\ref{sec:cost} depends on the true tails of the errors.
+In practice both the split and the size are learned from data, and a split has one number for each constraint where one size has a single number.
+In this section we ask what the additional numbers cost and whether a better method could avoid this cost.
+The answer depends on the number $m$ of violations that the data contain at the target.
+
+\subsection{Learning a Split from Violations}\label{sec:rules}
+Let the prices $g_l>0$ be fixed and let $P\in(0,1)$ be the target for the total risk.
+The data are $N$ independent copies $\xi^1,\dots,\xi^N$ of the error vector $\xi\in\R^L$.
+We write
+\[
+m=NP,\qquad d=L-1
+\]
+for the expected number of violations in the data at the target and for the number of free shares in a split among $L$ constraints.
+With $2{,}000$ observations and a target of $5\%$, for instance, there are $m=100$ violations.
+A \emph{method} is a measurable map from the data, and possibly an independent random number, to a protection vector $\hat s$.
+It \emph{meets the target} under a law of $\xi$ if $\E[R(\hat s)]\le P$, where the expectation is over the data.
+
+Let $s^\star$ be the protection vector with $T_l(s^\star_l)=Pq_l$, where the price shares $q$ and the scale $W$ are computed with the hazards $\lambda_l$ at $s^\star$, which we take as known.
+If a tail has a kink at $s^\star_l$, then $\lambda_l$ is the hazard to the right of it.
+For exponential tails $s^\star$ is the vector in~\eqref{eq:split} and the best split by Theorem~\ref{thm:cost}(b).
+For other tails, $q$ and $W$ can differ from their values at the one-size solution in Section~\ref{sec:cost}.
+The \emph{loss} of a method is $\E[g^\top(\hat s-s^\star)]$, the amount by which it costs more than this split on average over the data.
+The \emph{learned split} divides the violations in the data among the constraints in proportion to the price shares.
+It takes for $\hat s_l$ the $k_l$-th largest of the errors $\xi^1_l,\dots,\xi^N_l$ with $k_l=(N+1)Pq_l$, where we assume that the numbers $k_l$ are positive integers.
+Appendix~\ref{app:data} treats other values of at least one by randomizing between two neighbors.
+
+To say what other methods can do, we fix a set $\mathcal F$ of laws.
+It contains the laws of $\xi$ under which the errors are independent, every $\log T_l$ is concave, the tails are exponential with one hazard $\lambda$ on $[\tau,\infty)$, and $T_l(\tau)\ge Pq_l$ for all $l$, so that $s^\star$ lies in the exponential region.
+In this section we do not ask that the errors have mean zero and variance one, so a law in $\mathcal F$ can also describe a model whose mean or spread is wrong.
+The numbers $\lambda$ and $\tau$ are known.
+If the hazards differ, we rescale the protections so that all hazards are equal, and one size then refers to the rescaled protections.
+Under a law in $\mathcal F$ every size $\rho\ge\tau$ has the same risk shares $\pi_l=T_l(\tau)/\sum_kT_k(\tau)$, and by Theorem~\ref{thm:cost} the calibrated size loses $W\,\KL(q\,\|\,\pi)$.
+We consider methods that never protect a constraint by less than $\tau-1/(2\lambda P)$.
+Without such a floor, a method could lower its average cost without limit by choosing a very small protection with a small probability.
+
+\begin{theorem}[The cost of learning a split]\label{thm:data}
+Let the prices be fixed and let $\Delta_m=(d+1)/(2m)$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{The learned split.} Its expected total risk is exactly $P$ for every law of $\xi$ with continuous tails, with independent or dependent errors. If every $\log T_l$ is concave and has right derivative $-\lambda_l$ at $s^\star_l$, its loss is at most
+\[
+W\Bigl(\Delta_m+\frac{1}{12m^2}\sum_{l=1}^{L}\frac1{q_l}\Bigr).
+\]
+\item \emph{Every method.} Let $P\max_lq_l\le0.08$. For every $N\ge1$ and every $\Delta>0$ there is a probability distribution on $\mathcal F$ under which $\KL(q\,\|\,\pi)$ has mean at most $\Delta$ and under which every method that meets the target on $\mathcal F$ and respects the floor has mean loss at least
+\[
+(1-\delta)\,W\,\frac{\Delta\,\Delta_m}{\Delta+\Delta_m}.
+\]
+The number $\delta\le1$ depends only on $\Delta$, $m$, $P$ and $q$ and is given in~\eqref{eq:delta}. For fixed $P$ and $q$ its limit superior is at most $5P\max_lq_l$ as $m\to\infty$, $\Delta\to0$ and $\Delta\log m\to0$.
+\end{enumerate}
+\end{theorem}
+
+The proof is in Appendix~\ref{app:data}.
+The loss in part (a) is finite if every error has a mean, and it can be $-\infty$ otherwise.
+Part (a) holds because $T_l(\hat s_l)$ has a beta law whatever the tail is, a fact that also underlies conformal prediction \citep{vovk2005}.
+That an estimated quantile costs an amount of order $1/m$ is known for a single error \citep{kabaila2010}.
+For part (b) we add the total risk to the cost with a multiplier.
+A method then becomes an estimate of the $L$ tail probabilities at $\tau$, its loss becomes the loss function of \citet{james1961} for the reciprocals of these probabilities, and the best estimate under a beta prior can be computed exactly.
+The bound holds for every $N$, but $\delta$ decreases slowly as $m$ grows.
+For four constraints with equal price shares, a target of $5\%$ and $\Delta=\Delta_m$, the factor $1-\delta$ is $0.46$, $0.78$ and $0.90$ at $m=100$, $1{,}000$ and $10{,}000$.
+
+\subsection{When Learning Pays}\label{sec:pays}
+The two parts of Theorem~\ref{thm:data} compare one size, the learned split and every other method.
+Under the distribution in part (b), the size calibrated with the true law loses at most $W\Delta$ on average, and the learned split loses at most $W\Delta_m$ up to the second-order term in (a).
+Since $\Delta\Delta_m/(\Delta+\Delta_m)\ge\frac12\min\{\Delta,\Delta_m\}$, every method loses at least about the fraction $(1-\delta)/2$ of what the better of these two may lose.
+If the divergence is typically far below $\Delta_m$, no method can gain much over one size.
+If it is far above $\Delta_m$ and $m$ is large, the learned split is close to the best possible method.
+
+\paragraph{The price of a free share.}
+One size that is calibrated on the data also pays for its single number.
+It loses at least $W\,\KL(q\,\|\,\pi)$, and at most $W[\KL(q\,\|\,\pi)+1/(2m)]$ to first order if it is calibrated in a suitable way (Proposition~\ref{prop:onesizedata}).
+Suppose that the tails are exponential at all protections that occur, or that every $\hat s_l$ below $\tau$ is raised to $\tau$.
+Then each free share of the split costs at least another $W/(2m)$ to first order, and replacing one size by the learned split pays only if
+\[
+\KL(q\,\|\,\pi)\;>\;\frac{d}{2m}
+\]
+up to terms of order $P/m$ and $1/m^2$, that is, only if the divergence exceeds the number of free shares divided by twice the number of violations.
+Under every law in $\mathcal F$ the learned split without this change is sure to pay if the divergence exceeds $(d+1)/(2m)$ by the second-order term in Theorem~\ref{thm:data}(a).
+The necessary condition, in contrast, does not hold for this split under all laws in $\mathcal F$.
+Their tails can be flatter below $\tau$, and a protection that falls there by chance can then save much.
+For normal errors the learned split loses less, and it starts to pay at about four fifths of $d/(2m)$ (Section~\ref{sec:trained}).
+In Example~\ref{ex:two} the divergence is $0.193$ and $d=1$, so the threshold is below three violations and any realistic data set meets it.
+With ten constraints and $100$ violations, the divergence must exceed $0.045$.
+
+\paragraph{Partial moves.}
+With few data a partial move can pay earlier.
+A move by the fraction $\theta$ from one size toward the learned split loses about
+\begin{equation}\label{eq:partial}
+W\Bigl[(1-\theta)^2\,\KL(q\,\|\,\pi)+\theta^2\,\frac d{2m}+\frac1{2m}\Bigr],
+\end{equation}
+if the shares are close enough to each other that the divergence is nearly quadratic.
+The best fraction is $\KL(q\,\|\,\pi)/(\KL(q\,\|\,\pi)+d/(2m))$, which is one half at the threshold.
+Half a move already pays with a third of the data that the full move needs, and the full move overtakes half a move at three times the data at which it breaks even.
+A partial move is therefore not only cautious, as Theorem~\ref{thm:drift}(b) says, but close to the best use of few data.
+
+\paragraph{Contexts and features.}
+With finitely many contexts and a target on average over contexts, the pairs $(x,l)$ of Section~\ref{sec:contexts} take the place of the constraints, once the floor and the condition on $P$ are adjusted to the risk in each context.
+A split that is free in every context has one share for each pair, so $d$ grows quickly with the number of contexts.
+A split that is linear in known features has fewer free numbers, and to first order the number of its coefficients then takes the place of $d+1$.
+We use this last fact without proof, and only to read the experiment of Section~\ref{sec:trained}.
+
+\paragraph{Prices that move.}
+The threshold is proved for fixed prices and errors on the right-hand side.
+When prices move, the formula of Section~\ref{sec:cost} overstates the loss of one size in the examples of Section~\ref{sec:move}, which by itself would call for more data.
+However, prices that move can also lower the loss of a learned split.
+Section~\ref{sec:learnmult} compares the two effects for data that multiply the decision, where they nearly cancel if the split is read from the prices.

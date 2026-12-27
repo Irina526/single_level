@@ -1,0 +1,171 @@
+\subsection{Convexity}\label{app:convex}
+This subsection says when the risk of a constraint is convex in the decision and proves Theorem~\ref{thm:decide}.
+For a decision $z\in Z$ the risk $p_l(z)$ of constraint $l$ is $T(s_l(z))$ if $\sigma_l(z)>0$. If $\sigma_l(z)=0$ it is zero if the constraint holds and one if it fails.
+
+\begin{proposition}[Curvature of the risk of a constraint]\label{prop:hess}
+Let the data be normal and let constraint $l$ be $(\bar a+Au)^\top z\le b$.
+Let $M=\Sigma^{1/2}A^\top$, and let $z$ be a decision with spread $\sigma=\|Mz\|>0$ and slack $s>0$.
+Let $\eta=M^\top Mz/\sigma$ and $h=\bar a+s\,\eta$, and let $\phi$ be the standard normal density.
+Then
+\[
+\nabla^2p_l(z)=\frac{\phi(s)}{\sigma^2}\Bigl[s\,hh^\top-\eta h^\top-h\eta^\top+s\bigl(M^\top M-\eta\eta^\top\bigr)\Bigr].
+\]
+If $M$ is injective, let $\gamma=\bar a^\top z/\sigma$ and $\nu^2=\bar a^\top(M^\top M)^{-1}\bar a$.
+The Hessian is then positive semidefinite if and only if
+\begin{equation}\label{eq:hesscond}
+\bigl(s(s+\gamma)-1\bigr)^2\ge1+\nu^2-\gamma^2.
+\end{equation}
+\end{proposition}
+
+\begin{proposition}[Directions that change only the mean]\label{prop:meanonly}
+Let the data be elliptical, let constraint $l$ be $(\bar a+Au)^\top z\le b$, and let the standardized constraint have a positive and differentiable density.
+If some direction $k$ has $A^\top k=0$ and $\bar a^\top k\ne0$, then the Hessian of $p_l$ has a negative eigenvalue at every $z$ with $\sigma_l(z)>0$.
+\end{proposition}
+
+This applies to every constraint with a decision variable whose coefficient is certain and not zero, among them the cost constraint, which contains the guaranteed cost.
+The negative curvature uses the direction that scales the decision.
+If $Z$ contains no such direction, the risk can still be convex on $Z$.
+
+\begin{proposition}[Weights that sum to one]\label{prop:portfolio}
+Let the returns $u$ be normal with mean $\bar u$ and a nonsingular covariance matrix $\Sigma$, let the decisions $(z,t)$ satisfy $\ones^\top z=1$, and let the cost constraint be $-u^\top z-t\le0$ with spread $\sigma(z)=\|\Sigma^{1/2}z\|$.
+Let $\sigma_{\min}^2$ be the smallest variance of $u^\top z$ over $\ones^\top z=1$.
+On the plane $\ones^\top z=1$, the risk of the cost constraint has a positive semidefinite Hessian at a decision with slack $s>0$ if and only if $\sigma(z)^2\le(1+s^2)\,\sigma_{\min}^2$.
+It is therefore convex on every convex set of decisions on which the slack is at least $\bar s>0$ and $\sigma(z)^2\le(1+\bar s^2)\,\sigma_{\min}^2$.
+\end{proposition}
+
+Also, the decisions that meet a target can form a convex set although the risk is not convex, as they do for a single constraint at every level below $1/2$.
+If the data are normal and no nontrivial combination of the coefficients of a constraint is certain, its risk is convex once the slack is large enough.
+
+\begin{theorem}[A threshold for normal coefficients]\label{thm:threshold}
+Let the data be normal, let $b_l>0$ for all $l$, and let the matrices $M_l=\Sigma^{1/2}A_l^\top$ be injective.
+Let $\nu_l^2=\bar a_l^\top(M_l^\top M_l)^{-1}\bar a_l$, let $0<P<1/2$, and let
+\begin{equation}\label{eq:DP}
+D_P=\bigl\{z\in Z\mid\bar a_l^\top z+T^{-1}(P)\,\sigma_l(z)\le b_l\text{ for all }l\bigr\},
+\end{equation}
+which contains every decision with total risk at most $P$.
+\begin{enumerate}[label=(\alph*)]
+\item The risk $p_l$ is convex on $D_P$ if $T^{-1}(P)\ge\frac12\bigl(\nu_l+\sqrt{\nu_l^2+8}\bigr)$.
+\item If $\bar a_l^\top z\ge\gamma_l\,\sigma_l(z)$ on $D_P$ for a number $0\le\gamma_l\le\nu_l$, it is enough that
+\[
+T^{-1}(P)\ge\tfrac12\Bigl(-\gamma_l+\sqrt{\gamma_l^2+4+4\sqrt{1+\nu_l^2-\gamma_l^2}}\Bigr).
+\]
+\end{enumerate}
+\end{theorem}
+
+The number $\nu_l$ measures how precisely the coefficients of the constraint are known.
+Part (a) allows a total risk of about $7.9\%$ for $\nu_l=0$, of about $2.3\%$ for $\nu_l=1$ and of about $0.3\%$ for $\nu_l=2$.
+Part (b) applies for example if decisions and mean coefficients are nonnegative, and with $\gamma_l=0$ it allows about $7.9$, $6.0$ and $3.6\%$.
+The threshold of part (a) cannot be lowered in general, since for one constraint and $Z=\R^n$ the function $p_l$ is not convex on $D_P$ at any smaller size.
+The set of decisions that meet a target can be convex beyond it.
+Convexity of such sets at small levels of risk is known.
+For the total risk with normal coefficients and a constant right-hand side, \citet{xie2022} give a level that depends on the same number $\nu_l$.
+For the joint violation see \citet{henrion2008}, \citet{vanackooij2019} and \citet{cheng2014elliptical}, whose threshold has the form of part (a) with a number that is at least $\nu_l$.
+Theorem~\ref{thm:threshold} concerns the risk of a single constraint as a function, which Theorems~\ref{thm:convexrisk} and~\ref{thm:decide} need.
+
+The definition of convex risks in Section~\ref{sec:convex} asks that every $p_l$ is convex on the set $D_P$ of~\eqref{eq:DP}.
+Theorem~\ref{thm:threshold} gives one case.
+Errors on the right-hand side with a tail that is convex on $[0,\infty)$ are another, at every level below $1/2$.
+In both cases the cost is a convex function of the risks.
+If the data multiply the decision, it need not be a convex function of the protections.
+
+\begin{theorem}[The cost is convex in the risks]\label{thm:convexrisk}
+Let the data be elliptical and let the risks be convex at level $P$.
+\begin{enumerate}[label=(\alph*)]
+\item The function $\tilde C(\beta)=C\bigl(T^{-1}(\beta_1),\dots,T^{-1}(\beta_L)\bigr)$ is convex and nonincreasing on $(0,P]^{L}$.
+\item The problem that minimizes the cost over the decisions in $Z$ with total risk at most $P$ is a convex program.
+\item Every local minimum of $C$ with a finite value on the surface of nonnegative protection vectors with $R(s)=P$ is a global minimum on this surface.
+\end{enumerate}
+\end{theorem}
+
+A half move in the risk shares, not in the protections, therefore keeps at least half of the gain when the risks are convex.
+
+\emph{Proof of Proposition~\ref{prop:hess}.} Here $\eta=\nabla\sigma$, $\nabla s=-h/\sigma$ and $\nabla^2\sigma=(M^\top M-\eta\eta^\top)/\sigma$.
+Differentiating $\sigma s=b-\bar a^\top z$ twice gives $\sigma\nabla^2s=(\eta h^\top+h\eta^\top)/\sigma-s\nabla^2\sigma$.
+With $T'=-\phi$ and $T''(s)=s\,\phi(s)$ the first claim follows.
+For the second let $w=Mz/\sigma$, so that $\|w\|=1$ and $\eta=M^\top w$, and let $k=M(M^\top M)^{-1}(sh-\eta)$, so that $M^\top k=sh-\eta$.
+Multiplied by $s$, the bracket is
+\[
+(sh-\eta)(sh-\eta)^\top-(1+s^2)\,\eta\eta^\top+s^2M^\top M=M^\top\bigl[s^2I-(1+s^2)\,ww^\top+kk^\top\bigr]M.
+\]
+Since $M$ is injective, this matrix is positive semidefinite if and only if the inner bracket is so on the range of $M$, which contains $w$ and $k$.
+Orthogonal to both, the bracket is $s^2I$.
+With $(M^\top M)^{-1}\eta=z/\sigma$ we find $\alpha=k^\top w=s(s+\gamma)-1$ and $\delta^2=\|k\|^2-\alpha^2=s^2(\nu^2-\gamma^2)$.
+If $\delta=0$, the condition is $\alpha^2\ge1$.
+Otherwise, in the orthonormal basis of the span of $w$ and $k$ that starts with $w$, the bracket is
+\[
+\begin{pmatrix}\alpha^2-1&\alpha\delta\\\alpha\delta&s^2+\delta^2\end{pmatrix},
+\]
+with determinant $s^2(\alpha^2-1)-\delta^2$.
+It is positive semidefinite if and only if $\alpha^2-1\ge\nu^2-\gamma^2$.
+\qed
+
+\emph{Proof of Proposition~\ref{prop:meanonly}.} On the plane of the points $z+ez+yk$ the spread is $X=(1+e)\,\sigma_l(z)$, and $Y=b-(1+e)\,\bar a^\top z-y\,\bar a^\top k$ is minus the mean of the constraint.
+The map $(e,y)\mapsto(X,Y)$ is affine and invertible, and the risk is $T(Y/X)$.
+With the density $f=-T'$ at $Y/X$ its second derivatives are $-f'/X^2$ in $Y$, $f/X^2+f'Y/X^3$ mixed, and $-2fY/X^3-f'Y^2/X^4$ in $X$.
+The determinant is $-f^2/X^4<0$.
+\qed
+
+\emph{Proof of Proposition~\ref{prop:portfolio}.} Let $M=\Sigma^{1/2}$, let $h$ and $\eta$ be as in Proposition~\ref{prop:hess} for the pair $(z,t)$, and let the direction $(w,\tau)$ have $\ones^\top w=0$.
+Put $a=h^\top(w,\tau)$ and $\mu=(Mz)^\top(Mw)/\sigma$.
+By Proposition~\ref{prop:hess} the second derivative of the risk in this direction is a positive multiple of $s\,a^2-2\mu\,a+s(\|Mw\|^2-\mu^2)$.
+Since $\tau$ is free, $a$ takes every real value, so the second derivative is nonnegative for all $\tau$ if and only if $\mu^2\le s^2(\|Mw\|^2-\mu^2)$, that is $\mu^2/\|Mw\|^2\le s^2/(1+s^2)$.
+Let $z_{\min}$ be the portfolio of smallest variance.
+It satisfies $z_{\min}^\top\Sigma w=0$ for all $w$ with $\ones^\top w=0$, so the largest value of $\mu^2/\|Mw\|^2$ over these $w$ is $\|M(z-z_{\min})\|^2/\sigma^2=1-\sigma_{\min}^2/\sigma^2$.
+The condition becomes $\sigma_{\min}^2/\sigma^2\ge1/(1+s^2)$.
+The last claim follows since $1+s^2\ge1+\bar s^2$. \qed
+
+\emph{Proof of Theorem~\ref{thm:threshold}.} A decision with total risk at most $P<1/2$ has slack at least $T^{-1}(P)$ on every constraint with a positive spread, so it lies in $D_P$.
+Let $z\in D_P$ with $z\ne0$.
+Its spreads are positive, because $M_l$ is injective, and $s=s_l(z)\ge T^{-1}(P)$.
+We verify~\eqref{eq:hesscond}, where $|\gamma|\le\nu=\nu_l$.
+
+(a) Here $s(s-\nu)\ge2$.
+The difference of the two sides of~\eqref{eq:hesscond} is a convex quadratic in $\gamma$ with minimizer $-s(s^2-1)/(s^2+1)$.
+This is at most $-\nu$, since $\nu\le s-2/s\le s(s^2-1)/(s^2+1)$.
+So on $[-\nu,\nu]$ the difference is smallest at $\gamma=-\nu$, where it is $(s(s-\nu)-1)^2-1\ge0$.
+(b) Now $\gamma\ge\gamma_l\ge0$, and the assumption on $T^{-1}(P)$ says that $s^2+\gamma_ls-1\ge\sqrt{1+\nu^2-\gamma_l^2}$.
+The left side of~\eqref{eq:hesscond} is at least $(s^2+\gamma_ls-1)^2$ and the right side at most $1+\nu^2-\gamma_l^2$.
+
+So the Hessian is positive semidefinite on $D_P\setminus\{0\}$, and $p_l$ is convex on every segment in $D_P$ that avoids the origin.
+At the origin $p_l$ is continuous, because $b_l>0$, and takes its minimum zero.
+A function on a segment that is convex on both sides of its minimum is convex.
+\qed
+
+\emph{Proof of Theorem~\ref{thm:convexrisk}.} Let $\beta\in(0,P]^{L}$ and $s_l=T^{-1}(\beta_l)$.
+Since $\beta_l<1/2$, a decision $z\in Z$ is feasible for $\RC(s)$ if and only if $p_l(z)\le\beta_l$ for all $l$, where a constraint that fails with spread zero has risk one.
+Such a decision lies in $D_P$, because $s_l\ge T^{-1}(P)$.
+So $\tilde C(\beta)$ is the infimum of the cost over the $z\in D_P$ with $p_l(z)-\beta_l\le0$.
+These constraints are jointly convex in $(z,\beta)$ on the convex set $D_P\times(0,P]^{L}$, and the infimum of a linear function over the sections of a convex set is convex.
+It is nonincreasing because the sections grow with $\beta$.
+This is (a).
+A decision with total risk at most $P$ lies in $D_P$, so the feasible set in (b) is a sublevel set of the convex function $\risk=\sum_lp_l$ on $D_P$.
+For (c), the map $s\mapsto(T(s_l))_l$ is a homeomorphism from the surface onto the convex set of the $\beta$ with positive entries that sum to $P$, and a local minimum of a convex function with a finite value is global.
+\qed
+
+\emph{Proof of Theorem~\ref{thm:decide}.} (a) Let $z$ have total risk at most $P$.
+By convexity the total risk stays at most $P$ on the segment from $z_0$ to $z$, so $\nabla\risk(z_0)^\top(z-z_0)\le0$.
+With~\eqref{eq:test} and $\zeta'^\top(z-z_0)\le0$ for all $\zeta'\in N_Z(z_0)$ this gives $c^\top(z-z_0)\ge0$.
+
+(b) By the proof of Theorem~\ref{thm:shares}, $\nabla p_l(z_0)=(\lambda_lp_l/\sigma_l(z_0))\,\tilde a_l$ with $p_l=p_l(z_0)$.
+So~\eqref{eq:kktrobust} reads $-c=\sum_l(w_l/p_l)\,\nabla p_l(z_0)+\zeta$.
+Let $z$ be feasible for $\RC(s)$ and let $\beta_l=T(s_l)$.
+Then $p_l(z)\le\beta_l$, and $z$ and $z_0$ lie in $D_P$.
+By convexity of the risks,
+\[
+c^\top z-c^\top z_0\ge-\sum_l\frac{w_l}{p_l}\,\nabla p_l(z_0)^\top(z-z_0)\ge-\sum_l\frac{w_l}{p_l}\,(\beta_l-p_l)\ge W-P\max_l\frac{w_l}{p_l},
+\]
+because $\sum_l\beta_l\le P$.
+The right side is $-W(\max_lq_l/\pi_l-1)$.
+
+(c) By Theorem~\ref{thm:convexrisk}(b) the condition of (a) holds, so $q=\pi$ is sufficient.
+If $q\ne\pi$, the test fails by Theorem~\ref{thm:shares}(b), and the independence condition excludes $-\nabla\risk(z_0)\in N_Z(z_0)$.
+Lemma~\ref{lem:failed} gives a decision with a lower cost and a lower total risk. \qed
+
+\begin{example}[Shutting down an activity]\label{ex:shutdown}
+Two activities run at the scales $z_1,z_2\in[0,1]$ and earn one unit each at full scale.
+They need reserves $v_1,v_2\ge0$ with $u_lz_l\le v_l$ for independent standard normal $u_1$ and $u_2$, and a unit of reserve costs $1/k$.
+The robust problem maximizes $\sum_l(z_l-v_l/k)$ subject to $s_lz_l\le v_l$, so $C(s)=\sum_l\min(0,s_l/k-1)$ for $s\ge0$.
+For $\rho<k$ one size runs both activities, price shares equal risk shares, and one size is a strict local minimum of the cost at equal total risk.
+For $\rho=3$ and $k=3.1$ the total risk is $0.27\%$, and shutting down one activity and giving all the risk to the other gains $2.0\%$ of the cost of protection.
+For every level of risk there is a problem of this kind, with $k$ slightly above the size.
+\end{example}

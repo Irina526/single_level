@@ -1,0 +1,273 @@
+\section{Numerical Examples}\label{sec:numerics}
+
+The examples in this section support four points.
+Learned sets lose what Section~\ref{sec:data} predicts for fixed prices, and what Section~\ref{sec:learnmult} predicts if the data multiply the decision.
+On the wrong model of our experiment most of what a trained set gains is repair, which estimating the model again does better.
+In benchmark problems with known distributions, two of them with data that multiply the decision, the loss formula separates large gains from small ones.
+On reserve data from power systems, where the shares must be learned from the past, a split by the price shares helps by one to two percent on average, but the past shares do not forecast the gain reliably.
+
+\subsection{Learned Sets and the Amount of Data}\label{sec:trained}
+
+\paragraph{Fixed prices.}
+We take ten uncertain constraints with fixed prices and independent exponential errors, for which the statistical model is exactly right.
+In the first design there is no context, and a set has $d=9$ free parameters next to its size.
+In the second design one context feature shifts the prices, each constraint has its own intercept and slope, and $d=19$.
+The target is a total risk of $5\%$, on average over contexts in the second design.
+We vary the number $m$ of violations in the data from $100$ to $1{,}600$ and scale the prices so that the divergence $\KL(q\,\|\,\pi)$ takes six values between $0$ and $4$ times $d/(2m)$.
+The trained set minimizes the average cost of its own decisions subject to a constraint on the conditional value at risk of the largest violation at the target level, as in \citet{wang2023lro}, and we solve this training problem to optimality.
+Before we measure the loss, one constant for each method sets its expected risk to the target.
+We wrote down five predictions before any result was computed and fixed the design after a small test run, and all five predictions held.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figs/trained.pdf}
+\caption{Loss of one size and of trained sets against the best set, for ten constraints without a context ($d=9$ free shares, left) and with one context feature ($d=19$, right). The loss is in units of $W/(2m)$, where $m$ is the number of violations in the data. Lines are the predictions of Section~\ref{sec:data}. Dots are averages over $200$ samples, one dot for each of $m=100$, $200$, $400$, $800$ and $1{,}600$. For the set in green, the constraint on the conditional value at risk uses a level that is $e\approx2.7$ times the target, and only its size is calibrated at the target.}
+\label{fig:trained}
+\end{figure}
+
+Figure~\ref{fig:trained} shows the loss of one size and of the trained sets.
+The loss of the trained set does not depend on the divergence and is close to $(1+d)/(2m)$ in units of $W$, with a median ratio of $0.97$ to $0.99$.
+The set starts to improve on one size at a divergence between $0.96$ and $1.04$ times $d/(2m)$, as the theory says.
+With normal instead of exponential errors, this happens between $0.77$ and $0.84$ times $d/(2m)$.
+A simple change makes training cheaper.
+If the constraint on the conditional value at risk uses a level that is $e\approx2.7$ times the target and only the size is calibrated at the target, the shape is learned from $2.7$ times as many violations.
+The loss falls to $(1+d/e)/(2m)$, less than half, and the trained set improves on one size from a divergence of about $0.36\,d/(2m)$ on.
+This does not contradict Theorem~\ref{thm:data}(b), whose methods may trust the exponential form only up to the risk levels of the best split.
+Trusting it up to a level that is $e$ times looser is worth $e$ times as much data (Appendix~\ref{app:data}), and it can bias the shape if the tails are steeper there.
+Training with stochastic gradients at the looser level, as one would do in practice, improves on one size from $0.36$ to $0.76$ times $d/(2m)$ on.
+This value grows with $m$, and with normal errors it reaches $1.06$.
+The constraints must also be standardized before training.
+In raw units with unequal spreads, the loss at $m=1{,}600$ was four to eight times as large, and the set improved on one size only from $1.7$ to $3.1$ times $d/(2m)$ on.
+
+\paragraph{Data that multiply the decision.}
+We repeat the experiment with linear programs in which the coefficients are uncertain.
+There are ten products and five constraints, the coefficients are normal, and the errors of different constraints are independent, so $d=4$.
+In a first design the constraints share no product, in a second every product loads every constraint, and in a third the mean coefficients of the constraints differ by only about $5\%$, so that the constraints are nearly parallel.
+The prices react little to the split in the first two designs and strongly in the third.
+We choose costs and right-hand sides such that the divergence is again exactly $0$ to $4$ times $d/(2m)$, and we use $20$ random problems in each design with $20$ data sets for each problem and value of $m$, the same at every divergence.
+Every set receives the size at which its true total risk is exactly $5\%$, so only the split is compared and the error of the size does not count.
+We compare the price split with three ways to train on the cost.
+The first limits the conditional value at risk at the level of the target and then shrinks the set, as in the first part of this section.
+The second adds a margin to this limit, chosen with the true distribution, so that the trained set has the right size without shrinking.
+The third uses the level that is $e$ times looser.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/learned_mult.pdf}
+\caption{Loss of one size and of learned sets when normal data multiply the decision, for five constraints ($d=4$) in three designs. The loss is in units of $Wd/(2m)$ and does not include the error of the size. Dots are medians over $20$ random problems, one dot for each of $m=100$, $200$, $400$ and $800$, and thick lines connect their averages over $m$. Orange and green are the two trained sets of Figure~\ref{fig:trained}, the first of which is shrunk after training, and purple is the price split. The set trained with a margin is only in Table~\ref{tab:learnmult}. With nearly parallel constraints the loss of the set trained at the target does not shrink like $1/m$, so each $m$ has its own line.}
+\label{fig:learnmult}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+ & No shared & Shared & Nearly\\
+Learned set & products & products & parallel\\
+\midrule
+\multicolumn{4}{l}{\emph{Learned from the violations at the target}}\\
+Price split & $0.70$ to $0.75$ & $0.74$ to $0.83$ & $0.80$ to $0.95$\\
+Trained on the cost, with a margin & $0.73$ to $0.78$ & $0.95$ to $1.03$ & $1.97$ to $2.32$\\
+Trained on the cost, then shrunk & $0.70$ to $0.80$ & $0.99$ to $1.28$ & $2.81$ to never\\[3pt]
+\multicolumn{4}{l}{\emph{Learned from $e$ times as many violations}}\\
+Price split & $0.35$ to $0.38$ & $0.34$ to $0.39$ & $0.37$ to $0.42$\\
+Trained on the cost, looser level & $0.36$ to $0.40$ & $0.42$ to $0.46$ & $0.92$ to $0.99$\\
+Trained on the cost, any decision possible & $0.76$ to $0.82$ & $0.96$ to $1.01$ & $2.04$ to $2.12$\\
+\bottomrule
+\end{tabular}
+\caption{The divergence from which a learned set improves on one size when the data multiply the decision, in units of $d/(2m)$. The entries are ranges over $m=100$, $200$, $400$ and $800$ of the value at which the median over $20$ random problems changes sign. Never means not up to $4$, the largest divergence tested. In the last line the set is flexible enough to produce every decision. The $95\%$ bootstrap intervals of the entries over the problems extend by up to $0.15$ to each side in the first two columns and by up to $0.6$ in the third, and further for the set that is shrunk.}
+\label{tab:learnmult}
+\end{table}
+
+Figure~\ref{fig:learnmult} and Table~\ref{tab:learnmult} show the results.
+With nearly parallel constraints one size loses only half of $W\,\KL(q\,\|\,\pi)$, and the price split loses only $0.45$ times $Wd/(2m)$.
+As in Section~\ref{sec:learnmult} the two effects nearly cancel, and the price split improves on one size from $0.70$ to $0.95$ times $d/(2m)$ on in all three designs.
+
+Training on the cost with a margin does nearly as well without shared products, and it loses about $30\%$ more with shared products.
+With nearly parallel constraints it loses about $2.5$ times as much and starts to pay only from about $2\,d/(2m)$ on, because it does not share in the lower loss of the price split.
+The means of the limit laws in Theorem~\ref{thm:learnmult} agree with the measured losses of both to within $4\%$ in the median problem of every design, although the experiment treats the hazards as equal.
+We proved the theorem after the results were known, and the calculation that we had fixed in advance, which uses the curvature of exponential tails, is $7$ to $17\%$ too high.
+If the set is shrunk after training, a further error appears.
+With nearly parallel constraints and $m=800$ this set loses $3.4$ times as much as the one trained with a margin, and it improves on one size at no divergence that we tested.
+Training at the looser level avoids most of this error and uses more violations, and in the median problem it pays from just below $d/(2m)$ on even with nearly parallel constraints.
+More flexible sets need more data.
+A set that can produce every decision needs about twice the divergence of a trained protection vector at the same level.
+
+We wrote down seven predictions for this experiment and the next one before any code was run, and four of them held.
+The other three were that a set trained at the target and then shrunk has the threshold $d/(2m)$ and the loss of the price split in all designs, and that learning does not pay much earlier when the model is estimated.
+Both of the first two failed for nearly parallel constraints.
+Pilot runs on other problems had shown this.
+After the first pilot we blamed the shrinking and added three predictions.
+One of them, that a set trained with a margin has the threshold $d/(2m)$ in all designs, failed in the second pilot and again here for nearly parallel constraints.
+The second pilot suggested the additional noise and led to three more predictions.
+These three and the other two held on the new problems, and Appendix~\ref{app:learnmult} lists all thirteen.
+
+\subsection{Repairing the Model or Dividing the Risk}\label{sec:repair}
+So far every set used the true mean and covariance, except for the most flexible one in Table~\ref{tab:learnmult}, which uses no model.
+In practice a trained set often competes with a set whose model is wrong, and its gain then mixes the repair of the model with a better division of the risk.
+We separate the two in the linear programs of Section~\ref{sec:trained}.
+The wrong model has no correlations, gives every coefficient a standard deviation of $20\%$ of its mean, and has mean coefficients with random errors, whose standard deviation is a quarter of the standard deviation that the model assumes.
+The estimated model has the sample mean and the sample covariance of the same data from which the sets are learned.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{One size is the right division} & \multicolumn{3}{c}{Divergence $4\,d/(2m)$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & No shared & Shared & Nearly & No shared & Shared & Nearly\\
+ & products & products & parallel & products & products & parallel\\
+\midrule
+One size, wrong model & $7.18$ & $7.29$ & $5.73$ & $8.08$ & $6.92$ & $6.17$\\
+Trained on the wrong model & $2.18$ & $1.61$ & $1.60$ & $2.44$ & $1.65$ & $1.73$\\
+One size, estimated model & $0.03$ & $0.04$ & $0.08$ & $0.50$ & $0.49$ & $0.30$\\
+Price split, estimated model & $0.05$ & $0.05$ & $0.04$ & $0.05$ & $0.06$ & $0.04$\\
+Trained on the estimated model & $0.05$ & $0.06$ & $0.06$ & $0.05$ & $0.06$ & $0.06$\\
+Trained without a model & $0.10$ & $0.11$ & $0.10$ & $0.10$ & $0.11$ & $0.11$\\
+\bottomrule
+\end{tabular}
+\caption{Loss against the best decision with the same total risk, in percent of the cost of protection, for $m=200$ violations in the data. Medians over $20$ random problems. All learned sets use the looser level. The set without a model is flexible enough to produce every decision.}
+\label{tab:repair}
+\end{table}
+
+Table~\ref{tab:repair} shows the losses for $m=200$.
+On the left there is nothing to gain from a better division, and yet training on the wrong model removes $52$, $75$ and $64\%$ of the loss of one size in the median problem of the three designs.
+All of this is repair, and it is incomplete.
+One protection for each constraint cannot restore the missing correlations, so the loss stays at $1.6$ to $2.1\%$ even with $m=800$.
+Estimating the model from the same data brings one size to less than $0.1\%$.
+On the right, a better division is worth having once the model is estimated.
+One size then loses $0.3$ to $0.5\%$, and the price split about $0.05\%$.
+With an estimated model learning pays even earlier than with the true one, at the looser level from at most $0.24$ times $d/(2m)$ on, because it also corrects errors of the estimate.
+How much larger the repair is than the gain from the division depends on the wrong model and on the divergences that we chose, so these ratios have no general meaning.
+What carries over is the order of the steps, first the model and then the division.
+
+\subsection{Three Benchmark Problems}\label{sec:examples}
+
+\paragraph{Setup.}
+We next compute what the best policy could gain over one size in the three examples of \citet{wang2023lro}, a newsvendor, a portfolio and an inventory problem.
+In the last two the data multiply the decision.
+All numbers use the true distribution, and nothing is trained or estimated.
+One size is the ellipsoid with the true conditional mean and covariance, calibrated to a joint violation of $10\%$ on average over contexts.
+In the newsvendor problem demands are cut at zero, and we take the moments before the cut.
+Policies may spend at most $30\%$ of violation in any single context.
+For the newsvendor we compute the best policy.
+For the other two problems we report local optima of a numerical search, so the possible gain may be larger, and ranges refer to repeated searches.
+In all three problems the cost is uncertain.
+Table~\ref{tab:examples} therefore reports the guaranteed cost, which the robust problem minimizes, and the realized cost with its average and its CVaR90, the mean of the worst $10\%$.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Gain in the guaranteed cost} & \multicolumn{2}{c}{Change of the realized cost}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Example & Formula & Best policy found & Average & CVaR90\\
+\midrule
+Newsvendor & $14$ & $23$ & $-17$ & $-38$\\
+Portfolio & $59$ & $31$ to $34$ & $-28$ to $-35$ & $+4$\\
+Inventory & $0.8$ & $0.4$ to $0.8$ & $-0.4$ & $-1$\\
+\bottomrule
+\end{tabular}
+\caption{What the best policy found gains over one size with the true distribution, at a joint violation of $10\%$ on average over contexts. All entries are in percent of the absolute value of the same quantity under one size, not in percent of the cost of protection. The formula is $W\,\KL(q\,\|\,\pi)$, which is an estimate for the last two problems. Negative changes of the realized cost are improvements. They are computed on all draws, including those in which a constraint fails, and for the inventory problem they belong to one of the two searches.}
+\label{tab:examples}
+\end{table}
+
+\paragraph{Newsvendor.}
+Two products are ordered before their demands are known, and the demands stand alone.
+A robust decision orders the smallest demand in the set for each product, so choosing a set means choosing the orders (Lemma~\ref{lem:news} in Appendix~\ref{app:targets}).
+The guaranteed cost fails if a demand falls below its order, so the two products act as two uncertain constraints.
+The best policy lowers the guaranteed cost from $-1.345$ to $-1.656$.
+The formula gives $62\%$ of this gain.
+It is too small because the tails are lighter than exponential, in line with Theorem~\ref{thm:cost}(c).
+Three quarters of the formula lie between contexts and one quarter between products, as in Theorem~\ref{thm:contexts}.
+With the target in every context the gain falls from $23\%$ to $6\%$.
+
+\paragraph{Portfolio.}
+Returns multiply the weights, and there are fourteen uncertain constraints, the guaranteed cost, three sector budgets and ten stock budgets.
+At the one-size decision the guaranteed cost carries $85\%$ of the price and $21\%$ of the risk, and the stock budgets carry $15\%$ of the price and $69\%$ of the risk.
+The best policy found lets the guaranteed cost fail more often and the budgets less.
+It realizes about half of the gain that the formula gives, which is consistent with prices that move, as in Section~\ref{sec:move}.
+The guaranteed cost need not move with the tail of the realized cost.
+Here the former improves by about a third while CVaR90 becomes $4\%$ worse.
+
+\paragraph{Inventory.}
+Ten shops share a fixed stock and sales follow linear decision rules, so the demands multiply the coefficients of the rules.
+One size makes the revenue certain in every context, and between one and ten of the other twenty constraints are tight without any uncertainty.
+In the typical context these constraints carry most of the dual price, so little can be gained by moving risk.
+The formula gives $0.8\%$, and the best policies found in two searches gain $0.4$ and $0.8\%$.
+
+The formula is thus small where the gain is small and large where it is large, although it is not exact in any of the three problems.
+
+\subsection{Day-Ahead Reserves}\label{sec:real}
+The formula $W\,\KL(q\,\|\,\pi)$ is computed from the one-size solution, which invites its use as a forecast of the gain from a better split.
+We test this use on real data, where the distribution is unknown and the shares must be learned from the past.
+
+\paragraph{Setup.}
+A day ahead, a system operator buys upward reserve $z_i\ge0$ in each zone $i$ at a price per megawatt.
+The reserve must cover the error of the official day-ahead forecast in its zone, so each hour is a linear program with errors on the right-hand side as in Section~\ref{sec:setting}.
+Variants allow a limited exchange of reserve between zones and a supply of reserve that becomes more expensive in steps.
+We compare one size with the price split of Section~\ref{sec:split}, learned from the quantiles of the errors in a training period as in Section~\ref{sec:rules} and used on a later test period.
+Both use the same regression for the mean and the spread of the errors.
+On the test period every method receives one common shift so that its joint violation equals the target exactly.
+This shift removes the noise of calibration from the comparison, but it cannot be computed in advance.
+With sizes fixed on earlier data, one size violates in $8$ to $22\%$ of the hours at a target of $10\%$.
+
+We ran two studies, the first with $20$ cases from four power systems and the second with $28$ cases from eight others.
+In each study we fixed the model, the cases and three criteria for a useful forecast in writing before we computed any gain.
+The criteria ask that the formula ranks the cases, that it predicts whether there is a gain, and that it gives the size of the gain within a factor of two.
+Appendix~\ref{app:reserve} contains the details.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/reserve.pdf}
+\caption{Gain of the price split over one size on the reserve data of the second study at a target of $10\%$, in percent of the cost of protection. Left, realized gain against the formula computed from past data, one dot for each of $28$ cases. On the diagonal the two agree. Middle, the same gains against the formula of Theorem~\ref{thm:drift}(a), which uses the prices and risks of the test period and can be negative. Right, mean gain when the split is learned from a few weeks, for the full move and for the half move, which stops halfway between one size and the learned split.}
+\label{fig:reserve}
+\end{figure}
+
+\paragraph{The gains.}
+In the second study the price split lowers the cost of protection by $1.8\%$ on average at a target of $10\%$ and by $1.9\%$ at $5\%$.
+At the $10\%$ target it lowers the cost in $21$ of the $28$ cases, by at least $1\%$ in $16$ of them, and the gain ranges from $-7.5$ to $6.2\%$.
+The cases share errors within a system, so they are at most eight independent observations.
+In the first study the mean gain at the $10\%$ target is $1.3\%$ over all cases.
+Apart from four controls, the split gained $6.4\%$ on average in the $13$ cases with one limit for each zone, and it raised the cost by $8$ to $33\%$ in three cases with nested reserve regions, where constraints share decisions and fail together.
+The losses in the nested cases come from the single pass and from counting every violation, and not from uneven protection as such, as we show below.
+The second study contains only cases with one limit for each zone.
+There the direct search gained $1.7\%$ on average at both targets, so it was no better than the price split.
+The same search on the test hours, which nobody can run in advance, gained $5.5$ and $5.2\%$, so a large part of the gain that was possible in hindsight could not be learned from the past.
+
+\paragraph{Nested regions.}
+Both studies take the prices from the one-size solution and form the split in a single pass, although Section~\ref{sec:split} advises small repeated steps when prices move.
+We therefore repeated the split in steps of one tenth in all cases of the first study, with criteria that we fixed before the new versions were scored on the test period.
+If the risk shares count all violations, the repeated split still costs $3$ to $9\%$ more than one size in two of the three nested cases, and it gains $12$ and $10\%$ at the two targets in the third.
+If they are measured by the response of the joint violation as in Section~\ref{sec:split}, the gain lies between $-0.4$ and $9.8\%$ in all three cases and at both targets.
+This is about what a direct search for the cheapest protection vector on the training period finds, which gains between $-0.3$ and $8.6\%$.
+The reason is that nested limits fail together.
+At one size the joint violation is only about half of the sum of the single risks, so counting all violations overstates what more protection of an inner region achieves.
+In the $13$ cases with one limit for each zone, the repeated versions gain $6.0$ to $6.7\%$ on average, about as much as the single pass and the direct search.
+The main criterion was met, and four of the eight criteria were not (Appendix~\ref{app:reserve}).
+The three nested cases have their errors in common, so they are one observation rather than three.
+
+\paragraph{The formula is not a reliable forecast.}
+In the first study the formula did not rank the gains, with a rank correlation of $0.14$ at the $10\%$ target.
+In the second study the rank correlation is $0.66$ at $10\%$ and $0.77$ at $5\%$, but the formula met only two of the six criteria.
+Where it gave at least $1\%$ and was wrong by more than a factor of two, it was too high.
+On average it gave $3.4\%$ at the $10\%$ target against the realized $1.8\%$ (Figure~\ref{fig:reserve}, left).
+The first study also tested the threshold of Section~\ref{sec:pays} for the amount of data.
+The violations come in clusters, while the theory is for independent observations.
+With a correction for the clusters that we had fixed in advance, the observed number of training weeks was within a factor of two of the predicted one in only $2$ of $15$ cases.
+The raw count of violations was mostly too optimistic and the correction too cautious.
+
+\paragraph{Why the forecast fails.}
+There are two reasons, which we found after the results were known.
+First, the shares drift.
+In Australia the share of Tasmania in the violations fell from $17$ to $3\%$ between the training and the test period, and that of Queensland rose from $23$ to $33\%$.
+If the prices and risks of the test period are inserted into the formula of Theorem~\ref{thm:drift}(a), its rank correlation with the realized gains is $0.95$ (Figure~\ref{fig:reserve}, middle).
+Since this uses the test data, it confirms the analysis of Section~\ref{sec:cost} but is not a prediction.
+Second, the shares are noisy and the formula is an approximation.
+Even if the split is learned on one random half of the training weeks and used on the other, so that nothing drifts, the formula gives $3.6\%$ on average and $1.4\%$ is realized.
+
+\paragraph{Partial moves.}
+When the split is learned from two or four weeks, the full move loses $5.3$ and $2.9\%$ on average, while half a move loses $0.6\%$ and gains $0.2\%$ (Figure~\ref{fig:reserve}, right).
+In the median of the $15$ cases in which both moves break even within $32$ weeks, half a move needs about a third of the data of the full move, as~\eqref{eq:partial} predicts.
+With all training data, which cover more than $32$ weeks in all cases but one, the two are equally good on average.
+This supports the advice of Theorem~\ref{thm:drift}(b) to move only part of the way when the split is uncertain.

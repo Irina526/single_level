@@ -1,0 +1,59 @@
+\section{The Joint Violation}\label{app:joint}
+
+For the total risk each constraint counts alone.
+For the joint violation the correlations between the constraints matter too, and with multiplying data the decision changes them.
+The next statement shows how, for the problem of Section~\ref{sec:beyond}.
+
+\begin{proposition}[Joint violation]\label{prop:joint}
+Let the data be normal.
+Let $z_0$ be a decision with positive spreads at which the correlation matrix $K(z)$ of the constraints is nonsingular.
+Let $\vartheta_l$ be the probability that all other constraints hold given that constraint $l$ is at its limit.
+Let $\phi_{lk}\ge0$ be the joint density of the standardized constraints $l$ and $k$ at their limits times the probability that the remaining constraints hold given both.
+\begin{enumerate}[label=(\alph*)]
+\item The joint violation $V$ is differentiable at $z_0$ with
+\begin{equation}\label{eq:gradjoint}
+\nabla V(z_0)=\sum_l\frac{\lambda_l\,p_l\,\vartheta_l}{\sigma_l(z_0)}\,\tilde a_l-\sum_{l<k}\phi_{lk}\,\nabla K_{lk}(z_0),
+\end{equation}
+with $\tilde a_l$ as in Theorem~\ref{thm:shares}.
+So~\eqref{eq:sharesid} holds with $V$ in place of $\risk$, with $p_l\vartheta_l$ in place of $p_l$ in the sum, and with the additional term $\kappa\sum_{l<k}\phi_{lk}\nabla K_{lk}(z_0)$ on its right side.
+\item Suppose that the correlations do not depend on the decision and that all spreads are positive on $Z$. Let $G(s)$ be the probability that all constraints with slack vector $s$ hold. A decision in $Z$ has joint violation at most $\varepsilon<1/2$ if and only if it is feasible for $\RC(s)$ for some finite $s\ge0$ with $1-G(s)\le\varepsilon$.
+\item Fix $\varepsilon\in(0,1)$ and all numbers in~\eqref{eq:rows} except $b$ and $c$. For almost every $(b,c)$, no $\kappa\ge0$ satisfies $-c-\kappa\,\nabla V(z)\in N_Z(z)$ at a decision $z\in Z$ that has joint violation $\varepsilon$, positive spreads, a nonsingular correlation matrix and the same slack in two uncertain constraints. For almost every $(b,c)$ and every decision $z_0$ of one size that has a joint violation of at most $\varepsilon$, positive spreads, a nonsingular correlation matrix and two tight uncertain constraints, some decision in $Z$ has a lower cost than $z_0$ and a joint violation of at most $\varepsilon$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $\Phi_K(s)$ be the distribution function of a normal vector with mean zero, unit variances and correlation matrix $K$.
+Near $z_0$ the correlation matrix is nonsingular and $V(z)=1-\Phi_{K(z)}(s(z))$, where $\Phi_K(s)$ is smooth in $s$ and $K$.
+Its derivative in $s_l$ is the density of constraint $l$ at its limit times the probability that the others hold, which is $\lambda_lp_l\vartheta_l$.
+Its derivative in $K_{lk}$ equals its mixed second derivative in $s_l$ and $s_k$, a classical identity for the normal law, and this is $\phi_{lk}$.
+Since $\nabla s_l(z_0)=-\tilde a_l/\sigma_l(z_0)$, the chain rule gives~\eqref{eq:gradjoint}.
+Inserting it in place of the gradient of the total risk in the proof of Theorem~\ref{thm:shares} gives the claim on~\eqref{eq:sharesid}.
+
+(b) The vector of the standardized constraints is normal with mean zero, unit variances and a correlation matrix that is the same for all decisions.
+So $z$ has joint violation $1-G(s(z))$.
+If this is at most $\varepsilon<1/2$, every single constraint fails with probability below $1/2$, so $s(z)\ge0$, and $z$ is feasible for $\RC(s(z))$.
+Conversely, if $z$ is feasible for $\RC(s)$, then $s(z)\ge s$ and $G(s(z))\ge G(s)$, because $G$ is nondecreasing.
+
+(c) The proof of Theorem~\ref{thm:generic}(a) applies with $V$ in place of $\risk$, on the open set of decisions with positive spreads and a nonsingular correlation matrix.
+There $V$ is infinitely differentiable in $(z,b)$, the correlations do not depend on $b$, and $\partial V/\partial b_l=-\lambda_lp_l\vartheta_l/\sigma_l<0$, so the determinant is again negative.
+The joint violation is lower semicontinuous in $(z,b)$ everywhere, because the set of $(z,b,u)$ at which some constraint fails is open.
+So the proof of Corollary~\ref{cor:generic} applies in the same way and gives the second claim.
+\end{proof}
+
+By part (a) a decision that raises the correlation of two constraints lowers the joint violation at unchanged slacks.
+A protection vector cannot see this.
+By part (b) nothing is lost if the correlations stay fixed, as for errors on the right-hand side.
+Under the conditions of part (c), one size almost always leaves something to gain under the joint violation as well.
+These conditions exclude problems with more uncertain constraints than uncertain data, because the correlation matrix is then singular.
+The better decision is robust for the set $U^\star$ that Appendix~\ref{app:elliptical} builds from it, and every solution of the robust problem of this set is at least as good.
+
+\begin{example}[A protection vector is not enough]\label{ex:jointcounter}
+Maximize $z_1+0.02\,z_2$ over $z\ge0$ subject to $u_1z_1\le1$ and $u_1(z_1-z_2)+u_2z_2\le1$ with independent standard normal data and a joint violation of at most $10\%$.
+The best decision is $(0.780,0)$, at which the two constraints coincide, with profit $0.780$.
+The robust decision of every protection vector has $z_2\ge0.504\,z_1$, because a larger $z_2$ lowers the spread of the second constraint.
+The best of them reaches $0.751$, which is $3.7\%$ less, and the calibrated size reaches $0.625$.
+\end{example}
+
+We solved random problems with two constraints at targets of $10$, $5$ and $1\%$ and kept the $456$ pairs of a problem and a target in which both constraints have a price.
+Protection vectors reached the best decision that we found in $62\%$ of the pairs, and closed $87\%$ of the gap on average where there was one.
+A single ellipsoid that is centered at the mean and has a free shape reached it in $94\%$.

@@ -1,0 +1,357 @@
+\section{When the Data Multiply the Decision}\label{sec:beyond}
+
+In most applications the uncertain data are coefficients that multiply the decision.
+The returns of a portfolio multiply the weights, and in a multi-stage problem with linear decision rules the demands multiply the coefficients of the rules.
+In this section we carry the comparison of price shares and risk shares over to such problems.
+The change is that the spread of a constraint now depends on the decision.
+Price shares and risk shares then no longer determine the loss of one size, but they still give a first-order test for a better set.
+For normal data and almost every cost and right-hand side, one size is again suboptimal once two uncertain constraints are tight and the tight ones have positive spreads at its decision.
+We then ask how a better split should be learned, because with such data it is no longer the same to read the split from the prices and to train the set on the cost.
+
+\subsection{Linear Programs with Uncertain Coefficients}\label{sec:gensetting}
+We fix a context and suppress it.
+The uncertain data $u$ are a random vector with mean zero and a nonsingular covariance matrix $\Sigma$, and the decision-maker solves
+\begin{equation}\label{eq:rows}
+\begin{array}{ll}
+\text{minimize} & c^\top z\\
+\text{subject to} & (\bar a_l+A_lu)^\top z\le b_l,\quad l=1,\dots,L,\\
+& z\in Z,
+\end{array}
+\end{equation}
+where $\bar a_l$ is the mean of the coefficient vector of constraint $l$, the matrix $A_l$ says how the data enter it, and $Z=\{z\in\R^n\mid H_j^\top z\le h_j,\ j=1,\dots,J\}$ is a polyhedron.
+This form is less special than it looks.
+An error on the right-hand side is the coefficient of a variable that $Z$ fixes at one.
+If the cost $(c+A_0u)^\top z$ is uncertain, we minimize a new variable $t$ subject to the uncertain constraint $(c+A_0u)^\top z\le t$.
+We call $t$ the \emph{guaranteed cost} and this constraint the \emph{cost constraint}.
+A maximum of several linear pieces contributes one constraint for each piece.
+Appendix~\ref{app:general} covers coefficients that are nonlinear functions of the decision.
+
+\paragraph{One size.}
+The \emph{spread} of constraint $l$ at the decision $z$ is the standard deviation of its left side,
+\[
+\sigma_l(z)=\|\Sigma^{1/2}A_l^\top z\|.
+\]
+Over the ellipsoid $\{\rho\,\Sigma^{1/2}v\mid\|v\|\le1\}$ of size $\rho$, the largest value of the left side of constraint $l$ is $\bar a_l^\top z+\rho\,\sigma_l(z)$.
+The set thus protects every constraint against the same number $\rho$ of its standard deviations.
+Throughout, $\Sigma$ and the mean coefficients are the true ones, so the question is again whether a perfect statistical model leaves anything to gain.
+As in Section~\ref{sec:setting}, a protection vector $s=(s_1,\dots,s_L)$ protects constraint $l$ against $s_l$ standard deviations.
+Its robust problem is
+\begin{equation}\label{eq:rc}
+\RC(s)\qquad
+\begin{array}{ll}
+\text{minimize} & c^\top z\\
+\text{subject to} & \bar a_l^\top z+s_l\,\sigma_l(z)\le b_l,\quad l=1,\dots,L,\\
+& z\in Z,
+\end{array}
+\end{equation}
+with optimal value $C(s)$.
+The slack vector of a decision with positive spreads has the entries $s_l(z)=(b_l-\bar a_l^\top z)/\sigma_l(z)$.
+
+\paragraph{Elliptical data.}
+Let $u=\Sigma^{1/2}v$ with a spherical vector $v$ that has a density and covariance $I$.
+Normal data are the leading case.
+For every decision with $\sigma_l(z)>0$, the standardized error $(A_lu)^\top z/\sigma_l(z)$ then has the same law, that of the first entry of $v$.
+Let $T$ be its tail.
+Constraint $l$ fails with probability $T(s_l(z))$.
+An uncertain coefficient therefore acts like an error on the right-hand side whose spread depends on the decision.
+We measure the risk of a decision by its total risk
+\[
+\risk(z)=\sum_{l=1}^LT(s_l(z)),
+\]
+where a constraint with $\sigma_l(z)=0$ counts zero if it holds and one if it fails.
+Under the total risk, protection vectors are still all that is needed.
+For $0<P<1/2$, a decision has total risk at most $P$ exactly if it is feasible for $\RC(s)$ with some protection vector $s$ of total risk at most $P$, where the entry $+\infty$ is allowed for a constraint whose spread vanishes at the decision.
+Proposition~\ref{prop:reduction} in Appendix~\ref{app:elliptical} gives the precise statement, which restates known reformulations \citep{calafiore2006,henrion2007,xie2022}.
+
+\subsection{A First-Order Test}\label{sec:test}
+Let $z_0$ be the decision of one size $\rho$ with positive spreads, and suppose that the robust problem $\RC(\rho\ones)$ has dual prices $y_l\ge0$ with
+\begin{equation}\label{eq:kktrobust}
+-c=\sum_ly_l\,\bigl(\bar a_l+\rho\,\nabla\sigma_l(z_0)\bigr)+\zeta,\qquad\zeta\in N_Z(z_0),
+\end{equation}
+where $N_Z(z_0)$ is the normal cone of $Z$ at $z_0$ and $y_l=0$ for constraints with slack.
+We say that $z_0$ \emph{passes the first-order test} if some multiplier $\kappa\ge0$ satisfies
+\begin{equation}\label{eq:test}
+-c-\kappa\,\nabla\risk(z_0)\in N_Z(z_0).
+\end{equation}
+This is the first-order optimality condition of the problem that minimizes the cost over the decisions in $Z$ whose total risk is at most that of $z_0$.
+A failed test is constructive, because it leads to a better set.
+
+\begin{lemma}[From a failed test to a better set]\label{lem:failed}
+Let the data be elliptical, and let $z_0\in Z$ have positive spreads and a total risk that is differentiable at $z_0$.
+Suppose that $z_0$ fails the test and that $-\nabla\risk(z_0)\notin N_Z(z_0)$.
+Then every neighborhood of $z_0$ contains a decision $z'\in Z$ with a lower cost and a lower total risk.
+Its slack vector $s(z')$ is a better protection vector.
+The value $C(s(z'))$ is at most the cost of $z'$, every decision that is feasible for $\RC(s(z'))$ has a total risk of at most that of $z'$, and if $Z$ is compact, $\RC(s(z'))$ has a solution.
+\end{lemma}
+
+The proof is in Appendix~\ref{app:failed}.
+The condition $-\nabla\risk(z_0)\notin N_Z(z_0)$ says that the risk can still be reduced at $z_0$.
+If $T'<0$, it always holds with an uncertain cost, because raising the guaranteed cost lowers the risk.
+With a certain cost it holds, for instance, if the data are normal, $0\in Z$ and all $b_l$ are positive.
+In contrast, a passed test proves optimality only under convexity conditions, which we discuss in Section~\ref{sec:convex}.
+
+The test compares the same two shares as before.
+Let
+\begin{equation}\label{eq:shares0}
+g_l=y_l\,\sigma_l(z_0),\qquad p_l=T(s_l(z_0)),\qquad\lambda_l=-\frac{T'(s_l(z_0))}{T(s_l(z_0))},\qquad w_l=\frac{g_l}{\lambda_l}.
+\end{equation}
+The price $g_l$ of protecting constraint $l$ by one more standard deviation is its dual price times its spread \emph{at the decision}.
+With $W=\sum_lw_l$, which we assume to be positive, and $P=\sum_lp_l$, the price share is $q_l=w_l/W$ and the risk share is $\pi_l=p_l/P$.
+
+\begin{theorem}[Price share and risk share]\label{thm:shares}
+Let the data be elliptical, let $\sigma_l(z_0)>0$ for all $l$, and let $T$ be differentiable at the slacks $s_l(z_0)$ with $T(s_l(z_0))>0$ and $T'(s_l(z_0))<0$.
+Let $\tilde a_l=\bar a_l+s_l(z_0)\,\nabla\sigma_l(z_0)$.
+Then every $\kappa\ge0$ satisfies
+\begin{equation}\label{eq:sharesid}
+-c-\kappa\,\nabla\risk(z_0)=\zeta+\sum_l\frac{\lambda_l}{\sigma_l(z_0)}\,(w_l-\kappa\,p_l)\,\tilde a_l.
+\end{equation}
+\begin{enumerate}[label=(\alph*)]
+\item If $q=\pi$, the test~\eqref{eq:test} holds with $\kappa=W/P$.
+\item Suppose that no nontrivial linear combination of $\tilde a_1,\dots,\tilde a_L$ lies in the linear span of $N_Z(z_0)$. Then the dual prices are unique, and $z_0$ passes the test if and only if $q=\pi$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Since $\nabla s_l(z_0)=-\tilde a_l/\sigma_l(z_0)$, the gradient of the total risk is $\nabla\risk(z_0)=\sum_l(\lambda_lp_l/\sigma_l(z_0))\,\tilde a_l$.
+On a tight constraint $s_l(z_0)=\rho$, and on the others $y_l=0$, so~\eqref{eq:kktrobust} reads $-c=\zeta+\sum_ly_l\,\tilde a_l$.
+With $y_l=\lambda_lw_l/\sigma_l(z_0)$ this gives~\eqref{eq:sharesid}.
+
+(a) If $q=\pi$ then $w_l=(W/P)\,p_l$ for all $l$, and the right side of~\eqref{eq:sharesid} is $\zeta\in N_Z(z_0)$ for $\kappa=W/P$.
+
+(b) If~\eqref{eq:test} holds, the sum in~\eqref{eq:sharesid} lies in the span of $N_Z(z_0)$.
+Then all its coefficients vanish, $w=\kappa\,p$, and $q=\pi$ because $W>0$.
+The converse is part (a).
+The difference of two representations~\eqref{eq:kktrobust} is a combination of the $\tilde a_l$ in the span of $N_Z(z_0)$, so the dual prices are unique.
+\end{proof}
+
+The comparison of price shares and risk shares thus holds for uncertain coefficients with one change.
+The price of a constraint is its dual price times its spread at the decision.
+If all uncertain constraints are tight, the condition takes a particularly simple form, because one size gives them the same risk and the same hazard.
+
+\begin{corollary}[When one size passes the test]\label{cor:equal}
+Let the conditions of Theorem~\ref{thm:shares}(b) hold and let all uncertain constraints be tight at $z_0$.
+One size passes the test if and only if the product $y_l\,\sigma_l(z_0)$ of dual price and spread is the same for all constraints.
+\end{corollary}
+
+If some constraints have slack and the tight constraints determine the decision, the condition of part (b) cannot hold, and one size can pass the test with $q\ne\pi$, as in Section~\ref{sec:cost}.
+Proposition~\ref{prop:slackrows} in Appendix~\ref{app:slack} gives a necessary condition that then takes the place of $q=\pi$.
+
+\subsection{One Size Is Again Almost Never Optimal}\label{sec:generic}
+We now state the counterpart of Theorem~\ref{thm:never}.
+In this subsection the target $\varepsilon$ is a bound on the total risk.
+The theorem says when one size fails the test, and the corollary that follows says when a better set exists.
+
+\begin{theorem}[One size fails the test]\label{thm:generic}
+Let the data be elliptical, and let $T$ be twice continuously differentiable with $T'<0$, as for normal data.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Certain cost.} Fix $\varepsilon>0$ and all numbers in~\eqref{eq:rows} except $b$ and $c$. For almost every $(b,c)\in\R^L\times\R^n$, the test fails at every decision in $Z$ that has total risk $\varepsilon$, positive spreads and the same slack in two uncertain constraints. In particular it fails at the decision of one size, if this decision has total risk $\varepsilon$, positive spreads and two tight uncertain constraints, and then $q\ne\pi$ for every choice of its dual prices.
+\item \emph{Uncertain cost.} Consider the problem that minimizes $t$ subject to $(c+A_0u)^\top z\le t$ and the constraints of~\eqref{eq:rows}, and fix $\varepsilon>0$ and all numbers except $b$ and the mean cost $c$. For almost every $(b,c)$, the test fails at every $(z,t)$ with $z\in Z$ that has total risk $\varepsilon$, positive spreads and the same slack in the cost constraint and in one further uncertain constraint.
+\item \emph{Given right-hand side.} Fix a size $\rho\ge0$ and all numbers except $c$. For almost every $c\in\R^n$, the test fails at every decision $z\in Z$ with positive spreads at which two uncertain constraints $l$ and $k$ are tight for the size $\rho$ and in general position. The latter means that no nontrivial linear combination of $\bar a_l+\rho\,\nabla\sigma_l(z)$ and $\bar a_k+\rho\,\nabla\sigma_k(z)$ lies in the span of the normals $H_j$ of the certain constraints that are tight at $z$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[One size is suboptimal]\label{cor:generic}
+Let the data be elliptical, and let $T$ be twice continuously differentiable with $T'<0$, as for normal data.
+Fix $\varepsilon>0$ and all numbers in~\eqref{eq:rows} except $b$ and $c$.
+For almost every $(b,c)$, every decision $z_0$ of one size that has total risk at most $\varepsilon$ and at least two tight uncertain constraints, all of them with positive spreads, can be improved.
+There are a decision $z'\in Z$ and a protection vector $s'$ such that
+\[
+C(s')\le c^\top z'<c^\top z_0,
+\]
+and every decision that is feasible for $\RC(s')$ has total risk at most $\varepsilon$.
+The same holds with an uncertain cost, with the guaranteed cost $t$ in place of $c^\top z$, if the cost constraint and at least one further uncertain constraint are tight and the tight ones have positive spreads.
+\end{corollary}
+
+If $Z$ is compact, $\RC(s')$ has a solution, and one size is then strictly suboptimal in the sense of Definition~\ref{def:beaten} with the total risk in place of the joint violation.
+The proofs are in Appendix~\ref{app:generic}.
+The proof of the theorem counts dimensions.
+The decisions with a given total risk and two equal slacks, together with the right-hand sides, form a set whose dimension is two below that of all pairs $(z,b)$.
+At each of them the costs that pass the test form a cone, and these cones are too small to fill the space.
+
+For the corollary we show in addition that a better decision exists even if the risk cannot be reduced to first order, and that slack constraints without uncertainty do no harm.
+This matters for sparse decisions, for example if a portfolio does not hold an asset whose budget is uncertain.
+The conditions of the corollary hold on open sets of data.
+If, for example, every variable $z_l\ge0$ has a negative cost and one constraint $(\bar a_l+u_l)\,z_l\le b_l$ with $\bar a_l\ge0$ and $b_l>0$, then every size $\rho>0$ leaves all uncertain constraints tight with positive spreads.
+
+A perfect statistical model thus does not make the statistical set optimal when the data multiply the decision either.
+With an uncertain cost, one tight constraint next to the cost constraint is enough.
+The spreads of the tight constraints must be positive at the decision, because a tight constraint that is free of uncertainty has a kink there, and the pair in part (c) of the theorem must be in general position.
+Appendix~\ref{app:generic} shows by examples that neither condition can be dropped.
+The gain need not be small.
+In $1{,}049$ random problems with two tight constraints and the size $1.5$, a better protection vector gained more than $0.05\%$ of the cost of protection in $965$ problems, with a median gain of $3.4\%$.
+At the size $3$ the median falls to $0.5\%$ (Appendix~\ref{app:check}).
+
+\subsection{What Changes in the Loss}\label{sec:gain}
+With constant spreads the prices bound the cost of every protection vector from below, by~\eqref{eq:subgrad}, and this is why Theorem~\ref{thm:cost} gives an upper bound on the loss.
+With spreads that depend on the decision the cost $C$ need not be convex in the protections, and this bound can fail.
+An identity takes its place.
+
+\begin{proposition}[The exact gain]\label{prop:gain}
+Let $z_0$ solve $\RC(\rho\ones)$ with $\rho\ge0$ and positive spreads, and let $y_l\ge0$ and $\zeta$ satisfy~\eqref{eq:kktrobust}.
+Every decision $z$ with $\sigma_l(z)>0$ on all constraints with $y_l>0$ satisfies
+\begin{equation}\label{eq:gain}
+c^\top z_0-c^\top z=\sum_ly_l\,\sigma_l(z)\,\bigl[\rho\,\operatorname{corr}_l(z)-s_l(z)\bigr]+\zeta^\top(z-z_0),
+\end{equation}
+where $\operatorname{corr}_l(z)$ is the correlation of the errors $(A_lu)^\top z$ and $(A_lu)^\top z_0$ of constraint $l$ at the two decisions.
+For $z\in Z$ therefore
+\[
+c^\top z_0-c^\top z\le\sum_lg_l\,\frac{\sigma_l(z)}{\sigma_l(z_0)}\,(\rho-s_l(z)).
+\]
+\end{proposition}
+\begin{proof}
+By~\eqref{eq:kktrobust} the left side of~\eqref{eq:gain} equals $\sum_ly_l\,(\bar a_l+\rho\,\nabla\sigma_l(z_0))^\top(z-z_0)+\zeta^\top(z-z_0)$.
+The gradient of the spread satisfies $\nabla\sigma_l(z_0)^\top z=z^\top A_l\Sigma A_l^\top z_0/\sigma_l(z_0)=\sigma_l(z)\,\operatorname{corr}_l(z)$ and $\nabla\sigma_l(z_0)^\top z_0=\sigma_l(z_0)$.
+If $y_l>0$, constraint $l$ is tight at $z_0$, so its term is $y_l\,[\bar a_l^\top z+\rho\,\sigma_l(z)\operatorname{corr}_l(z)-b_l]$, which is the term in~\eqref{eq:gain}.
+The inequality uses $\rho\,\operatorname{corr}_l(z)\le\rho$ and $\zeta^\top(z-z_0)\le0$.
+\end{proof}
+
+With constant spreads all ratios $\sigma_l(z)/\sigma_l(z_0)$ equal one, and the inequality is~\eqref{eq:subgrad}.
+In general the price of protecting constraint $l$ is its dual price times the spread at the \emph{new} decision.
+A decision that shrinks the spread of a constraint can protect this constraint at almost no cost.
+This is a source of gain that the shares at the one-size solution do not see.
+
+\begin{example}[A hedge]\label{ex:hedge}
+Maximize $(1+\gamma)z_1+(1-\gamma)z_2$ over $z\ge0$ subject to $(1+u_1)z_1+(1-u_1)z_2\le2$ and $z_1+z_2+u_2\le3$, with independent normal $u_1$ and $u_2$ of standard deviations $0.3$ and $1$, and $\gamma=0.3375$.
+The spread of the first constraint is $0.3\,|z_1-z_2|$.
+At the size $\rho=1.5$ the decision is $(1.306,0.194)$ with profit $1.875$, and both constraints have the price $0.25$.
+Price shares equal risk shares, the test is passed, and the formula of Theorem~\ref{thm:cost} gives zero.
+The protection vector $(2.942,1.117)$ has the same total risk and the profit $1.928$.
+Its decision $(1.008,0.875)$ is a hedge, which lowers the spread of the first constraint from $0.33$ to $0.04$.
+The gain is $6.6\%$ of the cost of protection.
+One size is here even a strict local maximum of the cost at equal total risk.
+\end{example}
+
+With multiplying data, $W\,\KL(q\,\|\,\pi)$ is thus a first-order estimate of the loss and neither an upper nor a lower bound.
+Large errors of this estimate become rare as the size grows, and Appendix~\ref{app:check} reports how often they occur in random problems.
+
+\subsection{When a Passed Test Is Enough}\label{sec:convex}
+In Example~\ref{ex:hedge} one size passes the test without being even locally optimal.
+This cannot happen when the risk of each constraint is convex in the decision.
+Let $p_l(z)$ be the risk of constraint $l$ at $z$, so that $\risk(z)=\sum_lp_l(z)$.
+We say that the risks are \emph{convex at level $P$} if $0<P<1/2$, the tail $T$ is continuous and strictly decreasing on $[0,\infty)$, and every $p_l(z)$ is a convex function on the set of the $z\in Z$ at which each single constraint fails with probability at most $P$.
+
+\begin{theorem}[When the comparison of shares decides]\label{thm:decide}
+Let the conditions of Theorem~\ref{thm:shares} hold, let $z_0$ have dual prices as in~\eqref{eq:kktrobust} with $W>0$, and let $P<1/2$ be the total risk of $z_0$.
+\begin{enumerate}[label=(\alph*)]
+\item If the decisions in $Z$ with total risk at most $P$ form a convex set and the test~\eqref{eq:test} holds with some $\kappa\ge0$, in particular if $q=\pi$, then no decision with total risk at most $P$ has a lower cost than $z_0$.
+\item If the risks are convex at level $P$, every protection vector $s\ge0$ with $R(s)\le P$ satisfies
+\[
+C(\rho\ones)-C(s)\le W\Bigl(\max_l\frac{q_l}{\pi_l}-1\Bigr).
+\]
+\item If the risks are convex at level $P$ and the independence condition of Theorem~\ref{thm:shares}(b) holds, then $z_0$ has the lowest cost among the decisions with total risk at most $P$ if and only if $q=\pi$.
+\end{enumerate}
+\end{theorem}
+
+The proof is in Appendix~\ref{app:convex}, together with conditions under which the risks are convex.
+In the convex case a passed test is thus a certificate, and part (b) gives the upper limit on the loss that the formula of Section~\ref{sec:cost} does not give for multiplying data.
+For normal data and positive right-hand sides the risks are convex at small levels, if no nontrivial combination of the coefficients of a constraint is certain (Theorem~\ref{thm:threshold}).
+The more precisely the coefficients are known, the smaller the level must be.
+A constraint with a certain coefficient, such as the cost constraint, has a risk that is not convex when the decision can be scaled freely (Proposition~\ref{prop:meanonly}), but it can still be convex for decisions such as portfolio weights that sum to one (Proposition~\ref{prop:portfolio}).
+Without convexity a small target alone does not help, since for every target there are problems in which one size passes the test and shutting down an activity is better (Example~\ref{ex:shutdown}).
+
+\subsection{Learning the Split}\label{sec:learnmult}
+So far we compared one size with better protection vectors for a known distribution.
+As in Section~\ref{sec:data} we now ask how much data it takes to learn one.
+Let $s^\star$ be the best protection vector at the total risk $P$, let $d=L-1$, and let $m=NP$ be the expected number of violations in $N$ independent observations $u^1,\dots,u^N$ of the data.
+Let $z(s)$ be the solution of $\RC(s)$, let $g_l(s)=y_l\,\sigma_l(z(s))$ be the prices there, and let $\xi_l(z)=(A_lu)^\top z/\sigma_l(z)$ be the standardized error of constraint $l$, which now depends on the decision.
+We write $\xi_l^i(z)$ for its value in observation $i$.
+
+\paragraph{Two ways to learn.}
+The first way is to read the split from the prices.
+We count how often each constraint is violated at the decision to which the set itself leads, and we ask that these counts are proportional to the price shares.
+The \emph{price split} is thus a vector $\hat s$ with
+\begin{equation}\label{eq:learnsplit}
+\frac1N\#\bigl\{i\mid\xi_l^i(z(\hat s))>\hat s_l\bigr\}=\hat\theta\,\frac{g_l(\hat s)}{\lambda_l},\qquad l=1,\dots,L,
+\end{equation}
+for some number $\hat\theta$, where we allow an error that is small compared with $1/\sqrt N$ because the counts jump.
+It is the split of Section~\ref{sec:split} with known hazards and a target for the total risk, repeated until the prices and the protections agree.
+The second way is to \emph{train on the cost}, as in \citet{wang2023lro}.
+The set then minimizes the cost $C(s)$ of its own decision subject to a limit on the average excess in the data,
+\begin{equation}\label{eq:learntrain}
+\frac1N\sum_{i=1}^N\sum_{l=1}^L\lambda_l\,\max\bigl\{0,\,\xi_l^i(z(s))-s_l\bigr\}.
+\end{equation}
+If the hazards are equal and two constraints rarely fail together, this is about a limit on the conditional value at risk of the largest standardized violation at the level $P$.
+
+We give both ways the same information.
+Both know the hazards $\lambda_l$ at $s^\star$, and $\hat\theta$ and the limit on~\eqref{eq:learntrain} are such that the true total risk of the set is $P$, for the trained set up to an error that is small compared with $1/N$.
+So the size is known and only the division of the risk is learned.
+With wrong hazards both ways aim at the same wrong vector, and more data do not remove this error (Proposition~\ref{prop:limitlaws}).
+Neither way uses the form of the tail beyond its hazards.
+For normal tails the hazards at $s^\star$ even determine $s^\star$, so we compare two ways to use the data and do not ask which method is best when the tail is known.
+
+\paragraph{The loss for large samples.}
+Let $p_l=T(s^\star_l)$ be the risks and $g=\nabla C(s^\star)$ the prices at the best vector, and let $C''$ be the Hessian of $C$ there.
+Since $s^\star$ is optimal, $g_l=\kappa\,\lambda_lp_l$ for a multiplier $\kappa>0$.
+Let the columns of $B\in\R^{L\times d}$ be a basis of the directions $\eta$ with $g^\top\eta=0$, which keep the total risk constant to first order, and let $Q_B=B^\top QB$ for a matrix $Q$.
+Two matrices describe how the cost reacts to a different division of the risk,
+\[
+\mathcal H=C''+\kappa\operatorname{diag}\bigl(T''(s^\star_l)\bigr)\qquad\text{and}\qquad\mathcal A=C''+\operatorname{diag}(g_l\lambda_l).
+\]
+A vector of total risk $P$ near $s^\star$ costs $\frac12x^\top\mathcal H_Bx$ more than $s^\star$ if it is moved by $Bx$, up to terms of higher order.
+The matrix $\mathcal A$ treats the hazards as constant, and the two agree for exponential tails.
+
+\begin{assumption}[Regular optimum]\label{ass:regular}
+Near $s^\star$ the problem $\RC(s)$ has a unique solution $z(s)$ with positive spreads that is continuously differentiable in $s$, and $C$ and $T$ are twice continuously differentiable near $s^\star$ and near the $s^\star_l$.
+Moreover $R(s^\star)=P$, all $g_l$ are positive, all $T'(s^\star_l)$ are negative, $\nabla C(s^\star)=-\kappa\nabla R(s^\star)$, and $\mathcal H_B$ and $\mathcal A_B$ are positive definite.
+\end{assumption}
+
+\begin{theorem}[Learning a split when the data multiply the decision]\label{thm:learnmult}
+Let the data be elliptical, let Assumption~\ref{ass:regular} hold, and let $N\to\infty$ with $P$ fixed.
+There is a compact neighborhood of $s^\star$ such that, if the trained set minimizes the cost over this neighborhood, price splits and trained sets exist in it with probability tending to one, and for every measurable choice of them the following holds.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{The price split.} The scaled loss $N\,[C(\hat s)-C(s^\star)]$ converges in law to $\frac12X^\top\mathcal H_BX$, where $X$ is normal with mean zero and covariance $\mathcal A_B^{-1}\Gamma_B\mathcal A_B^{-1}$, and $\Gamma$ has the entries
+\[
+\Gamma_{lk}=\frac{g_l\,g_k}{p_l\,p_k}\;\Prob\bigl(\xi_l(z(s^\star))>s^\star_l,\;\xi_k(z(s^\star))>s^\star_k\bigr).
+\]
+\item \emph{Training on the cost.} Suppose that the errors of different constraints are uncorrelated, that is, $A_l\Sigma A_k^\top=0$ for $k\ne l$. Then the same holds for the trained set with $\Gamma+\Gamma'$ in place of $\Gamma$, where
+\begin{equation}\label{eq:extranoise}
+\Gamma'=\sum_{l=1}^L\frac{g_l^2}{p_l}\,\tau_l\,Y^\top\Psi_lY,\qquad\Psi_l=\frac1{\sigma_l^2}\Bigl(A_l\Sigma A_l^\top-\nabla\sigma_l\,\nabla\sigma_l^\top\Bigr),
+\end{equation}
+and $Y$ is the derivative of $z(s)$ at $s^\star$. The spread $\sigma_l$ and its gradient are taken at $z(s^\star)$, and $\tau_l=\E[v_2^2\mid v_1>s^\star_l]$ for two entries $v_1$ and $v_2$ of the spherical vector $v$. For normal data $\tau_l=1$.
+\item \emph{Comparison.} In the setting of (b) the limit law of the trained set is stochastically at least as large as that of the price split, and its mean is larger unless $\Gamma'_B=0$.
+\end{enumerate}
+\end{theorem}
+
+The proof is in Appendix~\ref{app:learnmult}, where we also state part (b) for correlated constraints.
+For uncorrelated constraints the price split is thus asymptotically at least as good as training on the cost.
+This is the counterpart for constraints of a result for uncertain objectives, where fitting a correct model first has the stochastically smaller regret \citep{elmachtoub2025eto}.
+Here the tails are estimated first, and the division of the risk follows from the prices.
+The condition on the correlations cannot be dropped.
+In an example with two dependent normal constraints the trained set loses $25\%$ less than the price split (Example~\ref{ex:dependent}).
+The theorem is also silent on data that are not elliptical, where the tails themselves change with the decision, and on hazards that are estimated.
+
+\paragraph{Prices that move change both losses alike.}
+Let the tails be exponential near all $s^\star_l$, let $W=\sum_lg_l/\lambda_l$, and let $\chi_1\le\dots\le\chi_d$ be the eigenvalues of $\mathcal A_B$ relative to the same matrix with $C''=0$, that is, with fixed prices.
+If two constraints rarely fail together, the mean of the limit law in part (a), divided by $N$, is about the second of the two numbers
+\begin{equation}\label{eq:curv}
+\frac W2\sum_{j=1}^d\frac{\beta_j^2}{\chi_j}\qquad\text{and}\qquad\frac W{2m}\sum_{j=1}^d\frac1{\chi_j},\qquad\text{where}\qquad\frac12\sum_{j=1}^d\beta_j^2\approx\KL(q\,\|\,\pi).
+\end{equation}
+The first is the loss of one size to second order, and $\beta_j$ measures how far one size is from the best vector in direction $j$ (Appendix~\ref{app:learnmult}).
+For fixed prices all $\chi_j$ are one, and the second number is the part $Wd/(2m)$ of the loss in Section~\ref{sec:data} that belongs to the shares.
+If moving protection to a constraint raises its price, the curvature is larger and both losses fall.
+For $d=1$ the factor cancels, and for more free shares it cancels if one size does not err mainly in directions with an unusual curvature.
+The threshold then stays near $d/(2m)$, although both losses can be much smaller than fixed prices suggest.
+In general the threshold lies between $\chi_1/\chi_d$ and $\chi_d/\chi_1$ times $d/(2m)$ in this approximation.
+
+\paragraph{Training fits errors that change with the decision.}
+The matrix $\Gamma'$ has a simple origin.
+For elliptical data and uncorrelated constraints the derivative of $\xi_l(z)$ in any direction has mean zero given all standardized errors, so moving the decision does not make violations rarer at a given protection.
+In a finite sample, however, some moves remove some of the observed violations.
+A set that is trained on the cost sees this as a gain and follows it, while the price split never differentiates the errors.
+If the errors stand on the right-hand side $\Gamma'=0$, and the two ways have the same limit law.
+If prices react strongly, $\mathcal A_B$ is large and the loss of the price split small, but then the decision also reacts strongly to the protections, so that $Y$ and $\Gamma'$ are large.
+In our problems the second effect offsets the first.
+The loss of a trained set then stays about the same while the loss of one size falls, so its threshold rises.
+
+\paragraph{The size must be right during training.}
+When prices move, the best split depends on the size.
+A set that is trained at a stricter target and then shrunk keeps an error that more data do not remove.
+This happens if the conditional value at risk of the violations is limited at the level of the target, because the trained protections then have a total risk that is $e\approx2.7$ times smaller for exponential tails.
+At a level that is $e$ times looser the set is trained at the size at which it is used, and it also learns from $e$ times as many violations.
+
+\subsection{Other Targets, Costs and Constraints}\label{sec:further}
+The results of this section are for a target in each context, elliptical data, constraints that are linear in the data and the total risk.
+The appendices show what changes without these assumptions.
+Under a target on average over contexts whose distribution has no atoms, one size is optimal exactly when one multiplier $\kappa$ makes its decision optimal in almost every context (Theorem~\ref{thm:price}).
+If the data are not elliptical, if a constraint is not linear in the data, or if the average cost counts next to the guaranteed cost, a single uncertain constraint can be enough for a gain (Example~\ref{ex:nonell}, Theorem~\ref{thm:oneNL} and Proposition~\ref{prop:avg}).
+Under the joint violation, one size is also suboptimal for almost every cost and right-hand side, if the data are normal with a nonsingular correlation matrix of the constraints, the cost is certain, all spreads are positive and two uncertain constraints are tight.
+However, the decision then also changes the correlations between the constraints, and protection vectors are no longer enough in general (Proposition~\ref{prop:joint} and Example~\ref{ex:jointcounter}).

@@ -1,0 +1,240 @@
+\section{Proofs for Section~\ref{sec:data}}\label{app:data}
+
+For a random variable $X$ and an event $A$ we write $\E[X;\,A]$ for the mean of $X$ times the indicator of $A$.
+
+\subsection{Two Facts on Beta Laws}
+For $x>0$ and $r>0$ let
+\[
+\omega(x)=\log x-\frac{\Gamma'(x)}{\Gamma(x)},\qquad \phi(r)=r-1-\log r .
+\]
+The function $\phi$ is convex and nonnegative and vanishes only at $r=1$.
+
+\begin{lemma}\label{lem:omega}
+The function $\omega$ is convex and decreasing, and $\frac1{2x}<\omega(x)<\frac1{2x}+\frac1{12x^2}$.
+In particular $\omega(x)\le1/x$ for $x\ge1$.
+If $X$ has the beta law with parameters $\alpha$ and $\beta$, then $\log\E[X]-\E[\log X]=\omega(\alpha)-\omega(\alpha+\beta)$.
+\end{lemma}
+\begin{proof}
+The classical representation $\omega(x)=\int_0^\infty\bigl(\frac1{1-e^{-t}}-\frac1t\bigr)e^{-xt}\,dt$ and the bounds $\frac12<\frac1{1-e^{-t}}-\frac1t<\frac12+\frac t{12}$ for $t>0$ give the first claim.
+The last claim follows from $\E[X]=\alpha/(\alpha+\beta)$ and $\E[\log X]=\Gamma'(\alpha)/\Gamma(\alpha)-\Gamma'(\alpha+\beta)/\Gamma(\alpha+\beta)$.
+\end{proof}
+
+\begin{lemma}\label{lem:chernoff}
+Let $X$ have the beta law with parameters $\alpha$ and $\beta$, and let $V=X/\E[X]$.
+Then $\Prob(V\ge v)\le e^{-\alpha\phi(v)}$ for $v\ge1$ and $\Prob(V\le v)\le e^{-\alpha\phi(v)}$ for $0<v\le1$.
+If $\alpha\ge1$, then $\E[V;\,V>2]\le2e^{-\alpha\phi(2)}$.
+\end{lemma}
+\begin{proof}
+Let $G$ and $G'$ be independent gamma variables with shapes $\alpha$ and $\beta$ and scale one.
+Then $X=G/(G+G')$ has the beta law and is independent of $G+G'$, which has mean $\alpha+\beta$.
+Hence $\E[G/\alpha\mid X]=V$, and Jensen's inequality gives $\E[e^{\theta\alpha V}]\le\E[e^{\theta G}]=(1-\theta)^{-\alpha}$ for every $\theta<1$.
+Markov's inequality with $\theta=1-1/v$ gives both tail bounds.
+For $V>2$ and $\alpha\ge1$ we have $V\le2e^{V/2-1}\le2e^{\alpha(V/2-1)}$.
+Taking expectations with $\theta=\tfrac12$ gives $\E[V;\,V>2]\le2\cdot2^{\alpha}e^{-\alpha}=2e^{-\alpha\phi(2)}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:data}(a)}
+Let $U_l=T_l(\hat s_l)$.
+The variables $T_l(\xi^i_l)$ for $i=1,\dots,N$ are independent and uniform on $[0,1]$, because $T_l$ is continuous.
+So $U_l$ is the $k_l$-th smallest of $N$ uniform variables and has the beta law with parameters $k_l$ and $N+1-k_l$.
+Its mean is $k_l/(N+1)=Pq_l$, and $\E[R(\hat s)]=\sum_l\E[U_l]=P$.
+No relation between the errors of different constraints was used.
+
+If $\log T_l$ is concave with right derivative $-\lambda_l$ at $s^\star_l$, then $\log T_l(s)\le\log(Pq_l)-\lambda_l(s-s^\star_l)$ for all $s$.
+Hence $\lambda_l(\hat s_l-s^\star_l)\le\log(Pq_l)-\log U_l$, and Lemma~\ref{lem:omega} gives
+\begin{equation}\label{eq:learnedloss}
+\E[g^\top(\hat s-s^\star)]=W\sum_lq_l\,\E[\lambda_l(\hat s_l-s^\star_l)]\le W\Bigl[\sum_lq_l\,\omega(k_l)-\omega(N+1)\Bigr].
+\end{equation}
+Since $\omega(N+1)>0$ and $\omega(k_l)\le\frac1{2k_l}+\frac1{12k_l^2}$ with $k_l\ge mq_l$, the right side is at most the bound in (a).
+If the tails are exponential at all protections that occur, then~\eqref{eq:learnedloss} is an equality.
+
+\emph{Other values of $k_l$.} Let $(N+1)Pq_l=k+f\le N$ with an integer $k\ge1$ and $0\le f<1$.
+Take the $(k+1)$-th largest error with probability $f$ and the $k$-th largest otherwise.
+The expected risk of constraint $l$ is still $Pq_l$.
+Since $\Gamma'(k+1)/\Gamma(k+1)=\Gamma'(k)/\Gamma(k)+1/k$ and $\log(k+f)\le\log k+f/k$, the term $\omega(k_l)$ in~\eqref{eq:learnedloss} is replaced by at most $\omega(k)$.
+
+\emph{The floor.} If $\hat s_l$ is raised to the floor of $\mathcal F$, its risk does not increase.
+Let $B=\lambda(s^\star_l-\tau)+1/(2P)\ge1/(2P)$.
+The bound on the loss of constraint $l$ in units of $w_l$ increases by at most $\E[\max\{\log(U_l/(Pq_l))-B,0\}]=\int_0^\infty\Prob\bigl(U_l/(Pq_l)>e^{B+t}\bigr)\,dt$.
+By Lemma~\ref{lem:chernoff} and $\phi(e^{B+t})\ge\phi(e^B)+t(e^B-1)$ this is at most $e^{-k_l\phi(e^B)}/(k_l(e^B-1))$, which is negligible for every target of interest.
+
+\subsection{Proof of Theorem~\ref{thm:data}(b)}
+Fix $\gamma>1$ and $\nu>0$.
+For each $l$ let
+\[
+\alpha_l=\nu q_l,\qquad t_l^+=2\gamma Pq_l,\qquad t_l^-=\frac{Pq_l}{1-t_l^+},\qquad\gamma_l=\gamma(1-t_l^+),
+\]
+and suppose that $\alpha_l\ge1$, $t^+_l\le\frac12$ and $\gamma_l>1$.
+Then $Pq_l<t^-_l<\gamma Pq_l<t^+_l$, because $t^-_l=\gamma Pq_l/\gamma_l$.
+
+\emph{Step 1.
+Hard laws.} For $t\in\prod_l[t^-_l,t^+_l]$ let the errors be independent with tails
+\[
+T_l(s)=t_l\,e^{-\lambda(s-\tau)}\ \text{ for }s\ge\tau,\qquad T_l(s)=t_l+(1-t_l)\min\bigl\{1,\,\beta_l\bigl(e^{\theta_l(\tau-s)}-1\bigr)\bigr\}\ \text{ for }s<\tau,
+\]
+where $\beta_l=t^+_l/(1-t^+_l)$ and $\theta_l=\lambda\,t^-_l/((1-t^-_l)\beta_l)$.
+So $T_l(\tau)=t_l\ge Pq_l$.
+Where $s<\tau$ and $T_l(s)<1$, the tail is $1-t_l$ times the sum of an exponential function and the constant $t_l/(1-t_l)-\beta_l\le0$, so its logarithm is concave there.
+Its logarithmic derivative at $\tau$ from the left is $-\beta_l\theta_l(1-t_l)/t_l\ge-\lambda$, since $(1-t)/t$ is decreasing and $t_l\ge t^-_l$.
+So $\log T_l$ is concave everywhere and the law belongs to $\mathcal F$.
+Moreover
+\begin{equation}\label{eq:below}
+T_l(s)-T_l(\tau)\ge Pq_l\,\lambda(\tau-s)\qquad\text{for }\tau-\tfrac1{2\lambda P}\le s\le\tau .
+\end{equation}
+Indeed, where $T_l(s)<1$ the left side is at least $(1-t_l)\beta_l\theta_l(\tau-s)\ge(1-t^+_l)\,t^-_l\lambda(\tau-s)=Pq_l\lambda(\tau-s)$.
+Where $T_l(s)=1$ it equals $1-t_l\ge\frac12$, and the right side is at most $q_l/2$.
+
+Let $M_l$ be the number of observations with $\xi^i_l>\tau$.
+These counts are independent binomial variables with parameters $N$ and $t_l$.
+Given the counts and the positions of these observations, the errors above $\tau$ exceed it by independent exponential variables with hazard $\lambda$, and the errors below $\tau$ have the tails $\min\{1,\beta_l(e^{\theta_l(\tau-s)}-1)\}$.
+Neither depends on $t$.
+So the vector $M$ is sufficient for $t$.
+
+\emph{Step 2.
+From a method to an estimate.} Take a method that meets the target on $\mathcal F$ and respects the floor.
+Under a hard law $\lambda(s^\star_l-\tau)=\log(t_l/(Pq_l))\ge0$.
+Since $g_l=W\lambda q_l$ and $\E[\sum_lT_l(\hat s_l)]\le P=\sum_lPq_l$, the loss divided by $W$ is at least
+\[
+\E\sum_l\Bigl[q_l\,\lambda(\hat s_l-s^\star_l)+\frac{T_l(\hat s_l)}P-q_l\Bigr].
+\]
+By~\eqref{eq:below} a summand with $\hat s_l<\tau$ does not increase if $\hat s_l$ is replaced by $\tau$.
+For $\hat s_l\ge\tau$ put $\hat t_l=Pq_l\,e^{\lambda(\hat s_l-\tau)}$.
+Then $\lambda(\hat s_l-s^\star_l)=\log(\hat t_l/t_l)$ and $T_l(\hat s_l)=Pq_l\,t_l/\hat t_l$.
+Hence the method gives a function $\hat t$ of the data, and possibly of an independent random number, with
+\begin{equation}\label{eq:steinloss}
+\text{loss}\ \ge\ W\,\E\sum_lq_l\,\phi\bigl(t_l/\hat t_l\bigr).
+\end{equation}
+
+\emph{Step 3.
+A beta prior.} Let $N_0=\nu/(\gamma P)$.
+Under $\Pi$ let the $t_l$ be independent beta variables with parameters $\alpha_l$ and $N_0-\alpha_l$, so that $\E[t_l]=\gamma Pq_l$.
+Let $G_l$ be the event $t^-_l\le t_l\le t^+_l$, and let $\Pi'$ be $\Pi$ conditioned on all $G_l$.
+With $X_l=t_l/(\gamma Pq_l)$ the event $G_l$ reads $1/\gamma_l\le X_l\le2$.
+We bound the mean of~\eqref{eq:steinloss} under $\Pi'$ from below.
+
+Under $\Pi'$ the coordinates remain independent.
+For given data the mean of $\phi(t_l/\hat t_l)$ is smallest at the posterior mean, so the best estimate of $t_l$ is $\bar t_l=\E_\Pi[t_l\mid M_l,G_l]\in[t^-_l,t^+_l]$, and
+\begin{equation}\label{eq:posterior}
+\E_{\Pi'}\bigl[\phi(t_l/\hat t_l)\bigr]\ \ge\ \frac{\E_\Pi[\phi(t_l/\bar t_l);\,G_l]}{\Pi(G_l)}\ \ge\ \E_\Pi\bigl[\phi(t_l/\bar t_l)\bigr]-\E_\Pi\bigl[\phi(t_l/\bar t_l);\,G_l^c\bigr].
+\end{equation}
+
+\emph{First term.} Without the conditioning, the law of $t_l$ given the data is the beta law with parameters $\alpha_l+M_l$ and $N_0-\alpha_l+N-M_l$.
+For every estimate the mean of $\phi(t_l/\hat t_l)$ given the data is at least $\log\E_\Pi[t_l\mid M_l]-\E_\Pi[\log t_l\mid M_l]$, which is $\omega(\alpha_l+M_l)-\omega(N_0+N)$ by Lemma~\ref{lem:omega}.
+Since $\E_\Pi[\alpha_l+M_l]=(N_0+N)\gamma Pq_l=(\nu+\gamma m)q_l$, Jensen's inequality and Lemma~\ref{lem:omega} give
+\[
+\sum_lq_l\,\E_\Pi\bigl[\phi(t_l/\bar t_l)\bigr]\ \ge\ \sum_l\frac{q_l}{2(\nu+\gamma m)q_l}-\frac1{N_0+N}\ =\ \frac{L-2\gamma P}{2(\gamma m+\nu)}.
+\]
+
+\emph{Second term.} If $t_l<t^-_l$ then $\phi(t_l/\bar t_l)\le\log(\bar t_l/t_l)\le(\bar t_l-t^-_l)/t^-_l+\log(t^-_l/t_l)$.
+Both parameters of the beta law of $t_l$ given $M_l$ are at least one, because $\alpha_l\ge1$ and $N_0-\alpha_l=\alpha_l\bigl(\frac1{\gamma Pq_l}-1\bigr)\ge3\alpha_l$.
+So its density is log-concave and its mean residual life is decreasing, which gives $\bar t_l-t^-_l\le\E_\Pi[t_l-t^-_l\mid M_l,\,t_l\ge t^-_l]\le\E_\Pi[t_l\mid M_l]=(\alpha_l+M_l)/(N_0+N)$.
+Given $t_l<t^-_l$ the count $M_l$ has mean at most $Nt^-_l$, and $\alpha_l=N_0\gamma Pq_l=N_0\gamma_lt^-_l$.
+With Lemma~\ref{lem:chernoff} therefore
+\[
+\E_\Pi\Bigl[\frac{\bar t_l-t^-_l}{t^-_l};\,t_l<t^-_l\Bigr]\le\gamma_l\,\Pi(X_l<1/\gamma_l)\le\gamma_l\,e^{-\alpha_l\phi(1/\gamma_l)} .
+\]
+For $r\ge0$ we have $\phi(e^{-r}/\gamma_l)\ge\phi(1/\gamma_l)+r(1-1/\gamma_l)$, so
+\[
+\E_\Pi\Bigl[\log\frac{t^-_l}{t_l};\,t_l<t^-_l\Bigr]=\int_0^\infty\Pi\bigl(X_l<e^{-r}/\gamma_l\bigr)\,dr\le\frac{\gamma_l\,e^{-\alpha_l\phi(1/\gamma_l)}}{\alpha_l(\gamma_l-1)} .
+\]
+If $t_l>t^+_l$ then $\phi(t_l/\bar t_l)\le t_l/t^-_l=\gamma_lX_l$, and $\E_\Pi[X_l;\,X_l>2]\le2e^{-\alpha_l\phi(2)}$ by Lemma~\ref{lem:chernoff}.
+Together, the mean loss of the method under $\Pi'$ is at least $W\,b(\nu,\gamma)$ with
+\begin{equation}\label{eq:bound}
+b(\nu,\gamma)=\frac{L-2\gamma P}{2(\gamma m+\nu)}-\sum_lq_l\gamma_l\Bigl[\Bigl(1+\frac1{\alpha_l(\gamma_l-1)}\Bigr)e^{-\alpha_l\phi(1/\gamma_l)}+2e^{-\alpha_l\phi(2)}\Bigr].
+\end{equation}
+
+\emph{Step 4.
+The divergence under the prior.} For a hard law $\pi_l=t_l/\sum_jt_j$, so $\KL(q\,\|\,\pi)=\log\sum_jq_jX_j-\sum_lq_l\log X_l$.
+Let $\epsilon_l=e^{-\alpha_l\phi(1/\gamma_l)}+e^{-\alpha_l\phi(2)}$, which bounds $\Pi(G_l^c)$ by Lemma~\ref{lem:chernoff}, and suppose that $\epsilon_l<1$.
+Then $\E_{\Pi'}[X_l]\le1/(1-\epsilon_l)$.
+Moreover $\log X_l<0$ for $X_l<1/\gamma_l$, so Lemmas~\ref{lem:omega} and~\ref{lem:chernoff} give
+\[
+\E_\Pi[-\log X_l;\,G_l]\le\E_\Pi[-\log X_l]+\E_\Pi[X_l;\,X_l>2]\le\omega(\alpha_l)+2e^{-\alpha_l\phi(2)} .
+\]
+With Jensen's inequality for the first logarithm, the mean of $\KL(q\,\|\,\pi)$ under $\Pi'$ is at most
+\begin{equation}\label{eq:meankl}
+K(\nu,\gamma)=\max_l\log\frac1{1-\epsilon_l}+\sum_l\frac{q_l}{1-\epsilon_l}\bigl(\omega(\alpha_l)+2e^{-\alpha_l\phi(2)}\bigr).
+\end{equation}
+
+\emph{Step 5.
+Choice of $\nu$ and $\gamma$.} Define $\delta$ by
+\begin{equation}\label{eq:delta}
+(1-\delta)\,\frac{\Delta \Delta_m}{\Delta+\Delta_m}=\max\bigl\{0,\ \max\{b(\nu,\gamma)\mid K(\nu,\gamma)\le\Delta\}\bigr\},
+\end{equation}
+where $\nu$ and $\gamma$ range over the values with $\alpha_l\ge1$, $t^+_l\le\frac12$, $\gamma_l>1$ and $\epsilon_l<1$ for all $l$, and the inner maximum is zero if no such values have $K(\nu,\gamma)\le\Delta$.
+The inner maximum is attained if it is positive, because $b$ tends to $-\infty$ as $\gamma_l\to1$ and to a limit of at most zero as $\nu\to\infty$.
+If $\delta<1$ the distribution $\Pi'$ at the maximum has the property claimed in (b).
+If $\delta=1$ the bound is zero.
+Then take the single hard law with $t_l=\gamma Pq_l$ for an allowed $\gamma$, which has $\pi=q$.
+The loss under it is nonnegative by~\eqref{eq:steinloss}.
+The value $\gamma=3$ is allowed because $P\max_lq_l\le0.08$.
+
+For the limit let $\bar q=\max_lq_l$, $\gamma=1/(1-3P\bar q)$ and $\nu=\gamma L/(2\Delta)$.
+Since $P\bar q\le0.08$ we have $1<\gamma<\frac32$, so $\gamma_l>1$ and $t^+_l\le\frac12$, and $\alpha_l\ge1$ for small $\Delta$.
+By Lemma~\ref{lem:omega} we have $\sum_lq_l\omega(\alpha_l)=\frac L{2\nu}(1+O(1/\nu))$, and the other terms of $K$ decrease exponentially in $\nu$.
+So $K(\nu,\gamma)\le\gamma L/(2\nu)=\Delta$ for small $\Delta$.
+Since $\Delta\log m\to0$, the sum in~\eqref{eq:bound} is smaller than every power of $1/(m+\nu)$.
+Moreover $\gamma m+\nu=\gamma(m+L/(2\Delta))$ and $\Delta\Delta_m/(\Delta+\Delta_m)=L/(2(m+L/(2\Delta)))$.
+So the limit inferior of $1-\delta$ is at least $1/\gamma-2P/L\ge1-5P\bar q$, because $1/L\le\bar q$.
+\qed
+
+\subsection{One Size Learned from the Data}
+
+\begin{proposition}[One size learned from the data]\label{prop:onesizedata}
+Consider a law in $\mathcal F$ with $\sum_lT_l(\tau)\ge(1+\eta)P$ for some $\eta>0$.
+Let $\mu=N\sum_lT_l(\tau)$, let $\bar t=\max_lT_l(\tau)$, and let $m\ge1$.
+\begin{enumerate}[label=(\alph*)]
+\item Every method of the form $\hat s=\hat\rho\ones$ with $\hat\rho\ge\tau$ that meets the target loses at least $W\,\KL(q\,\|\,\pi)$.
+\item Let $M$ be the number of errors in the data that exceed $\tau$, over all observations and constraints.
+The method $\hat\rho=\tau+\lambda^{-1}\max\{0,\log((M+1)/m)\}$ meets the target and loses at most
+\[
+W\Bigl[\KL(q\,\|\,\pi)+\frac{1+\bar t}{2\mu}+\frac5{6\mu^2}+\frac1{3\mu^3}+e^{-m\phi(1+\eta)}\log m\Bigr].
+\]
+\item The learned split with every $\hat s_l$ raised to at least $\tau$ meets the target and loses at least $W(L-2P)/(2(N+1)P)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) For $\rho\ge\tau$ we have $T_l(\rho)=\pi_lR(\rho\ones)$, so $\lambda(\rho-s^\star_l)=\log(q_l/\pi_l)-\log(R(\rho\ones)/P)$.
+The loss is $W\,\KL(q\,\|\,\pi)-W\,\E[\log(R(\hat\rho\ones)/P)]$, and the last expectation is at most $\log(\E[R(\hat\rho\ones)]/P)\le0$.
+
+(b) The count $M$ is a sum of independent indicators with mean $\mu$, so $\E[x^M]\le e^{-\mu(1-x)}$ for $0\le x\le1$ and $\E[1/(M+1)]=\int_0^1\E[x^M]\,dx\le1/\mu$.
+Hence $\E[R(\hat\rho\ones)]\le\frac\mu N\,\E[m/(M+1)]\le\frac\mu N\cdot\frac m\mu=P$.
+Let $\rho$ be the size with total risk $P$, which loses $W\,\KL(q\,\|\,\pi)$.
+Then $\lambda(\rho-\tau)=\log(\mu/m)$ and
+\[
+\lambda(\hat\rho-\rho)=\log\frac{M+1}\mu+\max\Bigl\{0,\log\frac m{M+1}\Bigr\}.
+\]
+For the first term use $\log x\le(x-1)-\frac12(x-1)^2+\frac13(x-1)^3$.
+The variance $v$ of $M$ satisfies $(1-\bar t)\mu\le v\le\mu$, and its third central moment is at most $v$.
+So the mean of the first term is at most $\frac1\mu-\frac{v+1}{2\mu^2}+\frac{4v+1}{3\mu^3}\le\frac{1+\bar t}{2\mu}+\frac5{6\mu^2}+\frac1{3\mu^3}$.
+The second term is at most $\log m$ and vanishes unless $M<m\le\mu/(1+\eta)$.
+The Chernoff bound gives this event a probability of at most $e^{-\mu\phi(1+\eta)/(1+\eta)}\le e^{-m\phi(1+\eta)}$.
+
+(c) Raising a protection lowers its risk.
+For $s\ge\tau$ the tail is exponential, so $\lambda(\max\{\hat s_l,\tau\}-s^\star_l)=\log(Pq_l)-\log\min\{U_l,T_l(\tau)\}\ge\log(Pq_l)-\log U_l$.
+Lemma~\ref{lem:omega} bounds the mean loss from below by $W[\sum_lq_l\omega(k_l)-\omega(N+1)]\ge W\bigl[\frac L{2(N+1)P}-\frac1{N+1}\bigr]$.
+\end{proof}
+
+By (b) and (c), and for $\bar t\le\eta$, the learned split in (c) loses to one size if $\KL(q\,\|\,\pi)<(d-2P)/(2m)$ up to terms of order $1/m^2$.
+By (a) and Theorem~\ref{thm:data}(a) the learned split without this change has a smaller loss than every size of at least $\tau$ that meets the target if $\KL(q\,\|\,\pi)>\Delta_m+\frac1{12m^2}\sum_l1/q_l$.
+
+\paragraph{A margin.} If $T_l(\tau)\ge(1+\eta)Pq_l$ is known for all $l$, the proof of (b) applies with $\gamma(1+\eta)$ in place of $\gamma$ in the prior mean, and $m$ is replaced by $(1+\eta)m$ in the bound.
+The method $\hat s_l=\tau+\lambda^{-1}\max\{0,\log((M_l+1)/((N+1)Pq_l))\}$ attains the corresponding loss $W(d+1)/(2(1+\eta)m)$ to first order, by the argument of Proposition~\ref{prop:onesizedata}(b) for each constraint.
+So trusting the tails up to $1+\eta$ times the risk levels in use is worth $1+\eta$ times as much data.
+
+\subsection{Shrinkage and the Limits of the Formula}
+\paragraph{Shrinkage.}
+A method that comes close to the bound in part (b) counts the errors beyond $\tau$, adds about $L/(2\Delta)$ artificial violations that are shared in proportion to $q$, and splits the risk by the sums.
+This moves about the fraction $\Delta/(\Delta+\Delta_m)$ of the way from one size to the learned split.
+When the size of the divergence is unknown, the data can choose the fraction.
+For many violations the counts behave like normal observations, and in that limit model with $d\ge3$ the estimator of \citet{james1961} improves on one size as soon as $2m\,\KL(q\,\|\,\pi)>1+\sqrt{2d-3}$, instead of $2m\,\KL(q\,\|\,\pi)>d$ for the learned split.
+
+\paragraph{Limits.}
+The formula $W(d+1)/(2m)$ has four limits.
+First, it assumes independent observations and enough violations for each constraint.
+In our simulations with violations in blocks of three, the loss was almost three times the formula.
+Second, the tails must have the assumed form in the region that is used.
+When they were steeper just below it, the loss was two to three times the formula.
+Third, the hazards are known here, and estimating them costs more data.
+Fourth, the target is met on average over the data and concerns the expected total risk.
+For a single data set the total risk of the learned split varies around $P$ with a relative standard deviation of about $1/\sqrt m$, which is $10\%$ for $m=100$.

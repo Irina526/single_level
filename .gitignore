@@ -21,3 +21,35 @@ slurm-*.out
 /research_group/**/data/
 /research_group/**/logs/
 /research_group/**/pylib/
+/lean/.lake/
+
+# LaTeX build products
+/paper/*.aux
+/paper/*.bbl
+/paper/*.blg
+/paper/*.out
+/paper/*.toc
+
+# papers by other people
+/refs/*.pdf
+
+# old paper versions, and previews of the figures (the paper uses the .pdf files)
+/paper/old/
+/paper/figs/*.png
+
+# working documents: instructions for agents, reviews, raw notes, old plans
+# (kept in git: results, criteria fixed in advance, summaries, Lean comparison reports)
+/lean/BRIEF_*.md
+/research_group/plan_20261225.md
+/research_group/paper_check/
+/research_group/beyond_rhs/BRIEF.md
+/research_group/beyond_rhs/referee_*/
+/research_group/beyond_rhs/literature/notes_*.md
+/research_group/beyond_rhs/nonlinear_numeric/REPORT_template.md
+/research_group/beyond_rhs/nonlinear_numeric/summary.md
+/research_group/lean_20261226/betafacts_interface.md
+/research_group/learnmult_theorem/BRIEF.md
+/research_group/learnmult_theorem/CHANGES_v2.md
+/research_group/learnmult_theorem/lean_defs_changes.md
+/research_group/learnmult_theorem/referee*.md
+/research_group/multiply_trained/PILOT.md

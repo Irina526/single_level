@@ -1,0 +1,45 @@
+\section{Conclusions}\label{sec:concl}
+
+We studied when a decision-focused uncertainty set improves on a set of one calibrated size although the statistical model is exactly right.
+If a single constraint is uncertain and the target holds in every context, there is nothing to gain for errors on the right-hand side and for elliptical data that enter linearly.
+Once two uncertain constraints are tight, one size is suboptimal for almost every cost and right-hand side.
+We prove this for the joint violation if errors with a positive log-concave density stand on the right-hand side, and for the total risk if normal data multiply the decision and the tight constraints have positive spreads there.
+The reason is that one size protects all constraints equally, while the cost asks for more risk where protection is expensive.
+The divergence between price shares and risk shares gives the loss exactly for exponential tails and fixed prices.
+In other cases it gives a bound or an estimate, which can be far off when constraints share decisions or when the decision changes the spreads.
+Both shares follow from one robust solution, a count of violations and an estimate of how fast the tails fall.
+Our formulas for the loss and for the required data are thus proved for the simpler class with errors on the right-hand side, while most applications have data that multiply the decision, where we prove when one size fails but have only an estimate or an upper bound for how much it loses.
+For learning in this second class we prove that with many data the loss of a split read from the prices is stochastically at most as large as that of a set that is trained on the cost, if both know the size and the hazards, the errors are elliptical and the constraints are uncorrelated.
+In our simulations the threshold stays about the same if the split is read from the prices, and it is higher if the set is trained on the cost and the prices react strongly.
+One size is a strong baseline when the divergence is small or when the data contain too few violations to learn a better split.
+
+\paragraph{What this means for building a set.}
+The results suggest four steps.
+First, estimate the mean and the covariance as well as the data allow, because protections that are trained on a wrong model repair it only in part.
+Second, calibrate one size and compare the divergence between price shares and risk shares with $d/(2m)$.
+This threshold assumes independent observations, and on the reserve data, where violations come in clusters, it was not reliable.
+Third, if the divergence is clearly larger, divide the risk by the price shares and repeat this in small steps until the prices agree with the split.
+If constraints often fail together, measure by how much a little more protection of each constraint lowers the joint violation, and compare these numbers with the prices.
+In the nested reserve regions of one power system a single pass raised the cost by $6$ to $33\%$, and small steps with this measure avoided the loss.
+If the set is trained on the cost instead, train it at the size at which it will be used.
+Fourth, move only part of the way if the divergence is close to the threshold or if the shares may drift, since on the reserve data past shares did not forecast the gain reliably.
+
+\paragraph{The target is fixed.}
+All our statements are for a fixed target $\varepsilon$.
+They do not say that the loss of one size stays large as the target tends to zero, and for light tails it does not.
+\citet{deo2025} show that for light-tailed data the optimal value under any fixed split of the risk budget agrees to first order with that of the chance-constrained problem as $\varepsilon\to0$.
+The formula of Section~\ref{sec:cost} shows the same effect, since relative to the cost of protection the loss is of the order $\KL(q\,\|\,\pi)/(\rho\lambda)$, and for normal tails $\rho\lambda$ grows like $2\log(1/\varepsilon)$.
+This decay is slow.
+Between the sizes $1.63$ and $2.33$ in Section~\ref{sec:cost}, the relative loss at equal shares only halves.
+For heavy tails the limit depends on the split, and the loss need not vanish.
+
+\paragraph{Open questions.}
+Three questions remain open.
+First, our results for data that multiply the decision assume elliptical data and tight constraints that are uncertain at the decision.
+What holds for other data, and when the decision makes a tight constraint free of uncertainty as in the inventory problem of Section~\ref{sec:examples}, is open.
+Second, the loss formula assumes that prices are fixed or bounds the loss from above.
+A sharp formula for prices and spreads that move together would make it useful for portfolios and networks, where constraints share decisions.
+Theorem~\ref{thm:learnmult} gives the loss of a learned split for many data, but the loss of one size is known only to second order near the best vector, so the threshold for data that multiply the decision is an estimate.
+How the two ways to learn compare for correlated constraints is also open, since training can then lose less.
+Third, on the reserve data the risk shares are noisy and drift.
+A method that relearns the shares on recent data, or that hedges against their drift, is the natural next step.

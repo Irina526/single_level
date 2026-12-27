@@ -1,0 +1,299 @@
+\section{Learning the Split When the Data Multiply the Decision}\label{app:learnmult}
+This appendix proves Theorem~\ref{thm:learnmult}, derives the consequences that Section~\ref{sec:learnmult} draws from it, and gives the details of the experiments in Sections~\ref{sec:trained} and~\ref{sec:repair}.
+
+\subsection{Proof of Theorem~\ref{thm:learnmult}}
+We first state the limit laws in a more general form.
+Both ways use the same positive numbers $\omega_l$ in place of the hazards.
+We write $E_l(s)$ for the difference between the left side of~\eqref{eq:learnsplit} at a vector $s$ and $T(s_l)$, and
+\[
+\hat M(s)=\frac1N\sum_{i=1}^N\sum_{l=1}^L\omega_l\max\{0,\,\xi_l^i(z(s))-s_l\},\qquad M(s)=\E\hat M(s).
+\]
+Let $\mathcal N$ be a compact neighborhood of $s^\star$, and let $\rho_N>0$ be a fixed sequence that tends to zero.
+A \emph{price split} is a vector $\hat s\in\mathcal N$ with $R(\hat s)=P$ that satisfies
+\begin{equation}\label{eq:splitexact}
+T(\hat s_l)+E_l(\hat s)=\hat\theta\,\frac{\partial_lC(\hat s)}{\omega_l}+r_l,\qquad|r_l|\le\rho_NN^{-1/2},\qquad l=1,\dots,L,
+\end{equation}
+for some $\hat\theta>0$.
+A \emph{trained set} is a vector $\hat s\in\mathcal N$ with $|R(\hat s)-P|\le\rho_N/N$ that minimizes $C$ over $\{s\in\mathcal N\mid\hat M(s)\le\hat M(\hat s)\}$.
+We only consider choices of $\hat s$ for which the cost $C(\hat s)$ is a random variable.
+We write $z^\star=z(s^\star)$ and $Y$ for the derivative of $z(s)$ at $s^\star$, we let $\ones_l$ indicate the event $\xi_l(z^\star)>s^\star_l$, and $e_l$ are the unit vectors.
+
+\begin{proposition}[Limit laws]\label{prop:limitlaws}
+Let the data be elliptical and let Assumption~\ref{ass:regular} hold.
+There is a compact neighborhood $\mathcal N$ of $s^\star$ that does not depend on the numbers $\omega_l$ and for which the following holds as $N\to\infty$ with $P$ fixed.
+\begin{enumerate}[label=(\alph*)]
+\item Let $\omega_l=\lambda_l$ for all $l$. For every choice of price splits, $N\,[C(\hat s)-C(s^\star)]$ converges in law to $\frac12X^\top\mathcal H_BX$ with a normal vector $X$ of mean zero and covariance $\mathcal A_B^{-1}\Gamma_B\mathcal A_B^{-1}$, where $\Gamma=\E[\psi\psi^\top]$ and $\psi=\sum_l\frac{g_l}{p_l}\,\ones_l\,e_l$.
+\item Let $\omega_l=\lambda_l$ for all $l$. For every choice of trained sets the same holds with $\psi$ replaced by $\psi'=\sum_l\frac{g_l}{p_l}\,\ones_l\,\bigl(e_l-Y^\top\nabla\xi_l(z^\star)\bigr)$.
+\item If $\rho_N$ goes to zero slowly enough, price splits and trained sets as in (a) and (b) exist with probability tending to one.
+\item If the $\omega_l$ are not proportional to the $\lambda_l$, there is a $\gamma>0$ such that, with probability tending to one, every price split and every trained set costs at least $C(s^\star)+\gamma$.
+\end{enumerate}
+\end{proposition}
+
+\paragraph{The loss near the best vector.}
+The function $C+\kappa R$ has gradient zero and Hessian $\mathcal H$ at $s^\star$.
+If $s$ tends to $s^\star$ with $R(s)=P$, then $g^\top(s-s^\star)=O(\|s-s^\star\|^2)$ because $\nabla R(s^\star)=-g/\kappa$, so $s-s^\star=Bx+O(\|x\|^2)$ for some $x\in\R^d$, and
+\begin{equation}\label{eq:lossquad}
+C(s)-C(s^\star)=\tfrac12\,x^\top\mathcal H_Bx+o(\|x\|^2).
+\end{equation}
+If $R(s)=P+r$ instead, the right side changes by $-\kappa r$.
+For (a) and (b) it therefore suffices that $\sqrt N(\hat s-s^\star)=B\hat y+o_p(1)$, where $\hat y$ converges in law to $X$.
+
+\paragraph{The counts.}
+For a small $\mathcal N$ we have
+\begin{equation}\label{eq:equicont}
+\sup_{s\in\mathcal N}|E_l(s)|=O_p(N^{-1/2}),\qquad\sqrt N\,\bigl|E_l(\hat s)-E_l(s^\star)\bigr|\to0\ \text{in probability if}\ \hat s\to s^\star\ \text{in probability}.
+\end{equation}
+Indeed $\xi_l(z(s))$ has the tail $T$ for every $s$, and the events $\xi_l(z(s))>s_l$ are half-spaces of the data.
+Half-spaces form a Vapnik--Chervonenkis class, so the empirical process is asymptotically equicontinuous in the $L^2$ distance of the indicators \citep{vandervaart1998}.
+This distance between $s$ and $s^\star$ tends to zero as $s\to s^\star$, because $\xi_l(z(s))-s_l$ is continuous in $s$ and $\xi_l(z^\star)=s^\star_l$ has probability zero.
+
+\paragraph{Part (a).}
+Consider the map
+\[
+F(s,\theta)=\Bigl(T(s_1)-\theta\,\frac{\partial_1C(s)}{\lambda_1},\;\dots,\;T(s_L)-\theta\,\frac{\partial_LC(s)}{\lambda_L},\;R(s)-P\Bigr).
+\]
+Since $g_l/\lambda_l=\kappa p_l$, it vanishes at $(s^\star,1/\kappa)$.
+Its derivative there in the direction $(\delta,\vartheta)$ has the entries
+\begin{equation}\label{eq:splitlin}
+-\frac1{\kappa\lambda_l}\Bigl[(\mathcal A\,\delta)_l+\kappa\,\vartheta\,g_l\Bigr],\quad l=1,\dots,L,\qquad\text{and}\qquad-\frac1\kappa\,g^\top\delta .
+\end{equation}
+If all of them vanish, then $\delta=Bx$ by the last one, and multiplying the bracket by $B^\top$ gives $\mathcal A_Bx=0$, because $B^\top g=0$.
+So $x=0$ and then $\vartheta=0$.
+By the inverse function theorem there are a neighborhood $\mathcal N$ of $s^\star$, an open interval around $1/\kappa$ and a constant $c_0>0$ such that $\|F(s,\theta)\|\ge c_0\,(\|s-s^\star\|+|\theta-1/\kappa|)$ for $s\in\mathcal N$ and $\theta$ in the interval.
+
+Let $\hat s$ be a price split.
+Summing~\eqref{eq:splitexact} over $l$ gives $\hat\theta\sum_l\partial_lC(\hat s)/\lambda_l=P+O_p(N^{-1/2})$.
+The sum is close to $\kappa P$ for a small $\mathcal N$, so $\hat\theta$ lies in the interval with probability tending to one.
+Then the entries of $F(\hat s,\hat\theta)$ are $r_l-E_l(\hat s)$ and zero, and $\|\hat s-s^\star\|+|\hat\theta-1/\kappa|=O_p(N^{-1/2})$.
+Now let $\delta=\hat s-s^\star$ and $\vartheta=\hat\theta-1/\kappa$.
+By~\eqref{eq:equicont} and~\eqref{eq:splitlin},
+\[
+(\mathcal A\,\delta)_l+\kappa\,\vartheta\,g_l=\frac{g_l}{p_l}\,E_l(s^\star)+o_p(N^{-1/2}).
+\]
+Multiplying by $B^\top$ removes $\vartheta$, and $\delta=Bx+O_p(1/N)$, so
+\begin{equation}\label{eq:splitnoise}
+\sqrt N\,\delta=B\mathcal A_B^{-1}B^\top\,\frac1{\sqrt N}\sum_{i=1}^N\bigl(\psi^i-\E\psi\bigr)+o_p(1),
+\end{equation}
+where $\psi^i$ is the value of $\psi$ in observation $i$.
+Since $\E\psi=g$ and $B^\top g=0$, the vector $B^\top\psi$ has mean zero and covariance $\Gamma_B$, and the central limit theorem and~\eqref{eq:lossquad} give (a).
+
+\paragraph{Part (b).}
+Let $\omega_l=\lambda_l$.
+A standardized error with the tail $T$ has a mean excess over $t$ with the derivative $-T(t)$ in $t$.
+So $\nabla M(s^\star)=-(\lambda_lp_l)_l=-g/\kappa$, and the function $C+\kappa M$ has gradient zero and Hessian $C''+\kappa\operatorname{diag}(\lambda_l^2p_l)=\mathcal A$ at $s^\star$.
+The summands of $\hat M$ are Lipschitz continuous in $s$ on $\mathcal N$ with a constant that is square integrable, and at $s^\star$ they are differentiable for almost all data with the gradient $-\psi'/\kappa$.
+Let $D(s)=(\hat M-M)(s)-(\hat M-M)(s^\star)$ and let $\nu$ be the average of $-(\psi'^{\,i}-\E\psi')/\kappa$ over the observations.
+Two facts about such functions are standard \citep[Chapters~5 and~19]{vandervaart1998},
+\begin{equation}\label{eq:lipclass}
+\E\sup_{\|s-s^\star\|\le r}|D(s)|\le\frac{c_1\,r}{\sqrt N},\qquad\sup_{\|h\|\le K}\bigl|N\,D(s^\star+N^{-1/2}h)-\sqrt N\,\nu^\top h\bigr|\to0\ \text{in probability}.
+\end{equation}
+
+\emph{Rate.}
+Fix a small number $\varrho>0$.
+We apply Markov's inequality on the shells between the radii $2^{j-1}KN^{-1/2}$ and $2^jKN^{-1/2}$ for $j\ge1$.
+It shows that all $s\in\mathcal N$ outside the ball of radius $KN^{-1/2}$ satisfy $|D(s)|\le\varrho\|s-s^\star\|^2$, except with a probability of at most a constant times $1/(\varrho K)$.
+Let $\hat s$ be a trained set with $\delta=\hat s-s^\star$ outside this ball.
+Then $g^\top\delta=O(\|\delta\|^2)$, and hence $M(\hat s)-M(s^\star)=O(\|\delta\|^2)$.
+The function $M(s^\star+a\ones)$ has a negative derivative in $a$ at zero, and $|D(s^\star+a\ones)|$ is at most $\varrho\,\|a\ones\|^2$ outside the ball and $O_p(1)\,\|\delta\|^2/K$ inside it.
+For small $\mathcal N$ the intermediate value theorem therefore gives a number $a=O(\|\delta\|^2)$ such that $s'=s^\star+a\ones$ lies in $\mathcal N$ and satisfies $\hat M(s')=\hat M(\hat s)$.
+Hence $C(\hat s)\le C(s')$.
+On the other hand,
+\[
+C(\hat s)-C(s')=(C+\kappa M)(\hat s)-(C+\kappa M)(s')+\kappa\,\bigl(D(\hat s)-D(s')\bigr)\ge\tfrac12\,\delta^\top\mathcal A\,\delta-\Bigl(4\kappa\varrho+\frac{O_p(1)}K+o(1)\Bigr)\|\delta\|^2,
+\]
+where the term $O_p(1)/K$ bounds $D(s')$ inside the ball, $o(1)$ is small for a small $\mathcal N$, and $\delta^\top\mathcal A\,\delta$ is at least a positive constant times $\|\delta\|^2$ because $\delta$ lies in the span of $B$ up to $O(\|\delta\|^2)$.
+For small $\varrho$ and large $K$ the right side is positive, a contradiction.
+So $\|\hat s-s^\star\|=O_p(N^{-1/2})$.
+
+\emph{Expansion.}
+Let $\ell(h)=\frac12h^\top\mathcal A\,h+\kappa\sqrt N\,\nu^\top h$.
+By~\eqref{eq:lipclass}, uniformly for bounded $h$,
+\[
+N\,\Bigl[(C+\kappa\hat M)\Bigl(s^\star+\frac h{\sqrt N}\Bigr)-(C+\kappa\hat M)(s^\star)\Bigr]=\ell(h)+o_p(1).
+\]
+Let $\sqrt N\,\delta=B\hat y+O_p(N^{-1/2})$, and let $y$ be any bounded vector.
+As before there is a vector $h'=By+O_p(N^{-1/2})$ for which $\hat M$ at $s^\star+h'/\sqrt N$ equals $\hat M(\hat s)$, so $C(\hat s)$ is at most the cost there, and $\ell(B\hat y)\le\ell(By)+o_p(1)$.
+Hence $\hat y$ differs by $o_p(1)$ from the minimizer of $\ell(By)$, which is
+\[
+-\mathcal A_B^{-1}B^\top\kappa\sqrt N\,\nu=\mathcal A_B^{-1}B^\top\frac1{\sqrt N}\sum_{i=1}^N\bigl(\psi'^{\,i}-\E\psi'\bigr).
+\]
+For elliptical data the derivative $\nabla\xi_l(z^\star)=(A_lu-\xi_l(z^\star)\nabla\sigma_l(z^\star))/\sigma_l(z^\star)$ has mean zero given $\xi_l(z^\star)$, because the regression of $A_lu$ on $\xi_l(z^\star)$ is linear with the slope $\nabla\sigma_l(z^\star)$.
+So $\E\psi'=g$, and (b) follows as (a).
+
+\paragraph{Part (c).}
+For the price split, let $x$ and $\vartheta$ solve the linear equations of part (a) with the errors $E_l(s^\star)$.
+The point of the surface $R=P$ closest to $s^\star+Bx$ and the number $1/\kappa+\vartheta$ satisfy~\eqref{eq:splitexact} with $r_l=o_p(N^{-1/2})$ by~\eqref{eq:equicont}.
+For the trained set, let $\hat x$ be $1/\sqrt N$ times the minimizer $\hat y$ of $\ell(By)$ and choose the budget
+\[
+c_N=\hat M(s^\star)+\frac1\kappa\Bigl(\frac1N\min_y\ell(By)-\tfrac12\,\hat x^\top\mathcal H_B\hat x\Bigr).
+\]
+Let $\hat s$ minimize $C$ over $\{s\in\mathcal N\mid\hat M(s)\le c_N\}$, a compact set that contains $s^\star+a\ones$ for some $a=O_p(1/N)$ with probability tending to one.
+Since $\hat M(\hat s)\le c_N$, the vector $\hat s$ also minimizes $C$ over $\{s\in\mathcal N\mid\hat M(s)\le\hat M(\hat s)\}$.
+Comparing the two costs and the two values of $\hat M$ shows that $|g^\top(\hat s-s^\star)|$ is at most $O(\|\hat s-s^\star\|^2)+O_p(1/N)+\kappa|D(\hat s)|$, and the arguments of part (b) give $\hat s=s^\star+B\hat x+o_p(N^{-1/2})$.
+They also give $C(\hat s)=C(s^\star)+\frac1N\min_y\ell(By)-\kappa\,(c_N-\hat M(s^\star))+o_p(1/N)$, where the lower bound uses $\hat M(\hat s)\le c_N$.
+By the choice of $c_N$ this is $C(s^\star)+\frac12\hat x^\top\mathcal H_B\hat x+o_p(1/N)$.
+Since $C+\kappa R$ grows by the same amount, $R(\hat s)=P+o_p(1/N)$.
+A sequence that tends to zero in probability lies below some fixed sequence $\rho_N\to0$ with probability tending to one.
+
+\paragraph{Part (d).}
+The vectors with the entries $\omega_lp_l$ and $g_l=\kappa\lambda_lp_l$ are linearly independent.
+So the distance between the vector with the entries $\omega_lT(s_l)$ and all multiples of $\nabla C(s)$ is bounded away from zero for $s$ in a small neighborhood $\mathcal N'$ of $s^\star$.
+By~\eqref{eq:splitexact} and~\eqref{eq:equicont} no price split lies in $\mathcal N'$ with probability tending to one.
+Because of the independence there is also a direction $\eta$ with $g^\top\eta<0$ and $\nabla M(s^\star)^\top\eta<0$.
+A small fixed step along $\eta$ lowers $C$ and $M$ by fixed amounts from every point of $\mathcal N'$, and $\hat M$ converges to $M$ uniformly on $\mathcal N$.
+So no trained set lies in $\mathcal N'$ either.
+By~\eqref{eq:lossquad} and $\mathcal H_B\succ0$ the cost on the rest of the surface $R=P$ in a small $\mathcal N$ exceeds $C(s^\star)$ by a positive constant.
+
+\paragraph{Uncorrelated constraints.}
+Parts (a) and (c) of the proposition give part (a) of Theorem~\ref{thm:learnmult}.
+Let $A_l\Sigma A_k^\top=0$ for $k\ne l$.
+The ranges of the matrices $\Sigma^{1/2}A_l^\top$ are then orthogonal to each other.
+Consider the reflection of $v$ that reverses the part of the range of $\Sigma^{1/2}A_l^\top$ that is orthogonal to $\Sigma^{1/2}A_l^\top z^\star$.
+It keeps the law of $v$, all standardized errors $\xi_k(z^\star)$ and the derivatives $\nabla\xi_k(z^\star)$ for $k\ne l$, and it reverses $\nabla\xi_l(z^\star)$.
+So $\ones_l\nabla\xi_l(z^\star)$ has mean zero and is uncorrelated with every $\ones_k$ and with $\ones_k\nabla\xi_k(z^\star)$ for $k\ne l$.
+Given $\xi_l(z^\star)$ the reversed part of $v$ is spherical, and $\E[\ones_l\nabla\xi_l\nabla\xi_l^\top]=p_l\,\tau_l\Psi_l$.
+This gives $\E[\psi'\psi'^\top]=\Gamma+\Gamma'$ and part (b).
+
+For part (c), let $X$ be normal with mean zero and covariance $S$.
+Then $X^\top\mathcal H_BX$ has the law of $\sum_j\alpha_jv_j^2$ with independent standard normal $v_j$, where the $\alpha_j$ are the ordered eigenvalues of $\mathcal H_B^{1/2}S\,\mathcal H_B^{1/2}$.
+By Weyl's inequality no $\alpha_j$ decreases if a positive semidefinite matrix is added to $S$, so the sums for the two covariances are ordered for every outcome of the $v_j$.
+The means differ by $\frac12\operatorname{tr}(\mathcal A_B^{-1}\Gamma'_B\mathcal A_B^{-1}\mathcal H_B)$, which vanishes only if $\Gamma'_B=0$, because $\mathcal H_B$ is positive definite. \qed
+
+\begin{example}[Dependent constraints]\label{ex:dependent}
+Without the condition on the correlations a trained set can be better.
+Let the data $u=(u_1,u_2)$ consist of two standard normal numbers with correlation $0.8$, let $t$ be the $97.5\%$ quantile of the standard normal distribution, and maximize $z_1$ over $z\in\R^2$ subject to
+\[
+(1+u_1)\,z_1-\bigl(1+0.6\,(u_2-0.8\,u_1)\bigr)\,z_2\le1+t,\qquad
+(1+u_2)\,z_1+\bigl(1+0.6\,(u_1-0.8\,u_2)\bigr)\,z_2\le1+t
+\]
+at a total risk of $5\%$.
+By symmetry the best protection vector is $s^\star=(t,t)$, with the decision $z^\star=(1,0)$, unit spreads and equal prices.
+A move of the protections by $\eta=(1,-1)$ moves the decision by $Y\eta=(0,1)$, and it changes $\xi_1$ at the rate $-0.6\,(u_2-0.8\,u_1)$ and $\xi_2$ at the rate $0.6\,(u_1-0.8\,u_2)$.
+Each rate has mean zero given the standardized error of its own constraint, but not if both constraints fail.
+Training on the cost uses this.
+By numerical integration the variance of $\eta^\top\psi'$ is $0.746$ times that of $\eta^\top\psi$, so by Proposition~\ref{prop:limitlaws} the loss of the trained set is about $25\%$ smaller.
+In simulations with $m=200$ and $m=2{,}000$ the mean losses times $N$ are $0.61$ and $0.62$ for the price split and $0.46$ and $0.46$ for the trained set, against $0.62$ and $0.47$ in the limit.
+We chose the numbers $0.8$ and $0.6$ such that the difference is large.
+\end{example}
+
+\subsection{Consequences}
+\paragraph{Exponential tails.}
+Let the tails be exponential with hazard $\lambda$ near all $s^\star_l$.
+Then $\mathcal H=\mathcal A$ and $W=\kappa P$.
+Let $\epsilon$ be the spectral norm of the matrix with the entries $\Prob(\ones_l=\ones_k=1)/\sqrt{p_lp_k}$ for $l\ne k$ and zeros on the diagonal.
+Since $\Gamma$ lies between $1-\epsilon$ and $1+\epsilon$ times $\operatorname{diag}(g_l^2/p_l)=\kappa\operatorname{diag}(g_l\lambda)$ in the order of symmetric matrices, the mean of the limit law of the price split, divided by $N$, lies between $1-\epsilon$ and $1+\epsilon$ times $\frac W{2m}\sum_j1/\chi_j$, the second number in~\eqref{eq:curv}.
+Elliptical errors that are uncorrelated but not normal are dependent, and for them $\epsilon$ is not negligible.
+For uncorrelated Laplace errors with equal risks and a total risk of $5\%$ it is $0.14$ for three and $0.21$ for five constraints.
+
+\paragraph{One size.}
+Suppose that one size $\rho$ has the total risk $P$ and lies near $s^\star$, and let $f=B^\top\nabla(C+\kappa R)(\rho\ones)$.
+By~\eqref{eq:lossquad} its loss is $\frac12f^\top\mathcal H_B^{-1}f$ to second order in the distance.
+Let the tails be exponential, and let $\phi_1,\dots,\phi_d$ be the eigenvectors that belong to $\chi_1,\dots,\chi_d$, normalized so that $\phi_j^\top\operatorname{diag}(g_l\lambda)_B\,\phi_k$ is one for $j=k$ and zero otherwise.
+With $\sqrt W\beta_j=\phi_j^\top f$ the loss is the first number in~\eqref{eq:curv}.
+With the price shares $q$ and the risk shares $\pi$ of the one-size solution, $f$ is approximately $W$ times $B^\top$ applied to the vector with the entries $\lambda(q_l-\pi_l)$.
+Hence $\frac12\sum_j\beta_j^2\approx\frac12\sum_l(q_l-\pi_l)^2/q_l$, which agrees with $\KL(q\,\|\,\pi)$ to second order.
+
+\paragraph{Repeating the steps.}
+If the split is computed from the prices of the last solution, one repetition multiplies the error by a matrix with the eigenvalues $1-\chi_j$.
+Full steps therefore converge only if all $\chi_j$ are below $2$, and steps that move the fraction $\theta$ of the way only if $\theta<2/\max_j\chi_j$.
+We tested this on the $20$ problems of each design, with the true tails and a divergence of $d/(2m)$ at $m=200$.
+Full steps converged in all problems without shared products, in $19$ of the $20$ with shared products, and in none with nearly parallel constraints, where the largest $\chi_j$ lies between $2.7$ and $18.6$.
+Half steps converged in $5$ of these $20$ problems and steps of one tenth in all.
+In the experiments below we use damped Newton steps with the derivative of the prices instead.
+
+\paragraph{Shrinking after training.}
+Suppose that the tails are exponential with equal hazards and that a set is trained at a size that is larger by $t$ and is then shrunk by $t$.
+To first order its best vector for the true distribution differs from $s^\star$ by a vector $\eta$ in the span of $B$ with $B^\top\mathcal A\,\eta=-t\,B^\top C''\ones$.
+This costs
+\[
+\tfrac12\,t^2\,(B^\top C''\ones)^\top\mathcal A_B^{-1}(B^\top C''\ones),
+\]
+which vanishes for fixed prices and does not depend on $m$.
+A limit on the conditional value at risk at the level of the target gives $t=1/\lambda$.
+For nearly parallel constraints and $m=800$ the formula gives $3.4$ in units of $Wd/(2m)$ in the median problem, and the set that is shrunk loses $2.4$ more than the one trained with a margin.
+So the order of magnitude is right, although $t$ is not small.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{No shared products} & \multicolumn{2}{c}{Shared products} & \multicolumn{2}{c}{Nearly parallel}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & Predicted & Measured & Predicted & Measured & Predicted & Measured\\
+\midrule
+Price split & $0.97$ & $0.98$ & $0.80$ & $0.78$ & $0.45$ & $0.45$\\
+Trained with a margin & $1.00$ & $1.03$ & $0.99$ & $1.01$ & $1.14$ & $1.13$\\
+\bottomrule
+\end{tabular}
+\caption{Loss of the learned protection vectors in units of $Wd/(2m)$, predicted by the means of the limit laws in Theorem~\ref{thm:learnmult} and measured, where $W$ is that of the one-size solution. Medians over $20$ random problems and over the divergences, measured for $m\ge200$. If the ratio of the two numbers is taken in each problem first, its median lies between $1.01$ and $1.04$ in all six cases.}
+\label{tab:secondorder}
+\end{table}
+
+\paragraph{Theorem and experiment.}
+Table~\ref{tab:secondorder} compares the theorem with the experiment.
+We proved the theorem after the experiment.
+The prediction that we had fixed in advance used the curvature of exponential tails, $\mathcal H=\mathcal A$, and left out the factor $1-p_l$ that independent constraints add to the variance of a count.
+This version is $1.14$, $0.92$ and $0.49$ for the price split and $1.18$, $1.13$ and $1.22$ for the trained set, so it is $7$ to $17\%$ too high.
+
+\subsection{Details of the Experiments}
+
+\paragraph{Problems.}
+We minimize $c^\top z$ over $z\ge0$ subject to $(\bar a_l+u_l)^\top z\le b_l$ for five constraints and ten products.
+The errors $u_l$ are normal and independent across constraints.
+Within a constraint they have one common factor with random loadings and standard deviations of $10$ to $30\%$ of the mean coefficients.
+In the first design every constraint has two products of its own, with mean coefficients between $0.8$ and $1.2$.
+In the second the other products enter it with coefficients between $0.5$ and $1.5$.
+In the third all constraints share mean coefficients between $0.7$ and $1.3$, with relative differences of standard deviation $0.05$.
+We choose the decision of one size and price shares with the desired divergence first, and then the right-hand sides and the costs for which they are optimal.
+The total risk is $5\%$ and is computed exactly at every decision.
+There are $20$ problems in each design, five values of $m$ from $50$ to $800$ and $20$ repetitions, which gives $6{,}000$ data sets.
+Each is used at all six divergences, and the three designs share their random numbers.
+In all price splits we treat the hazards as equal and take $g_l/\sum_kg_k$ as the price shares, and the trained sets weigh all excesses equally.
+For normal tails the hazards at $s^\star$ differ slightly, so by Proposition~\ref{prop:limitlaws}(d) both kinds of sets keep an error that more data do not remove.
+With fixed prices it is below $0.1$ in units of $Wd/(2m)$ at the largest divergence, and about $0.07$ in the median problem.
+The set trained with a margin standardizes the errors at its own decision, and the other trained sets do so at the decision of one size.
+
+\paragraph{Predictions.}
+Table~\ref{tab:mtpred} lists all predictions with their criteria.
+A crossing is the divergence, in units of $d/(2m)$, at which the median over the problems of the difference between two losses changes sign.
+We excluded $m=50$ from the criteria in advance, and the crossings there are close to the ranges in Table~\ref{tab:learnmult}, except that the shrunk set with nearly parallel constraints crosses at $2.39$.
+The design with nearly parallel constraints was not part of the first plan.
+It replaced a third design in which prices hardly move, after the first seven predictions were written and before any two methods were compared across divergences.
+We chose it because its prices react strongly.
+
+\begin{table}[p]
+\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.56\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}}
+\toprule
+Prediction & Criterion & Held\\
+\midrule
+\multicolumn{3}{l}{\emph{Written before any code was run, and before the third design was chosen}}\\
+Trained at the target, then shrunk, against one size & crossing in $[0.5,2]$ & $8$ of $12$\\
+Trained at the looser level, against one size & crossing in $[0.18,1]$ & $12$ of $12$\\
+Loss of the set trained at the target, relative to the exponential calculation for the price split & median in $[0.7,1.4]$ & $2$ of $3$\\
+A set that can produce every decision loses more than a trained vector at the same level & medians & $72$ of $72$\\
+On the wrong model, trained sets beat one size where nothing is gained by a division & medians & $18$ of $18$\\
+One size on the estimated model beats the set trained on the wrong model and the set without a model there & medians & $24$ of $24$\\
+Trained on the estimated model, against one size on it & crossing in $[0.18,1]$ & $7$ of $12$\\
+\midrule
+\multicolumn{3}{l}{\emph{Written after pilot runs, before the runs reported here}}\\
+Trained with a margin, against one size & crossing in $[0.5,2]$ & $9$ of $12$\\
+Shrinking after training is harmless without shared products and costly with nearly parallel constraints, $m=400$ and $800$ & ratio of losses in $[0.8,1.25]$, above $1.5$ & $4$ of $4$\\
+Trained on the estimated model, against one size on it & crossing at most $1$ & $12$ of $12$\\
+Price split, against one size, at both levels & crossing in $[0.5,2]$ and $[0.18,1]$ & $24$ of $24$\\
+Losses of the price split and of the set trained with a margin, relative to the exponential calculation & median in $[0.7,1.4]$ & $6$ of $6$\\
+Training costs about as much as the price split without shared products and more with nearly parallel constraints, $m\ge200$ & ratio of losses in $[0.8,1.25]$, above $1.5$ & $6$ of $6$\\
+\bottomrule
+\end{tabular}
+\caption{All predictions for the experiments with data that multiply the decision. The last column counts the combinations of design and data for which the criterion held. Failures in the first, third and eighth line are all for nearly parallel constraints. In the seventh line learning paid earlier than predicted.}
+\label{tab:mtpred}
+\end{table}
+
+\paragraph{Limits.}
+The experiments use normal data, independent constraints and one way to make prices move.
+The size of every set is set with the true distribution, which nobody can do in practice, and an estimated size adds an error to every method.
+Of $363{,}600$ computed sets, $11$ failed for numerical reasons and are left out.
+Our iteration for the price split does not always converge.
+With nearly parallel constraints and an estimated model, $0.75\%$ of the price splits failed or had a loss above ten times $Wd/(2m)$.
+We repeated half of these with a slower iteration that keeps its best step, and the largest loss fell to $4.4$ times $Wd/(2m)$.
+The medians that we report hardly depend on these cases, and with the true model there are none.

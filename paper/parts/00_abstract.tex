@@ -1,0 +1,14 @@
+\begin{abstract}
+Robust optimization usually fits the shape of an uncertainty set to data and then calibrates a single number, its size.
+Decision-focused methods choose the shape for the cost of the decision instead.
+We study when this pays if several constraints are uncertain and the statistical model is exactly right.
+A single size protects every constraint by the same number of standard deviations, although protection is expensive in some constraints and cheap in others.
+For linear programs with errors on the right-hand side and a positive log-concave density, the set of one calibrated size is strictly suboptimal for almost every cost and right-hand side for which two uncertain constraints are tight.
+When normal data multiply the decision, the same holds for the sum of the violation probabilities, as long as no tight constraint becomes certain at the decision.
+For errors on the right-hand side we measure the loss by the divergence between two distributions over the constraints, the shares of the price of protection and the shares of the violations.
+For exponential tails and fixed dual prices the loss is proportional to this divergence, and replacing one size by a learned division of the risk among $L$ constraints pays only if the divergence exceeds $(L-1)/(2m)$, where $m$ is the number of violations in the data.
+When elliptical data multiply the decision and the constraints are uncorrelated, we prove that reading the division from the dual prices is asymptotically at least as good as training the set on the cost with the same information.
+In simulations the first way keeps about the same threshold, while the second needs more than twice as many violations when the prices react strongly.
+In two studies on reserve data from power systems, a division of the risk by the price shares lowers the cost of protection by one to two percent on average at a violation of $10\%$, but past data forecast the gain poorly.
+In the one power system with nested reserve regions, which fail together, a single pass raised the cost, and small repeated steps that measure the joint violation avoided this.
+\end{abstract}

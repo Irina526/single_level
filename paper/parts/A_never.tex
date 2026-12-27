@@ -1,0 +1,144 @@
+\section{Proof of Theorem~\ref{thm:never}}\label{app:never}
+
+Throughout, the rows of the problem are $r_i$, $i\in\mathcal I$, where $\mathcal I$ consists of the $J$ certain and the $L$ uncertain constraints, with $r_j=H_j$ and $r_l=a_l$.
+For a protection vector $s$ the right-hand sides are $\beta_j(s)=h_j$ and $\beta_l(s)=b_l-\sigma_ls_l$, so that $\LP(c,s)$ minimizes $c^\top z$ subject to $r_i^\top z\le\beta_i(s)$ for all $i$.
+The tight set of a feasible point is $\mathcal I(z,s)=\{i\mid r_i^\top z=\beta_i(s)\}$.
+
+\begin{lemma}[Linear programs]\label{lem:lp}
+Let $z$ solve $\LP(c,s)$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item If $r_i^\top w\le0$ for all $i\in\mathcal I(z,s)$, then $c^\top w\ge0$.
+\item The cost $c$ lies in $\spn\{r_i\mid i\in\mathcal I(z,s)\}$.
+\item If $z'$ is feasible for $\LP(c,s')$ and $\mathcal I(z,s)\subset\mathcal I(z',s')$, then $z'$ solves $\LP(c,s')$.
+\item If $\LP(c,s')$ is feasible, it has a solution.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) The point $z+tw$ is feasible for small $t>0$, because the tight constraints stay satisfied and the finitely many others have slack.
+So $c^\top(z+tw)\ge c^\top z$.
+(ii) Otherwise let $w$ be minus the component of $c$ orthogonal to the span.
+Then $r_i^\top w=0$ on the tight set and $c^\top w<0$, which contradicts (i).
+(iii) Let $y$ be feasible for $\LP(c,s')$ and $w=y-z'$.
+For $i\in\mathcal I(z,s)$ we have $r_i^\top w=r_i^\top y-\beta_i(s')\le0$.
+By (i), $c^\top y\ge c^\top z'$.
+(iv) Every direction $w$ with $r_i^\top w\le0$ for all $i$ has $c^\top w\ge0$ by (i).
+Let $y$ be feasible for $\LP(c,s')$.
+If $c$ is not in the span of the rows that are tight at $y$, some $w$ orthogonal to them has $c^\top w<0$.
+Moving from $y$ along $w$ must make a new row tight, since otherwise $r_i^\top w\le0$ for all $i$.
+After finitely many such steps $c$ lies in the span of the tight rows, and the cost has not increased.
+Among such points $c^\top z$ depends only on the tight set, so it takes finitely many values, and the smallest is the minimum.
+\end{proof}
+
+\begin{lemma}[The law of the errors]\label{lem:law}
+Under Assumption~\ref{ass:law}(ii) the function $G$ is positive, continuously differentiable with $\partial_lG>0$ for all $l$, and $\log G$ is concave.
+Consequently
+\[
+\eta(z)=\log(1-\varepsilon)-\log G(s(z))
+\]
+is convex and differentiable on $\R^n$, and $\{z\mid V(z)\le\varepsilon\}=\{z\mid\eta(z)\le0\}$.
+\end{lemma}
+\begin{proof}
+Let $f$ be the density.
+Since $\log f$ is concave and finite, $f$ is continuous.
+Fix $x_0$.
+The set $\{f>f(x_0)/e\}$ is convex, open and of finite volume, so it lies in a ball of some radius $r-1$ about $x_0$.
+Concavity along rays gives $\log f(x)\le\log f(x_0)-|x-x_0|/r$ for $|x-x_0|\ge r$, hence $f(x)\le Ce^{-|x|/r}$.
+Therefore $\partial_lG(s)$, the integral of $f(s_l,x_{-l})$ over $\{x_{-l}\le s_{-l}\}$, is positive and, by dominated convergence, continuous in $s$.
+Positivity of $G$ is clear.
+The function $(x,s)\mapsto f(x)\,1\{x\le s\}$ is log-concave on $\R^{2L}$, so its integral over $x$, which is $G(s)$, is log-concave \citep{prekopa1973}.
+The map $s(z)$ is affine, which gives the statements on $\eta$.
+\end{proof}
+
+\begin{lemma}[A better decision]\label{lem:better}
+Let $\eta$ be convex and differentiable, let $z_S\in Z$ have $\eta(z_S)<0$, and let $z\in Z$ have $\eta(z)\le0$.
+If $c\notin E(z)=\spn\bigl(\{\nabla\eta(z)\}\cup\{H_j\mid j\in\mathcal J(z)\}\bigr)$, then some $z'\in Z$ has $\eta(z')\le0$ and $c^\top z'<c^\top z$.
+\end{lemma}
+\begin{proof}
+There is $w$ orthogonal to $E(z)$ with $c^\top w<0$.
+Let $u=z_S-z$ and choose $\theta>0$ so small that $c^\top p<0$ for $p=w+\theta u$.
+For $j\in\mathcal J(z)$ we have $H_j^\top p=\theta(H_j^\top z_S-h_j)\le0$, so $z+tp\in Z$ for small $t>0$.
+If $\eta(z)<0$, then $\eta(z+tp)\le0$ for small $t$ by continuity.
+If $\eta(z)=0$, convexity gives $\nabla\eta(z)^\top p=\theta\,\nabla\eta(z)^\top u\le\theta\,(\eta(z_S)-\eta(z))<0$, so $\eta(z+tp)<0$ for small $t>0$.
+Take $z'=z+tp$.
+\end{proof}
+
+\begin{lemma}[From a better decision to a better set]\label{lem:set}
+Suppose $\LP(c,s)$ has a solution for some $s$.
+If $z'\in Z$ has $V(z')\le\varepsilon$ and $c^\top z'<c^\top z_0$, then $z_0$ is strictly suboptimal.
+\end{lemma}
+\begin{proof}
+The point $z'$ is feasible for $\LP(c,s(z'))$, which therefore has a solution by Lemma~\ref{lem:lp}(iv).
+Every solution $y$ has $c^\top y\le c^\top z'<c^\top z_0$ and $s(y)\ge s(z')$, hence $G(s(y))\ge G(s(z'))\ge1-\varepsilon$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:never}(a)]
+Let $N_1$ be the union of the subspaces $\spn\{r_i\mid i\in S\}$ over all $S\subset\mathcal I$ for which this span is not $\R^n$.
+It is a finite union of proper subspaces and has measure zero.
+
+For $S\subset\mathcal I$ whose rows span $\R^n$, call $(\rho,z)$ an $S$-pair if $\rho\ge\rmin$, $z$ is feasible for $\LP(c,\rho\ones)$, $\eta(z)\le0$ and $S\subset\mathcal I(z,\rho\ones)$.
+These conditions do not involve $c$.
+Let $\mathrm{Cand}(S)$ be the set of $z$ that belong to an $S$-pair whose size is smallest among all $S$-pairs.
+It has at most one element.
+Indeed two such pairs have the same size, the two decisions then agree on $r_i^\top z=\beta_i(\rho\ones)$ for $i\in S$, and these rows span $\R^n$.
+Let $N_2$ be the union of the subspaces $E(z)$ of Lemma~\ref{lem:better} over all spanning $S$ and all $z\in\mathrm{Cand}(S)$ with $E(z)\ne\R^n$.
+It is again a finite union of proper subspaces.
+
+Let $c\notin N_1\cup N_2$ and let $(\rho,z_0)$ be a calibrated pair with $\rank\{H_j\mid j\in\mathcal J(z_0)\}\le n-2$.
+Put $S=\mathcal I(z_0,\rho\ones)$.
+By Lemma~\ref{lem:lp}(ii), $c$ lies in the span of the rows of $S$, and since $c\notin N_1$ these rows span $\R^n$.
+The pair $(\rho,z_0)$ is an $S$-pair of smallest size.
+Indeed, if $(\rho',z')$ is an $S$-pair, then $z'$ solves $\LP(c,\rho'\ones)$ by Lemma~\ref{lem:lp}(iii) and meets the target, so $\rho\le\rho'$ by calibration.
+Hence $z_0\in\mathrm{Cand}(S)$.
+The space $E(z_0)$ has dimension at most $1+(n-2)<n$, so it is part of $N_2$ and $c\notin E(z_0)$.
+Lemma~\ref{lem:better}, with $z_S$ from Assumption~\ref{ass:law}(iii), gives $z'\in Z$ with $V(z')\le\varepsilon$ and $c^\top z'<c^\top z_0$, and Lemma~\ref{lem:set} shows that $z_0$ is strictly suboptimal.
+
+If $|\mathcal J(z_0)|+|\mathcal K_\rho(z_0)|=n$ and $|\mathcal K_\rho(z_0)|\ge2$, at most $n-2$ certain constraints are tight, so the rank condition holds.
+\end{proof}
+
+\begin{lemma}[Size or target]\label{lem:size}
+Let $c\notin N_1$ and let $(\rho,z_0)$ be a calibrated pair.
+Then $\rho=\rmin$ or $V(z_0)=\varepsilon$.
+\end{lemma}
+\begin{proof}
+Suppose $\rho>\rmin$ and $V(z_0)<\varepsilon$.
+For $\rmin\le\rho'<\rho$ the problem $\LP(c,\rho'\ones)$ is feasible, since $z_0$ is, and has a solution $z_{\rho'}$ by Lemma~\ref{lem:lp}(iv).
+Its tight rows span $\R^n$ because $c\notin N_1$, so it is the unique point at which some $n$ linearly independent rows are tight.
+Let $\rho'\uparrow\rho$ along a sequence.
+One such set of $n$ rows occurs infinitely often, and along it $z_{\rho'}$ is an affine function of $\rho'$ and converges to a point $\bar z$ that is feasible for $\LP(c,\rho\ones)$.
+Since $z_0$ is feasible for $\LP(c,\rho'\ones)$, we have $c^\top z_{\rho'}\le c^\top z_0$ and so $c^\top\bar z\le c^\top z_0$.
+Hence $\bar z$ solves $\LP(c,\rho\ones)$.
+Two solutions of this problem are tight on the rows that are tight at their midpoint, which span $\R^n$, so $\bar z=z_0$.
+By continuity $V(z_{\rho'})<\varepsilon$ for $\rho'$ close to $\rho$, which contradicts calibration.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:never}(b)]
+For a set $\mathcal T$ of certain constraints whose normals have rank at least $n-1$ and two uncertain constraints $l_1\ne l_2$, let $B(\mathcal T,l_1,l_2)$ be the set of $b\in\R^L$ for which there are $\rho$ and $z$ with $H_j^\top z=h_j$ for $j\in\mathcal T$, with $a_l^\top z=b_l-\rho\sigma_l$ for $l\in\{l_1,l_2\}$, and with $\rho=\rmin$ or $G(s(z))=1-\varepsilon$, the slack being taken for the right-hand side $b$.
+We show that this set has measure zero.
+The points with $H_j^\top z=h_j$, $j\in\mathcal T$, lie on a line $z=\bar z+tw$.
+The two equalities read
+\[
+b_{l_i}=a_{l_i}^\top\bar z+t\,a_{l_i}^\top w+\rho\,\sigma_{l_i},\qquad i=1,2.
+\]
+If the vectors $(a_{l_1}^\top w,a_{l_2}^\top w)$ and $(\sigma_{l_1},\sigma_{l_2})$ are linearly dependent, the pair $(b_{l_1},b_{l_2})$ lies on a fixed line in the plane, and the set has measure zero.
+Otherwise $t$ and $\rho$ are affine functions of $(b_{l_1},b_{l_2})$.
+Move $b$ along the vector of spreads, from $b$ to $b+u\sigma$.
+Then $t$ does not change, $\rho$ becomes $\rho+u$, and every slack of the decision $\bar z+tw$ grows by $u$.
+The condition $\rho=\rmin$ holds for at most one $u$, and so does $G(s(z))=1-\varepsilon$, because $G$ is strictly increasing by Lemma~\ref{lem:law}.
+So the set is contained in the union of two closed sets, each of which meets every line in the direction $\sigma$ at most once, and it has measure zero by Fubini's theorem.
+
+Let $b$ lie outside the finitely many sets $B(\mathcal T,l_1,l_2)$ and satisfy Assumption~\ref{ass:law}(iii), let $c$ lie outside the exceptional set of part (a) for this $b$, and let $(\rho,z_0)$ be a calibrated pair with two tight uncertain constraints $l_1,l_2$.
+If the normals of $\mathcal J(z_0)$ had rank at least $n-1$, then by Lemma~\ref{lem:size} the right-hand side $b$ would belong to $B(\mathcal J(z_0),l_1,l_2)$.
+So the rank is at most $n-2$, and part (a) applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:never}(c) and (d)]
+(c) The argument of (a) applies with the fixed protection vector $s$ in place of the calibrated size.
+For $c\notin N_1$ a solution $z$ of $\LP(c,s)$ is the unique point at which its tight rows are tight, so only finitely many decisions occur, and $N_2$ is formed from them.
+If the normals of $\mathcal J(z)$ have rank at most $n-2$, Lemmas~\ref{lem:better} and~\ref{lem:set} apply as before.
+If the rank is at least $n-1$ and the uncertain constraints $l_1\ne l_2$ are tight, then with $z=\bar z+tw$ as above $(b_{l_1},b_{l_2})=(a_{l_1}^\top\bar z+\sigma_{l_1}s_{l_1},a_{l_2}^\top\bar z+\sigma_{l_2}s_{l_2})+t\,(a_{l_1}^\top w,a_{l_2}^\top w)$ lies on a fixed line in the plane.
+Such $b$ form a set of measure zero.
+
+(d) Let $w=y-z$ for $y\in Z$.
+Then $r_i^\top w\le0$ on the tight set of $z$, which contains certain constraints only.
+Lemma~\ref{lem:lp}(i) gives $c^\top y\ge c^\top z$.
+\end{proof}

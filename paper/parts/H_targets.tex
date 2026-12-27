@@ -1,0 +1,358 @@
+\section{Average Targets, Average Costs and a General First-Order Test}\label{app:targets}
+
+This appendix treats the constraints~\eqref{eq:genrows} of Appendix~\ref{app:general} with contexts, a target on average over contexts and a weight on the average cost.
+All functions and sets may now depend on the context $x$, and we write $\psi_l(z,u,x)$ and $Z(x)$, where $Z(x)$ is closed.
+
+\paragraph{Risk.}
+We write $V_x(z)$ for the risk of a decision in context $x$.
+It can stand for the joint violation, the total risk, or the \emph{excess} $\E[(\max_l\psi_l(z,u,x)-\alpha)^+\mid x]$ over a fixed threshold $\alpha$.
+The excess is the form behind a constraint on the conditional value at risk, which training methods use because it is convex when the constraints are convex in $z$.
+The target is imposed in every context, $V_x(z(x))\le\varepsilon$, or on average over contexts, $\E\,V_x(z(x))\le\varepsilon$.
+Under an average target a decision-maker could give up on a context and always fail there.
+We therefore fix a cap $\bar v$ with $\varepsilon<\bar v<1$ and allow only decisions in $\bar Z(x)=\{z\in Z(x)\mid V_x(z)\le\bar v\}$.
+
+\paragraph{Policies.}
+A \emph{policy} is a measurable choice $z(x)\in\bar Z(x)$, and $z_0(x)$ is the decision of one size.
+The goal is $h_x(z)=t+\gamma\,\E[f(z,u,x)\mid x]$, the guaranteed cost $t$ plus $\gamma\ge0$ times the average of the cost $f$.
+We say that there is a \emph{gain} over one size if some policy that meets the target has a lower average goal than $z_0$.
+If $\gamma>0$ or the risk is the excess, a set that returns this policy need not exist.
+
+\subsection{One Multiplier for All Contexts}\label{app:price}
+For a number $\kappa\ge0$, which we call the \emph{multiplier} of the risk, let
+\[
+m_\kappa(x)=\inf_{z\in\bar Z(x)}\bigl[h_x(z)+\kappa V_x(z)\bigr],\qquad
+\mathrm{gap}_x(\kappa)=h_x(z_0(x))+\kappa V_x(z_0(x))-m_\kappa(x)\;\ge0.
+\]
+A policy is \emph{finite} if $\E|h_x(z(x))|$ and $\E\,V_x(z(x))$ are finite.
+Let $\varphi(\beta)$ be the infimum of $\E\,h_x(z(x))$ over the finite policies with $\E\,V_x(z(x))\le\beta$.
+
+\begin{assumption}\label{ass:rules}
+The following four conditions hold.
+\begin{enumerate}[label=(\roman*),nosep]
+\item The probability space of the contexts is complete and has no atoms. The set $Z(x)$ is closed and has a measurable graph. The functions $h_x(z)$ and $V_x(z)$ are real-valued, jointly measurable in $(x,z)$ and lower semicontinuous in $z$.
+\item Some finite policy has $\E\,V_x(z(x))<\varepsilon$.
+\item The best value $\varphi(\varepsilon)$ is finite.
+\item The policy $z_0$ is finite and has $\E\,V_x(z_0(x))=\varepsilon$.
+\end{enumerate}
+\end{assumption}
+
+\begin{theorem}[One multiplier]\label{thm:price}
+Let the target hold on average over contexts and let Assumption~\ref{ass:rules} hold.
+Then
+\[
+\E\,h_x(z_0(x))-\varphi(\varepsilon)=\min_{\kappa\ge0}\E\,\mathrm{gap}_x(\kappa),
+\]
+and the minimum is attained.
+In particular $z_0$ is optimal if and only if one single multiplier $\kappa$ makes $z_0(x)$ a minimizer of $h_x+\kappa V_x$ over $\bar Z(x)$ in almost every context.
+\end{theorem}
+
+Nothing is assumed about convexity or about the form of the constraints, and $z_0$ may be any policy, the decision of one size or that of a trained set.
+The theorem combines two known arguments.
+A decision that minimizes $h_x+\kappa V_x$ in every context is optimal for its own level of risk by the multiplier method of \citet{everett1963}, and no gap remains when the contexts have no atoms by the convexity theorem of Lyapunov, an argument that is known for risk-neutral constraints \citep{kalogerias2022}.
+Every $\kappa$ yields the upper limit $\E\,\mathrm{gap}_x(\kappa)$ on what a trained set still loses, provided the inner minimum is global, so the theorem can also be used to audit a trained set.
+
+\begin{proof}
+Write $h(z)$ and $V(z)$ for $h_x(z(x))$ and $V_x(z(x))$, and $\ones_A$ for the indicator of a set $A$ of contexts.
+
+\emph{Step 1, $\varphi$ is convex.} Let $z_1$ and $z_2$ be finite policies with $\E\,V(z_i)\le\beta_i$ and let $0<w<1$.
+The vector measure $A\mapsto\bigl(\E[\ones_A(h(z_1)-h(z_2))],\,\E[\ones_A(V(z_1)-V(z_2))]\bigr)$ is finite and has no atoms, so its range is convex by the theorem of Lyapunov.
+Hence some set $A$ of contexts carries the fraction $w$ of its total mass.
+The policy that equals $z_1$ on $A$ and $z_2$ elsewhere is finite and has exactly the averages $w\,\E\,h(z_1)+(1-w)\,\E\,h(z_2)$ and $w\,\E\,V(z_1)+(1-w)\,\E\,V(z_2)$.
+So $\varphi(w\beta_1+(1-w)\beta_2)\le w\,\varphi(\beta_1)+(1-w)\,\varphi(\beta_2)$.
+
+\emph{Step 2, a multiplier.} By Assumption~\ref{ass:rules}(ii), $\varphi<\infty$ on $[\beta_0,\infty)$ for some $\beta_0<\varepsilon$.
+If $\varphi(\beta)=-\infty$ for some $\beta>\varepsilon$, convexity between $\beta_0$ and $\beta$ would give $\varphi(\varepsilon)=-\infty$, against (iii).
+For $\beta_0<\beta<\varepsilon$ we have $\varphi(\beta)\ge\varphi(\varepsilon)$.
+So $\varphi$ is finite, convex and nonincreasing near $\varepsilon$, and it has a subgradient $-\kappa^\star\le0$ there, that is $\varphi(\beta)\ge\varphi(\varepsilon)-\kappa^\star(\beta-\varepsilon)$ for all $\beta$.
+For a finite policy with $\E\,V=\beta$ this gives $\E\,h+\kappa^\star\E\,V-\kappa^\star\varepsilon\ge\varphi(\beta)+\kappa^\star(\beta-\varepsilon)\ge\varphi(\varepsilon)$.
+Policies with $\E\,V\le\varepsilon$ show the reverse inequality for the infimum.
+Hence
+\begin{equation}\label{eq:pr1}
+\inf\bigl\{\E[h+\kappa^\star V]\;\big|\;\text{finite policies}\bigr\}=\varphi(\varepsilon)+\kappa^\star\varepsilon.
+\end{equation}
+
+\emph{Step 3, interchange.} For every $\kappa\ge0$,
+\begin{equation}\label{eq:pr2}
+\inf\bigl\{\E[h+\kappa V]\;\big|\;\text{finite policies}\bigr\}=\E\,m_\kappa.
+\end{equation}
+The left side is at least the right side by the definition of $m_\kappa$.
+For the converse fix $\delta>0$ and let $c_\delta(x)=\max(m_\kappa(x),-1/\delta)+\delta$, which is larger than $m_\kappa(x)$.
+By Assumption~\ref{ass:rules}(i) the set $\bar Z(x)$ is closed and has a measurable graph, and the function that equals $h_x(z)+\kappa V_x(z)$ on $\bar Z(x)$ and $+\infty$ elsewhere is a normal integrand.
+So $m_\kappa$ is measurable and there is a measurable $z_\delta(x)\in\bar Z(x)$ with $(h+\kappa V)(z_\delta)\le c_\delta$ \citep[Chapter~14]{rockafellar1998}.
+Let $A_N$ be the set of contexts with $|h(z_\delta)|\le N$ and $V(z_\delta)\le N$.
+Since $h$ and $V$ are real-valued, $A_N$ increases to the whole space.
+Let $z_N=z_\delta$ on $A_N$ and $z_N=z_0$ elsewhere.
+This is a finite policy, and
+\[
+\E\bigl[(h+\kappa V)(z_N)\bigr]\le\E\bigl[c_\delta\ones_{A_N}\bigr]+\E\bigl[(h+\kappa V)(z_0)\,(1-\ones_{A_N})\bigr].
+\]
+The second term tends to zero as $N$ grows.
+Since $-1/\delta\le c_\delta\le\bigl((h+\kappa V)(z_0)\bigr)^++2\delta$, the first term tends to $\E\,c_\delta$.
+As $\delta$ decreases to zero, $c_\delta$ decreases to $m_\kappa$ and is bounded above by an integrable function, so $\E\,c_\delta\to\E\,m_\kappa$.
+
+\emph{Step 4.} By~\eqref{eq:pr1}, \eqref{eq:pr2} and Assumption~\ref{ass:rules}(iv), $\E\,h(z_0)-\varphi(\varepsilon)=\E[h(z_0)+\kappa^\star V(z_0)]-\E\,m_{\kappa^\star}=\E\,\mathrm{gap}_x(\kappa^\star)$.
+For any $\kappa\ge0$ and any finite policy with $\E\,V\le\varepsilon$ we have $\E\,h\ge\E[h+\kappa V]-\kappa\varepsilon\ge\E\,m_\kappa-\kappa\varepsilon$, so $\E\,h(z_0)-\varphi(\varepsilon)\le\E\,\mathrm{gap}_x(\kappa)$.
+The minimum over $\kappa$ is therefore attained at $\kappa^\star$.
+Finally $z_0$ is optimal if and only if the left side is zero, and $\E\,\mathrm{gap}_x(\kappa)=0$ with $\mathrm{gap}_x\ge0$ means that $z_0(x)$ minimizes $h_x+\kappa V_x$ over $\bar Z(x)$ for almost every $x$.
+\end{proof}
+
+The inequality $\E\,h(z_0)-\varphi(\varepsilon)\le\E\,\mathrm{gap}_x(\kappa)$ of Step 4 uses only Assumption~\ref{ass:rules}(iv) and the measurability of $m_\kappa$.
+It also holds when the contexts have atoms.
+
+\subsection{The Test and Four Sources of a Gain}\label{app:test}
+Suppose that $V_x$ is differentiable at $z_0=z_0(x)$ and that its gradient has the form
+\begin{equation}\label{eq:gradV}
+\nabla V_x(z_0)=\sum_{l}\omega_l\,\nabla_z\psi_l(z_0,u_l^{\mathrm{crit}},x)
+\end{equation}
+with weights $\omega_l\ge0$ and \emph{critical scenarios} $u_l^{\mathrm{crit}}$.
+For the joint violation, $\omega_l$ is the density of $\psi_l$ at zero times the probability that the other constraints hold given $\psi_l=0$, and $u_l^{\mathrm{crit}}$ is the mean of the data given that constraint $l$ is at its limit and the other constraints hold.
+For the excess, $\omega_l$ is the probability that constraint $l$ is the largest one and exceeds $\alpha$, and $u_l^{\mathrm{crit}}$ is the mean of the data on that event.
+Formulas of this kind are classical.
+For one constraint and normal data see \citet[Theorem~2.2]{vanackooij2014}, and for several linear constraints with normal data \citet[Theorem~5.1]{vanackooij2017}.
+For the excess the formula follows by differentiating under the expectation, since almost surely one constraint is the largest, and \citet{rockafellar2000} treat the derivative in the threshold.
+Lemma~\ref{lem:gradV} below gives a self-contained proof for the joint violation, linear constraints and every density with an integrable radial bound.
+
+The set of one size looks at other scenarios.
+Its robust problem imposes constraint $l$ at the worst-case scenario $u_l^{\mathrm{wc}}$ of~\eqref{eq:uwc}.
+Suppose that the robust problem has dual prices $y_l\ge0$, so that
+\begin{equation}\label{eq:kktgen}
+-\nabla t=\sum_ly_l\,\nabla_z\psi_l(z_0,u_l^{\mathrm{wc}},x)+\zeta,\qquad\zeta\in N_x.
+\end{equation}
+Here $\nabla t$ is the gradient of the guaranteed cost as a function of $z$, a unit vector if the guaranteed cost is an entry of $z$ and the gradient of the cost if the cost is certain, and $N_x$ is the regular normal cone of $Z(x)$ at $z_0(x)$.
+For constraints with slack $y_l=0$, and we set $u_l^{\mathrm{wc}}=u_l^{\mathrm{crit}}$ for them.
+
+\begin{theorem}[First-order test]\label{thm:test}
+Consider the condition
+\begin{equation}\label{eq:testgen}
+-\nabla h_x(z_0)-\kappa\,\nabla V_x(z_0)\in N_x.
+\end{equation}
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Target in every context.} Let $h_x$ and $V_x$ be differentiable at $z_0=z_0(x)$, let $Z(x)$ be given near $z_0$ by finitely many continuously differentiable equations and inequalities, and let $z_0(x)$ minimize $h_x$ over the decisions in $Z(x)$ with $V_x(z)\le\varepsilon$. If $V_x(z_0)<\varepsilon$, then~\eqref{eq:testgen} holds with $\kappa=0$. If $V_x(z_0)=\varepsilon$, the gradients of the equations are linearly independent at $z_0$, and some direction keeps the equations to first order and strictly decreases $V_x$ and all active inequalities, then~\eqref{eq:testgen} holds with some $\kappa_x\ge0$.
+\item \emph{Target on average.} Let Assumption~\ref{ass:rules} hold. If $z_0$ is optimal, then one number $\kappa\ge0$ satisfies~\eqref{eq:testgen} in almost every context in which $h_x$ and $V_x$ are differentiable at $z_0(x)$ and $V_x(z_0(x))<\bar v$. Conversely, if $\bar Z(x)$ is convex, $h_x+\kappa V_x$ is convex on $\bar Z(x)$, the two functions are differentiable at $z_0(x)$, and~\eqref{eq:testgen} holds with one $\kappa\ge0$ in almost every context, then $z_0$ is optimal.
+\item \emph{Four sources.} Let~\eqref{eq:gradV} and~\eqref{eq:kktgen} hold. For any numbers $\kappa$ and $\kappa_x$ the left side of~\eqref{eq:testgen} equals $\zeta$ plus the sum of the four terms
+\begin{align*}
+&-\gamma\,\nabla_z\E[f(z_0,u,x)\mid x] &&\text{the average cost counts,}\\
+&+\sum_l(y_l-\kappa_x\omega_l)\,\nabla_z\psi_l(z_0,u_l^{\mathrm{wc}},x) &&\text{several constraints,}\\
+&+(\kappa_x-\kappa)\sum_l\omega_l\,\nabla_z\psi_l(z_0,u_l^{\mathrm{wc}},x) &&\text{several contexts under one target,}\\
+&+\kappa\sum_l\omega_l\bigl[\nabla_z\psi_l(z_0,u_l^{\mathrm{wc}},x)-\nabla_z\psi_l(z_0,u_l^{\mathrm{crit}},x)\bigr] &&\text{the set looks at the wrong scenarios.}
+\end{align*}
+\end{enumerate}
+\end{theorem}
+
+A failed test proves a gain under the conditions of parts (a) and (b).
+Under an average target one size is not optimal if no single $\kappa\ge0$ satisfies~\eqref{eq:testgen} in almost every context in which the two functions are differentiable and the cap is not reached.
+Under a target in every context let $z_0$ be finite and let Assumption~\ref{ass:rules}(i) hold, where atoms are allowed.
+Then one size is not optimal if no $\kappa_x\ge0$ satisfies~\eqref{eq:testgen} on a set of contexts of positive probability in which the conditions of part (a) hold, because a better decision can be chosen measurably in these contexts.
+A passed test proves that one size is optimal only in the convex case of part (b).
+That case holds for the excess if $Z(x)$, the goal and the constraints are convex in $z$.
+It holds for the total risk if $Z(x)$ and the goal are convex, the errors are on the right-hand side and each tail is convex on an interval that contains every slack of its constraint that occurs in $\bar Z(x)$, as for normal errors if the cap on the total risk is at most $1/2$.
+With data that multiply the decision the risk of a constraint need not be convex in the decision (Section~\ref{sec:convex}), and Example~\ref{ex:hedge} passes the test without being optimal.
+The four terms of part (c) name the possible sources of a gain.
+The first is present whenever the decision-maker cares about the average cost next to the guaranteed cost.
+The second compares the dual prices $y_l$ of the constraints with their risk weights $\omega_l$ inside a context.
+The third compares the multiplier $\kappa_x$ of a context with the common one.
+The fourth exists only when the data multiply the decision, and for elliptical data and the total risk it vanishes on every tight constraint (Appendix~\ref{app:general}).
+The set of one size prices constraint $l$ at the worst point of an ellipsoid, while the risk reacts to the scenarios in which the constraint actually starts to fail.
+If the data stand alone on the right-hand side, the gradient of a constraint does not depend on the data and the fourth term is zero.
+
+The terms are a test and not a division of the gain.
+One nonzero term alone does not prove a gain, because terms can cancel or be absorbed by the normal cone, and only the sum of the second and third is determined.
+
+\paragraph{Constraints that are tight without uncertainty.} If a constraint is tight at $z_0$ and contains no uncertain data there, so that $d_l(z_0,x)=0$ and $e_l(z_0,x)=0$, the joint violation jumps at $z_0$ and has no gradient.
+This is common when the data multiply the decision.
+In the inventory problem of Section~\ref{sec:examples} it holds for the constraint of the guaranteed cost and for one to ten of the other twenty constraints in each context.
+The test is then applied with these constraints kept deterministic.
+Replace $Z(x)$ by the decisions that keep $d_l(z,x)=0$ and $e_l(z,x)\le0$ on these constraints, and $V_x$ by the probability that some other constraint fails.
+Redundant equations must be dropped, since the regularity condition of part (a) asks for independent gradients.
+If $z_0$ is optimal it still passes the test in this form, so a failed test proves a gain under the conditions of part (a) or (b) for this smaller problem.
+A passed test says nothing about policies that make such a constraint uncertain.
+Nor does it say anything about policies that make an uncertain constraint deterministic.
+
+\begin{proof}[Proof of Theorem~\ref{thm:test}]
+(a) Let the inequalities be $\beta_j(z)\le0$ and the equations $\chi_j(z)=0$.
+If $V_x(z_0)<\varepsilon$, the target is slack near $z_0$ by continuity, $z_0$ is a local minimizer of $h_x$ over $Z(x)$, and~\eqref{eq:testgen} holds with $\kappa=0$ by the first-order condition for a local minimizer of a differentiable function over a closed set \citep[Theorem~6.12]{rockafellar1998}.
+Let now $V_x(z_0)=\varepsilon$.
+Suppose some direction $w$ has $\nabla h_x^\top w<0$, $\nabla V_x^\top w<0$, $\nabla\beta_j^\top w<0$ for the active inequalities and $\nabla\chi_j^\top w=0$ for the equations, all at $z_0$.
+Since the gradients of the equations are independent, the implicit function theorem gives a curve $z_0+\tau w+o(\tau)$ on which the equations hold.
+For small $\tau>0$ it satisfies all constraints, and $h_x$ and $V_x$ are both below their values at $z_0$.
+This contradicts the optimality of $z_0$.
+So no such $w$ exists, and by the theorem of the alternative of Motzkin there are multipliers $\alpha_0,\alpha_1,\mu_j\ge0$, not all zero, and real $\nu_j$ with
+\[
+\alpha_0\nabla h_x+\alpha_1\nabla V_x+\sum_j\mu_j\nabla\beta_j+\sum_j\nu_j\nabla\chi_j=0.
+\]
+If $\alpha_0=0$, multiply by the direction of the assumption, which keeps the equations and strictly decreases $V_x$ and the active inequalities.
+This gives $\alpha_1=0$ and $\mu_j=0$ for all $j$, a contradiction.
+So $\alpha_0>0$.
+Divide by it and let $\kappa_x=\alpha_1/\alpha_0$.
+The remaining combination of constraint gradients lies in $N_x$.
+
+(b) By Theorem~\ref{thm:price} one $\kappa\ge0$ makes $z_0(x)$ a minimizer of $h_x+\kappa V_x$ over $\bar Z(x)$ for almost every $x$.
+Where $V_x$ is differentiable at $z_0(x)$ it is continuous there.
+If $V_x(z_0(x))<\bar v$, then $z_0(x)$ is therefore a local minimizer over $Z(x)$.
+Condition~\eqref{eq:testgen} is the first-order condition for a local minimizer of a differentiable function over a closed set \citep[Theorem~6.12]{rockafellar1998}.
+In the convex case every regular normal of $Z(x)$ at $z_0(x)$ is a normal of the smaller convex set $\bar Z(x)$.
+So~\eqref{eq:testgen} is the optimality condition of the convex function $h_x+\kappa V_x$ on the convex set $\bar Z(x)$, and $z_0(x)$ is a global minimizer over $\bar Z(x)$.
+So every gap is zero, and $z_0$ is optimal by the inequality of Step 4 in Appendix~\ref{app:price}.
+
+(c) The number $\kappa_x$ cancels between the second and the third term, and the part with $u_l^{\mathrm{wc}}$ and the factor $\kappa$ cancels between the third and the fourth.
+What remains is $-\gamma\nabla_z\E f+\sum_ly_l\nabla_z\psi_l(z_0,u_l^{\mathrm{wc}})-\kappa\sum_l\omega_l\nabla_z\psi_l(z_0,u_l^{\mathrm{crit}})$, which equals $-\nabla h_x(z_0)-\kappa\nabla V_x(z_0)-\zeta$ by~\eqref{eq:gradV} and~\eqref{eq:kktgen}.
+\end{proof}
+
+\subsection{The Average Target and the Average Cost with One Uncertain Constraint}\label{app:one}
+Two statements isolate one source of Theorem~\ref{thm:test}(c) each.
+Both have a single uncertain constraint, for which Proposition~\ref{prop:one} excludes a gain under a target in every context and a goal that does not depend on the data, provided the data are elliptical.
+
+\begin{proposition}[One uncertain cost, target on average]\label{prop:theil}
+Let the cost be the only uncertain constraint, $f=\bar f_x(z)+\sigma_x(z)\,\xi$, where the law of $\xi$ is the same in all contexts and its tail $T$ is continuous with $T(\rho)=\varepsilon$.
+Let $-\log T$ be convex where $T>0$ and differentiable at $\rho$ with derivative $\lambda>0$.
+Let $\gamma=0$, let the guaranteed cost enter no other constraint, and let the target hold on average over contexts.
+Let $\sigma_0(x)=\sigma_x(z_0(x))$ be the spread of the cost at the one-size decision, with $\sigma_0>0$ almost surely and $\E\,\sigma_0<\infty$, and let
+\[
+q(x)=\frac{\sigma_0(x)}{\E\,\sigma_0},\qquad W=\frac{\E\,\sigma_0}{\lambda}.
+\]
+If $\varepsilon\,q(x)\le\bar v$ almost surely, then some policy that meets the target has an average guaranteed cost below that of one size by at least $W\,\E[q\log q]$.
+This number is positive unless the spread $\sigma_0$ is the same in almost all contexts.
+\end{proposition}
+\begin{proof}
+Keep the decisions of one size and change only the guaranteed cost.
+In context $x$ guarantee the cost $\bar f_x(z_0)+s(x)\,\sigma_0(x)$ with $T(s(x))=\varepsilon\,q(x)$.
+The violation in context $x$ is $\varepsilon\,q(x)\le\bar v$, and its average is $\varepsilon$ because $\E\,q=1$.
+Convexity of $-\log T$ gives $\log(T(s)/T(\rho))\le-\lambda(s-\rho)$, hence $\rho-s(x)\ge\lambda^{-1}\log q(x)$.
+The guaranteed cost of one size is $\bar f_x(z_0)+\rho\,\sigma_0(x)$, so the average gain is $\E[(\rho-s)\,\sigma_0]\ge\lambda^{-1}\E[\sigma_0\log q]=W\,\E[q\log q]$.
+By Jensen's inequality $\E[q\log q]\ge\E\,q\,\log\E\,q=0$, with equality only if $q$ is constant.
+\end{proof}
+
+The number $\E[q\log q]$ is the divergence between the price shares of the contexts, which are proportional to the spreads, and their risk shares under one size, which are equal.
+It is the Theil index of the spreads.
+With one size every context fails equally often.
+The better policy lets the contexts in which the decision is risky fail more often and the others less.
+The gain of Proposition~\ref{prop:theil} comes from the guaranteed cost alone, since the decisions stay those of one size, and for exponential tails no other change of the guaranteed costs gains more.
+A comparison of sets under an average target should therefore report the guaranteed cost together with the realized cost.
+
+\begin{proposition}[The average cost counts]\label{prop:avg}
+Let the cost be the only uncertain constraint, $f=\bar f(z)+\sigma(z)\,\xi$ with $\E\,\xi=0$ and a tail as in Proposition~\ref{prop:one}.
+Let the target hold in every context, let $\rho=\rho_\varepsilon>0$ and $\gamma>0$.
+Then the best decision minimizes $\bar f(z)+\frac{\rho}{1+\gamma}\,\sigma(z)$ over $Z$, and its guaranteed cost is $\bar f(z)+\rho\,\sigma(z)$.
+So there is a gain over the calibrated size if and only if its decision does not also minimize the robust cost of the smaller size $\rho/(1+\gamma)$.
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{prop:one}, applied to the constraint $\bar f(z)-t+\sigma(z)\,\xi\le0$, the lowest guaranteed cost that meets the target for a decision $z$ is $\bar f(z)+\rho\,\sigma(z)$.
+The goal is then $(1+\gamma)\bar f(z)+\rho\,\sigma(z)$.
+\end{proof}
+
+With a weight on the average cost the best decision is therefore that of a smaller set, with the guaranteed cost of the calibrated one.
+No set need return it.
+Let the cost be $-uz$ with $z\in[0,1]$ and a normal $u$ of mean and variance one, and let $\rho=1.5$ and $\gamma=1$.
+The best decision is $z=1$ with the guaranteed cost $0.5$, but every set that returns $z=1$ guarantees a cost of at most zero, which fails with a probability of at least $15.8\%$ instead of the target of $6.7\%$.
+In other problems a set whose center may move does return the best decision.
+In a portfolio problem with weights that sum to one, lowering every entry of the center by the same number raises the worst case of every portfolio by that number, so a smaller ellipsoid with a lowered center returns the better decision with the right guaranteed cost.
+
+Two further sources of a gain with a single uncertain constraint need neither an average target nor an average cost.
+The first is a law of the data that is not elliptical.
+
+\begin{example}[Data that are not elliptical]\label{ex:nonell}
+Choose $z\in[0,1]$ to minimize the guaranteed value of the cost $z(u_1-1)+(1-z)(1-u_2)$ with independent exponential $u_1$ and $u_2$ of mean one and a target of $5\%$.
+The cost has mean zero and the spread $\sqrt{z^2+(1-z)^2}$, so the robust problem of every size $\rho>0$ returns $z=0.5$.
+For $z>0$ and a guaranteed cost $t\ge1-2z$, the violation is $z\exp(-(t+2z-1)/z)$.
+The decision $z=0.5$ therefore guarantees a cost of $1.151$, while $z=0.136$ guarantees $0.864$.
+The law of the standardized cost depends on the decision, and the mean and the covariance do not show this.
+\end{example}
+
+The second is a target on the size of the violations instead of their number.
+
+\begin{remark}[The excess]\label{rem:excess}
+With the excess the problem is convex if the constraints and $Z(x)$ are, and a passed test then proves that one size is optimal.
+However, for a normal constraint the excess with threshold zero reacts to the mean of the data given a failure, which is the worst-case scenario of the size $\phi(\rho)/T(\rho)>\rho$, where $\phi$ is the standard normal density.
+So for a single tight constraint with a positive dual price whose data multiply the decision, one size fails the test unless a nontrivial combination of the gradients of the mean and of the spread of the constraint lies in the span of the normal cone.
+A single uncertain constraint and a target in every context can then be enough for a gain, which Proposition~\ref{prop:one} excludes for the probability of violation.
+\end{remark}
+
+\subsection{The Gradient of the Joint Violation}\label{app:gradV}
+
+\begin{lemma}[Gradient of the joint violation]\label{lem:gradV}
+Fix a context and drop it from the notation.
+Let $u\in\R^d$ have a density $\phi$, and let $\psi_l(z,u)=d_l(z)^\top u+e_l(z)$ for $l=1,\dots,L$ with $d_l$ and $e_l$ differentiable at $z_0$.
+Assume the following.
+\begin{enumerate}[label=(\roman*),nosep]
+\item Each constraint has $d_l(z_0)\ne0$, or it is deterministic at $z_0$ and not tight, that is $d_l(z_0)=0$ and $e_l(z_0)\ne0$. If a constraint of the second kind exists, $\E\|u\|$ is finite.
+\item The hyperplanes $\mathcal H_l=\{u\mid\psi_l(z_0,u)=0\}$ of the constraints with $d_l(z_0)\ne0$ are pairwise different.
+\item There is a bounded nonincreasing function $\bar\phi$ on $[0,\infty)$ such that $\phi(u)\le\bar\phi(\|u\|)$ for all $u$ and the integral $\int_0^\infty r^{d-1}\bar\phi(r)\,dr$ is finite. The density $\phi$ is continuous at almost every point of each $\mathcal H_l$ with respect to surface measure.
+\end{enumerate}
+Then $V(z)=\Prob(\max_l\psi_l(z,u)>0)$ is differentiable at $z_0$, and~\eqref{eq:gradV} holds with the sum over the constraints with $d_l(z_0)\ne0$, with the weights
+\[
+\omega_l=\frac1{\|d_l(z_0)\|}\int_{\mathcal H_l\cap\{\psi_k(z_0,\cdot)\le0\text{ for }k\ne l\}}\phi\,d\sigma,
+\]
+and with $u_l^{\mathrm{crit}}$ the mean of $u$ under the normalized surface density in this integral.
+A constraint with $\omega_l=0$ does not enter the sum.
+\end{lemma}
+\begin{proof}
+Write $z=z_0+\delta$ and $\tau=\|\delta\|$.
+Let $a_l(u)=\nabla_z\psi_l(z_0,u)$, which is affine in $u$, so $\|a_l(u)\|\le M(1+\|u\|)$.
+Let $\Delta_l(u)=\psi_l(z_0+\delta,u)-\psi_l(z_0,u)$.
+Then $|\Delta_l(u)-a_l(u)^\top\delta|\le\epsilon(\tau)\,\tau\,(1+\|u\|)$ with $\epsilon(\tau)\to0$, and so $|\Delta_l(u)|\le M'\tau(1+\|u\|)$ for small $\tau$, with $M'=M+1$.
+
+\emph{Step 1, deterministic constraints.} Such a constraint changes its status with probability at most $\Prob\bigl(M'\tau(1+\|u\|)\ge|e_l(z_0)|\bigr)=o(\tau)$, because $r\,\Prob(\|u\|>r)\to0$ if $\E\|u\|$ is finite.
+If some $e_l(z_0)>0$, this constraint fails with probability $1-o(\tau)$ near $z_0$.
+Then $V(z_0+\delta)=V(z_0)+o(\tau)$ with $V(z_0)=1$, and the gradient is zero.
+The formula gives zero as well, because the other constraints never all hold.
+If all $e_l(z_0)<0$, these constraints can be dropped.
+
+\emph{Step 2, one constraint.} For a constraint with $d_l(z_0)\ne0$ write $u=v+(y/\|d_l\|)\,n_l$ with $v\in\mathcal H_l$, $n_l=d_l/\|d_l\|$ and $y=\psi_l(z_0,u)$, so that $du=d\sigma(v)\,dy/\|d_l\|$.
+Let $v_\perp$ be $v$ minus the point of $\mathcal H_l$ nearest to the origin.
+Then $\|u\|\ge\|v_\perp\|$ and $\phi(u)\le\bar\phi(\|v_\perp\|)$.
+The status of constraint $l$ can change only on the set $\mathcal N_l=\{u\mid|\psi_l(z_0,u)|\le M'\tau(1+\|u\|)\}$.
+For small $\tau$ this set lies in $\{|y|\le C\tau(1+\|v_\perp\|)\}$ for a constant $C$.
+Moreover
+\begin{equation}\label{eq:Kl}
+K_l=\int_{\mathcal H_l}(1+\|v_\perp\|)\,\bar\phi(\|v_\perp\|)\,d\sigma(v)<\infty,
+\end{equation}
+because in $d-1$ dimensions this is a constant times the integral of $r^{d-2}(1+r)\bar\phi(r)$, and $\bar\phi$ is bounded.
+For $d=1$ the set $\mathcal H_l$ is a point.
+
+\emph{Step 3, two constraints.} For $l\ne k$ the hyperplanes $\mathcal H_l$ and $\mathcal H_k$ are different, so $\psi_k(z_0,v)\ne0$ for almost every $v\in\mathcal H_l$.
+For such $v$ and all small enough $\tau$, no point of the segment over $v$ with $|y|\le C\tau(1+\|v_\perp\|)$ lies in $\mathcal N_k$.
+So $1/\tau$ times the length in $y$ of $\mathcal N_l\cap\mathcal N_k$ over $v$ tends to zero, and it is at most $2C(1+\|v_\perp\|)$.
+With~\eqref{eq:Kl}, dominated convergence gives $\Prob(\mathcal N_l\cap\mathcal N_k)=o(\tau)$.
+
+\emph{Step 4, reduction.} Outside all $\mathcal N_l$ nothing changes.
+On $\mathcal N_l$ and outside the other $\mathcal N_k$ only constraint $l$ can change, and this matters only if all other constraints hold.
+Let $B_l$ and $B_l^\delta$ be the events that constraint $l$ fails at $z_0$ and at $z_0+\delta$.
+Then
+\[
+V(z_0+\delta)-V(z_0)=\sum_l\E\Bigl[\bigl(\ones_{B_l^\delta}-\ones_{B_l}\bigr)\,\ones\{\psi_k(z_0,u)\le0\text{ for }k\ne l\}\Bigr]+o(\tau).
+\]
+
+\emph{Step 5, limit.} Let $\delta/\tau\to\bar\delta$ along a sequence and substitute $y=\tau r$.
+The term of constraint $l$ divided by $\tau$ is
+\[
+\frac1{\|d_l\|}\int_{\mathcal H_l}d\sigma(v)\int dr\,\Bigl[\ones\{r+\Delta_l(u)/\tau>0\}-\ones\{r>0\}\Bigr]\,\ones\{\text{the other constraints hold at }u\}\,\phi(u),
+\]
+with $u=v+\tau r\,n_l/\|d_l\|$.
+For almost every $v$ we have $\Delta_l(u)/\tau\to a_l(v)^\top\bar\delta$, the indicator of the other constraints tends to its value at $v$, and $\phi(u)\to\phi(v)$.
+The integrand vanishes for $|r|>C(1+\|v_\perp\|)$ and is at most $\bar\phi(\|v_\perp\|)$.
+By dominated convergence with~\eqref{eq:Kl}, and since $\int(\ones\{r>-a\}-\ones\{r>0\})\,dr=a$, the limit is
+\[
+\frac1{\|d_l\|}\int_{\mathcal H_l\cap\{\text{others}\le0\}}a_l(v)^\top\bar\delta\;\phi(v)\,d\sigma(v)=\omega_l\,a_l(u_l^{\mathrm{crit}})^\top\bar\delta.
+\]
+Every sequence has such a subsequence and the limit is linear in $\bar\delta$.
+So $V$ is differentiable at $z_0$ with the stated gradient.
+\end{proof}
+
+Condition (i) is needed.
+If a constraint is tight and deterministic at $z_0$, the joint violation is in general not continuous there.
+Condition (ii) excludes two constraints that reach their limits at the same data.
+
+\subsection{The Newsvendor}
+
+\begin{lemma}[Newsvendor]\label{lem:news}
+Let the cost be $k^\top z-p^\top\min(z,u)$ with $p_i>k_i>0$, margins $\nu_i=p_i-k_i$ and critical ratios $b_i=\nu_i/p_i$, and let $\sum_ib_i<1$.
+Then for every nonempty compact set $U$ of nonnegative demands the robust problem has exactly one solution, which is $z_i=\min\{u_i\mid u\in U\}$ for all $i$, with guaranteed cost $-\nu^\top z$.
+\end{lemma}
+\begin{proof}
+The cost is $-\nu^\top z+\sum_ip_i(z_i-u_i)^+$.
+Let $\ell_i$ be the lowest demand for product $i$ in $U$ and $\delta_i=(z_i-\ell_i)^+$.
+For each $i$ some $u\in U$ has $u_i=\ell_i$, so the worst cost of $z$ is at least $-\nu^\top z+\max_ip_i\delta_i$.
+Also $\nu^\top z\le\nu^\top\ell+\sum_ib_ip_i\delta_i$.
+So the worst cost is at least $-\nu^\top\ell+(1-\sum_ib_i)\max_ip_i\delta_i\ge-\nu^\top\ell$, with equality only if $\delta=0$ and $z=\ell$.
+The decision $z=\ell$ costs $-\nu^\top\ell$ for every $u\in U$.
+\end{proof}

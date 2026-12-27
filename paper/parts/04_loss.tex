@@ -1,0 +1,239 @@
+\section{The Loss of One Size}\label{sec:cost}
+
+Theorem~\ref{thm:never} says that one size can be improved but not by how much.
+In this section we measure the loss by comparing two distributions over the uncertain constraints.
+The first describes where protection is expensive and the second where the violations occur.
+Both follow from the one-size solution and the tails of the errors.
+For exponential tails and fixed prices the loss is proportional to the divergence between them.
+The divergence gives an upper bound if the tails are exponential or heavier, and a lower bound if the tails are lighter and prices are fixed.
+
+\subsection{Price Shares and Risk Shares}\label{sec:shares}
+Fix the cost $c$.
+Let $z_0$ be the decision of a set of one size $\rho$ and let $s_0=s(z_0)$ be its slack vector, which equals $\rho$ on the tight constraints and is larger on the others.
+The decision $z_0$ also solves $\LP(c,s_0)$, so $C(s_0)=C(\rho\ones)$.
+We compare sets at equal total risk, so the total risk of the one-size decision is the budget that every other set may use.
+Let each tail $T_l$ be positive and differentiable at $s_{0,l}$ with a negative derivative.
+This section does not use Assumption~\ref{ass:law}.
+
+\paragraph{Risk shares.}
+Let
+\[
+p_l=T_l(s_{0,l}),\qquad P=\sum_{l}p_l,\qquad \pi_l=\frac{p_l}{P}.
+\]
+We call $\pi$ the \emph{risk share}.
+It says how the violations of the one-size decision are divided among the constraints, and it can be counted on held-out data.
+
+\paragraph{Price shares.}
+A vector $g\in\R^L$ with nonnegative entries is a vector of \emph{prices} at $s_0$ if
+\begin{equation}\label{eq:subgrad}
+C(s)\ge C(s_0)+g^\top(s-s_0)\qquad\text{for all }s\in\R^L.
+\end{equation}
+If $y$ is an optimal dual solution of $\LP(c,\rho\ones)$ for the uncertain constraints, then $g_l=y_l\sigma_l$ is such a vector, by weak duality and complementary slackness.
+It is zero on constraints with slack.
+We say that prices are \emph{fixed} on a set of protection vectors if~\eqref{eq:subgrad} holds there with equality.
+This is the case when each uncertain constraint is the only constraint on one decision variable of its own, as in the example of Figure~\ref{fig:two}, and locally whenever the optimal basis does not change.
+
+Let $\lambda_l=-T_l'(s_{0,l})/T_l(s_{0,l})>0$ be the hazard of error $l$ at its protection.
+Define
+\[
+w_l=\frac{g_l}{\lambda_l},\qquad W=\sum_l w_l,\qquad q_l=\frac{w_l}{W},
+\]
+and assume $W>0$.
+Lowering $s_l$ by $1/\lambda_l$ lets constraint $l$ fail $e$ times as often, to first order, and saves $w_l$.
+So the scale $W$ is the amount by which the cost falls, to first order, if every constraint may fail $e$ times as often.
+We call $q$ the \emph{price share}.
+A \emph{split} is a division of the total risk among the constraints, and the split of one size is $\pi$.
+
+For two weight vectors we write $\KL(q\,\|\,r)=\sum_lq_l\log(q_l/r_l)$, with the convention $0\log0=0$, also when $r$ does not sum to one.
+
+\subsection{The Loss Is a Divergence}
+The tails are \emph{exponential} on intervals $I_l\ni s_{0,l}$ if $T_l(s)=p_l\exp(-\lambda_l(s-s_{0,l}))$ for $s\in I_l$.
+For such tails the saving of any protection vector is a difference of two divergences, where $r_l$ is the risk of constraint $l$ relative to the budget $P$.
+
+\begin{lemma}[Saving of a protection vector]\label{lem:saving}
+Let the tails be exponential on the intervals $I_l$.
+For every $s$ with $s_l\in I_l$ for all $l$, and with $r_l=T_l(s_l)/P$,
+\[
+g^\top(s_0-s)=W\bigl[\KL(q\,\|\,\pi)-\KL(q\,\|\,r)\bigr].
+\]
+\end{lemma}
+\begin{proof}
+The exponential form gives $\lambda_l(s_{0,l}-s_l)=\log(T_l(s_l)/p_l)=\log(r_l/\pi_l)$.
+Hence $g_l(s_{0,l}-s_l)=w_l\log(r_l/\pi_l)=Wq_l\bigl[\log(q_l/\pi_l)-\log(q_l/r_l)\bigr]$ if $q_l>0$, and both sides vanish if $q_l=0$.
+Summing over $l$ gives the claim.
+\end{proof}
+
+Among protection vectors of the same total risk, the saving is therefore larger the closer the risk shares $r$ are to the price shares $q$.
+The best one has $r=q$, which gives the main result of this section.
+
+\begin{theorem}[The loss of one size]\label{thm:cost}
+Let $g$ be a vector of prices at $s_0$ with $W>0$, and let $I_l\ni s_{0,l}$ be intervals.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Upper bound.} Let the tails be exponential on the intervals $I_l$ or heavier, that is $\log T_l(s)\ge\log p_l-\lambda_l(s-s_{0,l})$ for $s\in I_l$. Then every $s$ with $s_l\in I_l$ for all $l$ and $R(s)\le P$ satisfies
+\[
+C(s_0)-C(s)\le W\,\KL(q\,\|\,\pi).
+\]
+\item \emph{Attained at fixed prices.} Let the tails be exponential on the intervals $I_l$, let $g_l>0$ for all $l$, and let
+\begin{equation}\label{eq:split}
+s^\star_l=s_{0,l}-\frac1{\lambda_l}\log\frac{q_l}{\pi_l}\in I_l,\qquad l=1,\dots,L.
+\end{equation}
+Then $T_l(s^\star_l)=Pq_l$, so $R(s^\star)=P$, and $g^\top(s_0-s^\star)=W\,\KL(q\,\|\,\pi)$. If prices are fixed at $s^\star$, the largest saving among the protection vectors of part (a) is therefore exactly $W\,\KL(q\,\|\,\pi)$.
+\item \emph{Lighter tails.} Instead of exponential tails, let $\log T_l$ be concave and let $g_l>0$ for all $l$. Then $R(s^\star)\le P$ and $g^\top(s_0-s^\star)=W\,\KL(q\,\|\,\pi)$. If prices are fixed at $s^\star$, the largest saving is at least $W\,\KL(q\,\|\,\pi)$.
+\item \emph{When one size is best.} Let $C$ be finite near $s_0$, and let each $T_l$ be convex on $I_l$ with $s_{0,l}$ in the interior of $I_l$. Then $C(s)\ge C(s_0)$ for every $s$ with $s_l\in I_l$ for all $l$ and $R(s)\le P$ if and only if some vector of prices at $s_0$ is zero or has $q=\pi$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Let $r_l=p_l\exp(-\lambda_l(s_l-s_{0,l}))/P$.
+By assumption $r_l\le T_l(s_l)/P$, so $\sum_lr_l\le R(s)/P\le1$.
+By~\eqref{eq:subgrad} and Lemma~\ref{lem:saving}, applied to the exponential tails with the same $p_l$ and $\lambda_l$, $C(s_0)-C(s)\le g^\top(s_0-s)=W[\KL(q\,\|\,\pi)-\KL(q\,\|\,r)]$.
+Since $\log t\le t-1$, we have $\KL(q\,\|\,r)\ge\sum_{l:q_l>0}(q_l-r_l)\ge1-\sum_lr_l\ge0$.
+
+(b) The exponential form gives $T_l(s^\star_l)=p_l\,q_l/\pi_l=Pq_l$.
+So $r=q$ in Lemma~\ref{lem:saving}.
+
+(c) Concavity gives $\log T_l(s)\le\log p_l-\lambda_l(s-s_{0,l})$ for all $s$, so $T_l(s^\star_l)\le Pq_l$.
+The saving $g^\top(s_0-s^\star)$ is computed as in (b).
+
+(d) If $g=0$ is a vector of prices, then $C(s)\ge C(s_0)$ for all $s$ by~\eqref{eq:subgrad}.
+If $q=\pi$ for the prices $g$, then $g_l=(W/P)\lambda_lp_l$.
+Convexity gives $T_l(s_l)\ge p_l-\lambda_lp_l(s_l-s_{0,l})$, and so
+\[
+g^\top(s-s_0)=\frac WP\sum_l\lambda_lp_l(s_l-s_{0,l})\ge\frac WP\sum_l\bigl(p_l-T_l(s_l)\bigr)=\frac WP(P-R(s))\ge0,
+\]
+and~\eqref{eq:subgrad} gives $C(s)\ge C(s_0)$.
+
+The converse is proved in Appendix~\ref{app:move}.
+\end{proof}
+
+If prices are positive and fixed near $s_0$ and the tails are convex, one size is thus optimal exactly when its violations are divided in proportion to the price shares, and the divergence between the two shares measures its loss in units of $W$.
+The formula is exact for exponential tails, a lower bound for lighter tails such as normal ones, and an upper bound for exponential and heavier tails even if prices move.
+The principle that the best division of a risk budget makes risk shares equal to price shares is old and appears in several fields (Section~\ref{sec:relatedwork}).
+What Theorem~\ref{thm:cost} adds is the size of the loss in terms of the one-size solution and the tails of the errors.
+
+If some uncertain constraints have slack, the formula must be read with care.
+Such a constraint has price share zero and a positive risk share, so $q\ne\pi$ for these prices even when one size is optimal.
+This does not contradict part (d), because prices at $s_0$ are then not unique and other prices can have $q=\pi$.
+In Example~\ref{ex:k1} with $\gamma=1$, for instance, the second constraint has slack and carries $43\%$ of the risk, and yet one size is optimal.
+Let $P_+$ be the total risk of the constraints with a positive price, and let $\tilde\pi$ be the risk shares among them.
+Let $\tilde s_l=s_{0,l}-\lambda_l^{-1}\log(q_l/\tilde\pi_l)$ on these constraints and $\tilde s_l=s_{0,l}$ on the others.
+If the tails are exponential on intervals that contain $s_{0,l}$ and $\tilde s_l$, and prices are fixed at $\tilde s$, this vector has total risk $P$ and saves $W\,\KL(q\,\|\,\tilde\pi)$.
+The largest saving in these intervals then lies between $W\,\KL(q\,\|\,\tilde\pi)$ and $W\,\KL(q\,\|\,\pi)$, and the two differ by $W\log(P/P_+)$.
+
+The loss takes a simple form when all errors have the same law.
+
+\begin{corollary}[Equal laws]\label{cor:entropy}
+Let all standardized errors have the same law, let all $L$ constraints be tight at $z_0$ with $\rho>0$, and let the prices $g_l>0$ be fixed at $s^\star$, so that $q_l=g_l/\sum_kg_k$ and $\pi_l=1/L$.
+If the tails are exponential on intervals that contain $\rho$ and all $s^\star_l$, the largest saving at equal total risk among protection vectors in these intervals, relative to $\rho\sum_lg_l$, is
+\begin{equation*}
+\frac1{\rho\,\lambda}\Bigl(\log L+\sum_lq_l\log q_l\Bigr).
+\end{equation*}
+For log-concave tails it is at least this number.
+\end{corollary}
+\begin{proof}
+Here $W=\lambda^{-1}\sum_lg_l$ and $\KL(q\,\|\,\pi)=\log L+\sum_lq_l\log q_l$.
+Apply Theorem~\ref{thm:cost}(b) and (c).
+\end{proof}
+
+The loss is zero for even prices and at most $\log L/(\rho\lambda)$ for exponential tails.
+It grows when prices become more uneven, and it falls when the target becomes stricter, because $\rho\lambda$ then grows.
+For normal errors $\rho\lambda$ is $3.3$ at $\rho=1.63$ and $6.2$ at $\rho=2.33$.
+For normal errors and moderately uneven prices the loss is therefore a few percent of the cost of protection, as in Example~\ref{ex:two} below, and larger losses need very uneven prices.
+The loss vanishes slowly as $\varepsilon\to0$ for light tails, a point to which we return in Section~\ref{sec:concl}.
+
+Theorem~\ref{thm:cost} uses only that $g$ is a vector of prices at $s_0$, so it also applies to the decision of a set that is built with wrong spreads, with its true risks and hazards.
+A wrong model can even be better than the true one, if its errors move risk toward the expensive constraints.
+
+\subsection{The Price Split}\label{sec:split}
+Theorem~\ref{thm:cost}(b) is also a construction.
+We call the following protection vector the \emph{price split}.
+\begin{enumerate}[nosep]
+\item Solve the robust problem with the calibrated size $\rho$ and read the dual prices $y_l$ of the uncertain constraints.
+\item Count on held-out data how often each constraint is violated, which gives the risk shares $\pi$, and estimate the hazards $\lambda_l$ from the tails of the errors.
+\item Form the price shares $q$ and replace the common size on the constraints with a positive price by the protections $s^\star_l$ of~\eqref{eq:split}.
+\item Add one common shift to all protections so that the joint violation returns to the target.
+\end{enumerate}
+The result is a box with half-widths $\sigma_ls_l$, or the ellipsoid of the errors stretched by the factor $s_l/\rho$ along coordinate $l$.
+If prices move, the steps are repeated from the new solution until the prices and the protections agree.
+If prices react strongly, each repetition should move only a small part of the way, because full steps can overshoot and then never settle (Appendix~\ref{app:learnmult}).
+The risk shares count an observation twice if two constraints fail in it.
+If constraints often fail together, as nested limits do, they should be measured through the joint violation instead.
+We raise the protection of one constraint a little and count by how much the joint violation falls.
+At the best protection vector for the joint violation these falls are proportional to the prices $g_l$, so we move protection toward the constraints whose fall is large relative to their price (Section~\ref{sec:real}).
+A set can also be trained on the cost directly, as in \citet{wang2023lro}.
+With elliptical errors on the right-hand side, known hazards and a target for the total risk, the two approaches are equally good for many data, if the split has settled and the set is trained at the size at which it is used (Proposition~\ref{prop:limitlaws}).
+They can differ if the data multiply the decision and the decision reacts to the protections, as Section~\ref{sec:learnmult} explains.
+
+\begin{example}[Two constraints]\label{ex:two}
+In the example of Figure~\ref{fig:two}, the prices $1$ and $4$ are fixed, the errors are independent standard normal variables and $\varepsilon=10\%$.
+The calibrated size is $\rho=1.632$.
+The price shares are $(0.2,0.8)$, the risk shares are $(0.5,0.5)$, and $\KL(q\,\|\,\pi)=0.193$.
+As a share of the cost of protection $g^\top s_0$ the loss formula reads $\KL(q\,\|\,\pi)/(\rho\lambda)$, with $\rho\lambda=3.35$ at this size, which gives $5.8\%$.
+The best protection vector under the joint target is $(2.126,1.374)$ and saves $6.6\%$.
+The price split gives $(2.066,1.391)$ and saves $6.5\%$.
+Under the total-risk target of this section the largest saving is $7.0\%$, in line with part (c).
+\end{example}
+
+\subsection{Constraints and Contexts}\label{sec:contexts}
+When the target holds on average over contexts, a policy may also move risk from one context to another.
+Let the context take finitely many values $x$ with probabilities $\mu(x)>0$.
+In context $x$ let $g_l(x)$, $\lambda_l(x)$, $p_l(x)$ and $s_{0,l}(x)$ be the prices, hazards, risks and slacks of the one-size set.
+Under a target on average over contexts, a policy $s(x)$ is admissible if $\sum_x\mu(x)\sum_lT_l(s_l(x)\mid x)\le P$ with $P=\sum_x\mu(x)\sum_lp_l(x)$.
+This is the setting of Section~\ref{sec:shares} for the pairs $(x,l)$, with prices $\mu(x)g_l(x)$ and risks $\mu(x)p_l(x)$.
+So let
+\[
+w(x,l)=\frac{\mu(x)g_l(x)}{\lambda_l(x)},\qquad W=\sum_{x,l}w(x,l),\qquad q(x,l)=\frac{w(x,l)}{W},\qquad\pi(x,l)=\frac{\mu(x)p_l(x)}{P}.
+\]
+We write $q_X(x)=\sum_lq(x,l)$ and $q(l\mid x)=q(x,l)/q_X(x)$ for the marginal over contexts and the conditional share inside a context, and likewise for $\pi$.
+
+\begin{theorem}[Two sources of the loss]\label{thm:contexts}
+Let all $q(x,l)$ and $\pi(x,l)$ be positive. Then
+\[
+\KL(q\,\|\,\pi)=\underbrace{\KL(q_X\,\|\,\pi_X)}_{\text{between contexts}}+\underbrace{\sum_xq_X(x)\,\KL\bigl(q(\cdot\mid x)\,\|\,\pi(\cdot\mid x)\bigr)}_{\text{between constraints, inside each context}}.
+\]
+Let the tails be exponential and the prices fixed. Under a target on average over contexts, the loss of one common size is $W$ times the left side. Under a target in every context, with one size calibrated in each context, the loss is $W$ times the second term, computed with the risk shares of the size calibrated in context $x$.
+\end{theorem}
+\begin{proof}
+The identity is the chain rule of the divergence.
+For the average target apply Theorem~\ref{thm:cost}(a) and (b) to the pairs $(x,l)$, and for the last statement apply it in each context.
+The loss in context $x$ is $W_x\,\KL(q(\cdot\mid x)\,\|\,\pi(\cdot\mid x))$ with $W_x=\sum_lg_l(x)/\lambda_l(x)$, and $\mu(x)W_x=Wq_X(x)$.
+\end{proof}
+
+With one uncertain constraint only the first term exists.
+Decision focus can then help only under an average target, and only if the price share differs from the risk share between contexts.
+This completes Proposition~\ref{prop:one}.
+An average target rewards a policy for being safe in contexts where protection is cheap and for failing more often where it is expensive.
+
+\subsection{Prices That Move}\label{sec:move}
+When uncertain constraints share decision variables, moving protection from one constraint to another changes the prices.
+The formula $W\,\KL(q\,\|\,\pi)$ then remains an upper bound for exponential tails, but it can be far too large.
+Appendix~\ref{app:move} brackets the loss between two quadratic models of the cost and measures the effect in packing problems with ten uncertain constraints.
+When each item loads one of the ten constraints, the formula gives a gain of $3.3\%$ of the one-size value and the best protection vector gains $3.8\%$, which is possible because the errors are normal and their tails are lighter than exponential.
+When each item loads all ten, it gives $4.9$ and $6.2\%$ in two instances, and the best protection vector gains $0.9$ and $1.3\%$.
+Shared decisions thus make the loss of one size smaller than the two shares suggest.
+
+\subsection{Outdated or Noisy Shares}\label{sec:drift}
+A split that is learned from past data, or from few data, meets prices and risks that differ from those it was built for.
+The next theorem says what it is still worth and how to limit the damage.
+
+\begin{theorem}[Outdated splits and partial moves]\label{thm:drift}
+Let $s_0$, $g$, $q$, $\pi$, $W$ and $P$ be as in Section~\ref{sec:shares}, for the period in which the protection vector is used.
+\begin{enumerate}[label=(\alph*)]
+\item Let the tails be exponential and the prices fixed. A protection vector $s$ with $R(s)=P$ and risk shares $r$ in this period saves $W[\KL(q\,\|\,\pi)-\KL(q\,\|\,r)]$ over one size.
+\item Let $\mathcal S$ be a convex set of protection vectors that meet the target, and let $s_0\in\mathcal S$. Let $v\in\R^L$ be any direction. For $\theta\in[0,1]$ let $t(\theta)$ be the smallest number with $s^{(\theta)}=s_0+\theta v+t(\theta)\ones\in\mathcal S$, which we assume to exist, and let $t(0)=0$. Then
+\[
+C(s_0)-C\bigl(s^{(\theta)}\bigr)\;\ge\;\theta\,\bigl[C(s_0)-C\bigl(s^{(1)}\bigr)\bigr]\qquad\text{for }0\le\theta\le1.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) is Lemma~\ref{lem:saving} with equality in~\eqref{eq:subgrad}.
+(b) Since $\mathcal S$ is convex, it contains $(1-\theta)s_0+\theta s^{(1)}=s_0+\theta v+\theta t(1)\ones$.
+So $t(\theta)\le\theta t(1)$ and $s^{(\theta)}\le(1-\theta)s_0+\theta s^{(1)}$.
+The optimal value $C$ of a linear program is convex and nondecreasing in the protections, which gives $C(s^{(\theta)})\le(1-\theta)C(s_0)+\theta C(s^{(1)})$.
+\end{proof}
+
+Part (a) says that a learned split helps if and only if its risk shares in the period of use are closer to the price shares than those of one size, in the sense of the divergence.
+Part (b) says that half a move toward a learned split keeps at least half of its gain and risks at most half of its loss, whether or not prices move.
+The set $\mathcal S$ is convex for the joint target $G(s)\ge1-\varepsilon$ under Assumption~\ref{ass:law}, because $G$ is log-concave, and for the total risk if every tail is convex at the protections compared, which for normal tails means nonnegative protections.
+Here the target is a bound on $R(s)$ or on $1-G(s)$ at the protection vector and not on the violations of the decision, for which the bound can fail.
+Both the full and the partial move need a learned split, and we now ask how much data it takes to learn one.

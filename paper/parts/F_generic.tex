@@ -1,0 +1,143 @@
+\subsection{Proofs of Theorem~\ref{thm:generic} and Corollary~\ref{cor:generic}}\label{app:generic}
+\begin{proof}[Proof of Theorem~\ref{thm:generic}]
+Let $O$ be the open set of decisions at which all spreads are positive.
+For a set $\mathcal T$ of certain constraints let $E_{\mathcal T}$ be the span of their normals, $r$ its dimension, and $\mathcal A_{\mathcal T}=\{z\mid H_j^\top z=h_j,\ j\in\mathcal T\}$, which has dimension $n-r$ if it is not empty.
+If $z\in Z$ and $\mathcal T$ is the set of all certain constraints that are tight at $z$, then $z\in\mathcal A_{\mathcal T}$ and $N_Z(z)\subset E_{\mathcal T}$.
+We write $s_l(z,b)$ and $\risk(z,b)$ to show the right-hand side.
+On $O\times\R^L$ these functions are twice continuously differentiable.
+We use repeatedly that a continuously differentiable map from a manifold with countably many charts into a space of larger dimension has an image of measure zero.
+
+(a) Fix $\mathcal T$ with $\mathcal A_{\mathcal T}\ne\emptyset$ and two uncertain constraints $l\ne k$.
+On $(\mathcal A_{\mathcal T}\cap O)\times\R^L$ consider the map $(z,b)\mapsto(s_l-s_k,\,\risk)$.
+Its derivative in $(b_l,b_k)$ has the determinant
+\[
+\det\begin{pmatrix}1/\sigma_l(z)&-1/\sigma_k(z)\\T'(s_l)/\sigma_l(z)&T'(s_k)/\sigma_k(z)\end{pmatrix}=\frac{T'(s_l)+T'(s_k)}{\sigma_l(z)\,\sigma_k(z)}<0.
+\]
+By the regular level set theorem, the set $\mathcal D$ of the pairs $(z,b)$ with the value $(0,\varepsilon)$ is empty or a submanifold of dimension $(n-r)+L-2$.
+The map
+\[
+\mathcal D\times\R\times E_{\mathcal T}\to\R^L\times\R^n,\qquad(z,b,\kappa,\nu)\mapsto\bigl(b,\,-\kappa\,\nabla_z\risk(z,b)-\nu\bigr),
+\]
+is continuously differentiable, and its domain has dimension $(n-r+L-2)+1+r=n+L-1$.
+So its image has measure zero.
+
+Let now a decision $z\in Z$ with total risk $\varepsilon$, positive spreads and $s_l(z,b)=s_k(z,b)$ pass the test, and let $\mathcal T$ be the set of all certain constraints that are tight at $z$.
+Then $\nu=-c-\kappa\,\nabla_z\risk(z,b)$ lies in $N_Z(z)\subset E_{\mathcal T}$ for some $\kappa$, so $(b,c)$ is in the image for this triple $(\mathcal T,l,k)$.
+There are finitely many triples, so these pairs $(b,c)$ form a null set.
+If the decision of one size had dual prices with $q=\pi$, the test would hold by Theorem~\ref{thm:shares}(a), and if it had dual prices with $W=0$, the test would hold with $\kappa=0$.
+
+(b) Let $s_0=(t-c^\top z)/\sigma_0(z)$ be the slack of the cost constraint and let $\risk(z,b)$ be the sum of the other risks, so the total risk is $T(s_0)+\risk(z,b)$.
+The entry of the test that belongs to $t$ reads $-1-\kappa\,T'(s_0)/\sigma_0(z)=0$, because $Z$ does not restrict $t$.
+This fixes $\kappa=-\sigma_0(z)/T'(s_0)$.
+Since $\nabla_zs_0=-(c+s_0\,\nabla\sigma_0(z))/\sigma_0(z)$, the other entries then read
+\[
+-c-s_0\,\nabla\sigma_0(z)+\frac{\sigma_0(z)}{T'(s_0)}\,\nabla_z\risk(z,b)\in N_Z(z).
+\]
+Fix $\mathcal T$ and a constraint $k$, and let $\mathcal D$ be the set of the $(z,b)\in(\mathcal A_{\mathcal T}\cap O)\times\R^L$ with $T(s_k(z,b))+\risk(z,b)=\varepsilon$.
+The derivative of the left side in $b_k$ is $2\,T'(s_k)/\sigma_k(z)<0$, so $\mathcal D$ is empty or a submanifold of dimension $(n-r)+L-1$.
+If $(z,t)$ has the properties in (b) with $s_0=s_k(z,b)$ and passes the test, then $(b,c)$ is the image of $(z,b,\nu)$ with $\nu\in N_Z(z)$ under the map
+\[
+\mathcal D\times E_{\mathcal T}\to\R^L\times\R^n,\qquad(z,b,\nu)\mapsto\Bigl(b,\,-s_k\,\nabla\sigma_0(z)+\frac{\sigma_0(z)}{T'(s_k)}\,\nabla_z\risk(z,b)-\nu\Bigr).
+\]
+Its domain has dimension $n+L-1$, so its image has measure zero, and there are finitely many pairs $(\mathcal T,k)$.
+
+(c) Fix $\mathcal T$ and $l\ne k$, and let $\mathcal D$ be the set of the $z\in\mathcal A_{\mathcal T}\cap O$ at which constraints $l$ and $k$ are tight for the size $\rho$ and no nontrivial linear combination of $\bar a_l+\rho\,\nabla\sigma_l(z)$ and $\bar a_k+\rho\,\nabla\sigma_k(z)$ lies in $E_{\mathcal T}$.
+The second condition is open, and it says that the derivative of $z\mapsto(\bar a_l^\top z+\rho\,\sigma_l(z),\,\bar a_k^\top z+\rho\,\sigma_k(z))$ along $\mathcal A_{\mathcal T}$ maps onto $\R^2$.
+So $\mathcal D$ is empty or a submanifold of dimension $n-r-2$.
+The map $(z,\kappa,\nu)\mapsto-\kappa\,\nabla\risk(z)-\nu$ from $\mathcal D\times\R\times E_{\mathcal T}$ to $\R^n$ has a domain of dimension $n-1$, and its image has measure zero.
+As in (a), the costs $c$ for which a decision with the properties in (c) passes the test lie in the union of finitely many such images.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:generic}]
+Let $\mathcal S$ be the set of the uncertain constraints with spread zero at $z_0$.
+By assumption they have slack, so there is a $\delta>0$ with $b'_l-\bar a_l^\top z\ge\delta$ for all $l\in\mathcal S$ and all $(z,b')$ near $(z_0,b)$.
+By Chebyshev's inequality the risk of such a constraint is at most $\sigma_l(z)^2/\delta^2$ there, which is at most a constant times $\|z-z_0\|^2$ because $\sigma_l(z_0)=0$.
+So the total risk is differentiable at $z_0$, and the constraints in $\mathcal S$ do not contribute to its gradient.
+Let $\mathcal T$ be the set of all certain constraints that are tight at $z_0$, so that $N_Z(z_0)\subset E_{\mathcal T}$.
+There are finitely many sets $\mathcal S$ and $\mathcal T$, and we exclude a null set of pairs $(b,c)$ for each of them.
+We look for decisions $z'\in Z$ near $z_0$ with a lower cost than $z_0$ and a total risk below $\varepsilon$.
+
+\emph{Total risk below $\varepsilon$.} If $-c\notin N_Z(z_0)$, some direction $w$ with $c^\top w<0$ stays in $Z$, and a small step along $w$ gives $z'$, because the total risk is continuous at $z_0$.
+If $-c\in N_Z(z_0)$, then $c\in E_{\mathcal T}$, and we show that this is possible only for $(b,c)$ in a null set, whatever the total risk is.
+If $E_{\mathcal T}\ne\R^n$, then $c$ lies in a proper subspace.
+If $E_{\mathcal T}=\R^n$, then $z_0$ is the only point of $\mathcal A_{\mathcal T}$.
+Two uncertain constraints $l$ and $k$ are tight at this point for a common size $\rho$ only if
+\[
+(b_l,b_k)=\bigl(\bar a_l^\top z_0+\rho\,\sigma_l(z_0),\ \bar a_k^\top z_0+\rho\,\sigma_k(z_0)\bigr),
+\]
+which lies on a fixed line in the plane.
+Such $b$ form a null set.
+
+\emph{Total risk equal to $\varepsilon$, first case.} Theorem~\ref{thm:generic}(a), applied without the constraints in $\mathcal S$, says that for almost every $(b,c)$ the test fails at every such $z_0$.
+If $-\nabla_z\risk(z_0,b)\notin N_Z(z_0)$, the direction in the proof of Lemma~\ref{lem:failed} lowers the cost and the total risk to first order, and a small step along it gives $z'$.
+
+\emph{Total risk equal to $\varepsilon$, second case.} Let $-\nabla_z\risk(z_0,b)\in N_Z(z_0)\subset E_{\mathcal T}$.
+As shown above, $c\notin E_{\mathcal T}$ outside a null set.
+Then some $w$ orthogonal to $E_{\mathcal T}$ has $c^\top w<0$.
+Small steps along $w$ stay in $Z$, and $\nabla_z\risk(z_0,b)^\top w=0$.
+Since the risks of the constraints outside $\mathcal S$ are twice continuously differentiable near $(z_0,b)$ and decrease in $b$ with a positive rate, there are constants $a>0$ and $B$ with
+\begin{equation}\label{eq:sqrt}
+\risk(z_0+\tau w,\,b+t\ones)\le\varepsilon-a\,t+B\,(t\,\tau+\tau^2)\qquad\text{for small }t,\tau\ge0 .
+\end{equation}
+For $\tau=\eta\sqrt t$ with $\eta>0$ and $B\eta^2<a$ the right side is below $\varepsilon$ if $t>0$ is small.
+So relaxing the right-hand side by $t$ makes a cost reduction of the order $\sqrt t$ possible.
+We show that this is impossible for almost every $(b,c)$, if no decision in $Z$ near $z_0$ has a lower cost and a total risk below $\varepsilon$.
+
+Let $K$ be a closed ball with rational center and radius that contains $z_0$ in its interior and no such decision.
+Let $\varphi_K(b,c)$ be the infimum of the cost over the decisions in $Z\cap K$ with total risk below $\varepsilon$, or the number $1+\max_{z\in K}c^\top z$ if there are none.
+This function is Borel measurable, because it is the infimum over the integers $i\ge1$ of the lowest costs at total risk at most $\varepsilon-1/i$, and these are lower semicontinuous, since $K$ is compact and the total risk is lower semicontinuous in $(z,b)$.
+On every line $t\mapsto(b+t\ones,c)$ it is nonincreasing, so by Lebesgue's theorem it has a finite derivative at almost every $t$.
+By Fubini's theorem, the pairs $(b,c)$ for which the quotients $(\varphi_K(b+t\ones,c)-\varphi_K(b,c))/t$ are unbounded below for rational $t\downarrow0$ form a null set, and this holds for the countably many balls $K$ together.
+However, $\varphi_K(b,c)\ge c^\top z_0$ by the choice of $K$, and $\varphi_K(b+t\ones,c)\le c^\top z_0+\eta\sqrt t\,c^\top w$ for small $t>0$ by~\eqref{eq:sqrt}, so these quotients are unbounded below.
+Hence $(b,c)$ is in the null set.
+
+\emph{The protection vector.} In all cases there is a $z'\in Z$ with a lower cost than $z_0$ and a total risk below $\varepsilon$.
+Put $s'_l=s_l(z')$ if $\sigma_l(z')>0$, and give the other entries of $s'$ a common large value.
+A constraint without uncertainty holds at $z'$, because the total risk of $z'$ is below $\varepsilon$ and $z'$ is close to $z_0$.
+So $z'$ is feasible for $\RC(s')$.
+Every decision that is feasible for $\RC(s')$ has at most the total risk of $z'$ plus the sum of the tails at the large values, by the argument in the proof of Lemma~\ref{lem:failed}, and this is at most $\varepsilon$ if the common value is large enough.
+
+\emph{Uncertain cost.} The constraints of $Z$ do not restrict $t$, so the normal cone has the entry zero for $t$.
+The entry of $-\nabla\risk$ for $t$ is $-T'(s_0)/\sigma_0(z)>0$, so $-\nabla\risk$ is not in the normal cone.
+At total risk $\varepsilon$ the first case therefore applies, with Theorem~\ref{thm:generic}(b) in place of part (a).
+At a total risk below $\varepsilon$ a small reduction of $t$ keeps the total risk below $\varepsilon$.
+If $Z$ is compact, the robust problem has a solution also in this case, because the smallest $t$ for a given $z$ is $c^\top z+s'_0\,\sigma_0(z)$, which is continuous in $z$.
+\end{proof}
+
+\paragraph{Two exceptions.}
+The condition on the pair in part (c) cannot be dropped.
+Maximize $k_1z_1+k_2z_2$ over $[0,1]^2$ subject to $(1+u_1)z_1\le1$ and $(1+u_2)z_2\le1+\rho\tau$ with independent normal $u_1$ and $u_2$ of standard deviation $\tau$.
+For all positive $k$ the decision of one size is $(1/(1+\rho\tau),1)$.
+Both uncertain constraints are tight there together with the constraint $z_2\le1$, and the pair is not in general position.
+The test passes whenever $k_2/k_1\ge1/(1+\rho\tau)$, so it passes on a set of costs with nonempty interior.
+The example needs the tuned right-hand side $1+\rho\tau$, in line with part (a).
+
+Decisions at which a tight constraint is free of uncertainty are a second exception, because the robust constraint has a kink there.
+Maximize $z_1+k_2z_2+k_3z_3$ subject to $z_1+u_1z_2\le b_1$ and $z_1+u_2z_3\le b_2$ with independent standard normal $u_1$ and $u_2$, where $b_1<b_2$, $k_3>0$ and $|k_2|+k_3<\rho$.
+One size returns $(b_1,\,0,\,(b_2-b_1)/\rho)$, where both constraints are tight and the first is free of uncertainty.
+The total risk of this decision is $T(\rho)$, and every decision with at most this total risk is feasible for $\RC(\rho\ones)$.
+So one size is optimal on an open set of costs and right-hand sides.
+
+\subsection{Random Problems}\label{app:check}
+We checked Theorem~\ref{thm:generic} and measured the error of the formula $W\,\KL(q\,\|\,\pi)$ in random problems with normal coefficients.
+All gains are in percent of the cost of protection.
+
+\paragraph{The test.} In random problems of four designs, between $35$ and $82\%$ of the draws had positive spreads and two tight uncertain constraints in general position.
+In all $630$ problems of this kind the test failed, and a better protection vector was found.
+
+\paragraph{The size of the gain.} In problems with four decisions and two uncertain constraints, both tight at one size, the best protection vector gained more than $0.05\%$ in $965$ of $1{,}049$ problems at the size $1.5$ and in $1{,}095$ of $1{,}322$ at the size $3$.
+The median gain was $3.4$ and $0.5\%$, and a tenth of the problems gained more than $12.4$ and $2.4\%$.
+
+\paragraph{The error of the formula.}
+Of $80$ problems we kept the $44$ in which both constraints are tight at one size.
+In all of them, one size is a stationary point of $C$ on the surface of equal total risk exactly when the two prices agree, as Corollary~\ref{cor:equal} says.
+The formula is within a factor of two of the gain of the best protection vector in $25$ of the $42$ problems with a gain of at least $0.05\%$.
+It is too small by more than that in $14$ and too large in $3$.
+In the extreme case the price shares are $(0.48,0.52)$ and the formula gives $0.02\%$, while the best protection vector gains $5.4\%$.
+Its decision lowers the spread of the first constraint from $0.70$ to $0.02$, so this constraint is protected almost for free.
+A collapsing spread is one way to such a gain and not the only one.
+In another problem the formula gives $0.04\%$, the best vector gains $4.1\%$, and no spread falls.
+
+Such cases become rare as the size grows.
+In $2{,}000$ further draws, a gain of at least $1\%$ that the formula understates tenfold occurs in $12$ of the $1{,}049$ problems kept at the size $1.5$, in one of $1{,}146$ at the size $2$, and in none of $1{,}233$ and $1{,}322$ at the sizes $2.5$ and $3$.
+In problems that are constructed so that price shares equal risk shares exactly, a better protection vector exists in $666$ of $968$ at the size $1$ and in $10$ of $981$ at the size $3$.
